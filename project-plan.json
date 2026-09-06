@@ -1,0 +1,251 @@
+{
+  "name": "Manyfold Lands",
+  "slug": "manyfold-lands",
+  "stage": "Planning only — no product implementation",
+  "waves": [
+    {
+      "id": "W1",
+      "title": "One bridge worth building",
+      "outcome": "Prove that cooperation itself creates a satisfying first session.",
+      "taskIds": [
+        "W1-T1",
+        "W1-T2"
+      ]
+    },
+    {
+      "id": "W2",
+      "title": "A trustworthy village kernel",
+      "outcome": "Make resources, construction and persistence behave coherently.",
+      "taskIds": [
+        "W2-T1",
+        "W2-T2"
+      ]
+    },
+    {
+      "id": "W3",
+      "title": "The first inhabited settlement",
+      "outcome": "Deliver and test one small multiplayer session.",
+      "taskIds": [
+        "W3-T1",
+        "W3-T2"
+      ]
+    },
+    {
+      "id": "W4",
+      "title": "A society with a memory",
+      "outcome": "Let communities make decisions and preserve their consequences.",
+      "taskIds": [
+        "W4-T1",
+        "W4-T2"
+      ]
+    },
+    {
+      "id": "W5",
+      "title": "Communities can own their worlds",
+      "outcome": "Make hosting and extensions manageable before connecting regions.",
+      "taskIds": [
+        "W5-T1",
+        "W5-T2"
+      ]
+    },
+    {
+      "id": "W6",
+      "title": "Earn the right to grow",
+      "outcome": "Choose expansion using play and operating evidence.",
+      "taskIds": [
+        "W6-T1",
+        "W6-T2"
+      ]
+    }
+  ],
+  "tasks": [
+    {
+      "id": "W1-T1",
+      "wave": "W1",
+      "title": "Design the riverside first session",
+      "goal": "Specify arrival, three roles, the crossing problem and the visible shared outcome.",
+      "acceptanceCriteria": [
+        "Map the first 5, 15 and 45 minutes with player decisions and failure recovery.",
+        "A paper playtest identifies a useful action for each role without grinding prerequisites."
+      ],
+      "dependencies": [],
+      "status": "PLANNED",
+      "body": "Specify arrival, three roles, the crossing problem and the visible shared outcome.\n\nStart only after the listed prerequisites and scope are accepted by a maintainer. Work in the project's own repository. Document assumptions, unresolved questions and reproducible evidence. This is a proposed work package, not a claim that the implementation already exists."
+    },
+    {
+      "id": "W1-T2",
+      "wave": "W1",
+      "title": "Test roles and shared ownership",
+      "goal": "Prototype how builders, couriers and fabricators depend on one another without trapping a player in a chore.",
+      "acceptanceCriteria": [
+        "Run a facilitated role simulation with newcomers and record moments of confusion or boredom.",
+        "Revise the loop so a missing role and a disconnected player do not halt the session."
+      ],
+      "dependencies": [
+        "W1-T1"
+      ],
+      "status": "PLANNED",
+      "body": "Prototype how builders, couriers and fabricators depend on one another without trapping a player in a chore.\n\nStart only after the listed prerequisites and scope are accepted by a maintainer. Work in the project's own repository. Document assumptions, unresolved questions and reproducible evidence. This is a proposed work package, not a claim that the implementation already exists."
+    },
+    {
+      "id": "W2-T1",
+      "wave": "W2",
+      "title": "Build the resource transaction slice",
+      "goal": "Implement a bounded inventory, transport and crafting model after the first-session design is accepted.",
+      "acceptanceCriteria": [
+        "Repeated and interrupted transfers cannot duplicate or destroy items unexpectedly.",
+        "A saved simulation reloads with the same inventories and construction progress."
+      ],
+      "dependencies": [
+        "W1-T1",
+        "W1-T2"
+      ],
+      "status": "PLANNED",
+      "body": "Implement a bounded inventory, transport and crafting model after the first-session design is accepted.\n\nStart only after the listed prerequisites and scope are accepted by a maintainer. Work in the project's own repository. Document assumptions, unresolved questions and reproducible evidence. This is a proposed work package, not a claim that the implementation already exists."
+    },
+    {
+      "id": "W2-T2",
+      "wave": "W2",
+      "title": "Build cooperative placement and repair",
+      "goal": "Implement a small bridge construction kit with readable costs, placement and repair.",
+      "acceptanceCriteria": [
+        "Two builders can work on the same structure without conflicting ownership or double spending.",
+        "Invalid placement explains its reason and leaves materials recoverable."
+      ],
+      "dependencies": [
+        "W1-T1",
+        "W1-T2"
+      ],
+      "status": "PLANNED",
+      "body": "Implement a small bridge construction kit with readable costs, placement and repair.\n\nStart only after the listed prerequisites and scope are accepted by a maintainer. Work in the project's own repository. Document assumptions, unresolved questions and reproducible evidence. This is a proposed work package, not a claim that the implementation already exists."
+    },
+    {
+      "id": "W3-T1",
+      "wave": "W3",
+      "title": "Synchronize a settlement with reconnect recovery",
+      "goal": "Implement authoritative state for the agreed player count and a reconnect path.",
+      "acceptanceCriteria": [
+        "Clients recover consistent world state after disconnect and delayed messages.",
+        "Capture actual server, bandwidth and client performance on documented hardware."
+      ],
+      "dependencies": [
+        "W2-T1",
+        "W2-T2"
+      ],
+      "status": "PLANNED",
+      "body": "Implement authoritative state for the agreed player count and a reconnect path.\n\nStart only after the listed prerequisites and scope are accepted by a maintainer. Work in the project's own repository. Document assumptions, unresolved questions and reproducible evidence. This is a proposed work package, not a claim that the implementation already exists."
+    },
+    {
+      "id": "W3-T2",
+      "wave": "W3",
+      "title": "Playtest the bridge session",
+      "goal": "Integrate roles, construction, transport, onboarding and the opening of the crossing.",
+      "acceptanceCriteria": [
+        "Observe at least two groups of new players completing or abandoning the session; publish findings with consent.",
+        "Record whether each player can explain their contribution and chooses to play again."
+      ],
+      "dependencies": [
+        "W2-T1",
+        "W2-T2"
+      ],
+      "status": "PLANNED",
+      "body": "Integrate roles, construction, transport, onboarding and the opening of the crossing.\n\nStart only after the listed prerequisites and scope are accepted by a maintainer. Work in the project's own repository. Document assumptions, unresolved questions and reproducible evidence. This is a proposed work package, not a claim that the implementation already exists."
+    },
+    {
+      "id": "W4-T1",
+      "wave": "W4",
+      "title": "Prototype settlement rules and public jobs",
+      "goal": "Design bounded proposals, permissions and voluntary jobs that cannot silently seize player work.",
+      "acceptanceCriteria": [
+        "A newcomer can understand who can change a rule and how to contest it.",
+        "A hostile-player scenario tests permissions, job rewards and recovery without real-money incentives."
+      ],
+      "dependencies": [
+        "W3-T1",
+        "W3-T2"
+      ],
+      "status": "PLANNED",
+      "body": "Design bounded proposals, permissions and voluntary jobs that cannot silently seize player work.\n\nStart only after the listed prerequisites and scope are accepted by a maintainer. Work in the project's own repository. Document assumptions, unresolved questions and reproducible evidence. This is a proposed work package, not a claim that the implementation already exists."
+    },
+    {
+      "id": "W4-T2",
+      "wave": "W4",
+      "title": "Make world history playable",
+      "goal": "Record major construction, inventions and community decisions as inspectable world events.",
+      "acceptanceCriteria": [
+        "A returning player can trace a landmark to the event and contributors that created it.",
+        "History survives save migration and does not expose private player information."
+      ],
+      "dependencies": [
+        "W3-T1",
+        "W3-T2"
+      ],
+      "status": "PLANNED",
+      "body": "Record major construction, inventions and community decisions as inspectable world events.\n\nStart only after the listed prerequisites and scope are accepted by a maintainer. Work in the project's own repository. Document assumptions, unresolved questions and reproducible evidence. This is a proposed work package, not a claim that the implementation already exists."
+    },
+    {
+      "id": "W5-T1",
+      "wave": "W5",
+      "title": "Publish a region and content kit",
+      "goal": "Package a server, a reference region and a versioned content extension boundary.",
+      "acceptanceCriteria": [
+        "A second operator installs the reference world using only published instructions.",
+        "An incompatible content pack fails clearly without corrupting the saved world."
+      ],
+      "dependencies": [
+        "W4-T1",
+        "W4-T2"
+      ],
+      "status": "PLANNED",
+      "body": "Package a server, a reference region and a versioned content extension boundary.\n\nStart only after the listed prerequisites and scope are accepted by a maintainer. Work in the project's own repository. Document assumptions, unresolved questions and reproducible evidence. This is a proposed work package, not a claim that the implementation already exists."
+    },
+    {
+      "id": "W5-T2",
+      "wave": "W5",
+      "title": "Rehearse trade and abuse across regions",
+      "goal": "Prototype explicit region transfers and controls against duplication, griefing and runaway economies.",
+      "acceptanceCriteria": [
+        "Interrupted transfers settle once or recover ownership visibly.",
+        "Run adversarial economy and moderation scenarios before enabling persistent inter-region trade."
+      ],
+      "dependencies": [
+        "W4-T1",
+        "W4-T2"
+      ],
+      "status": "PLANNED",
+      "body": "Prototype explicit region transfers and controls against duplication, griefing and runaway economies.\n\nStart only after the listed prerequisites and scope are accepted by a maintainer. Work in the project's own repository. Document assumptions, unresolved questions and reproducible evidence. This is a proposed work package, not a claim that the implementation already exists."
+    },
+    {
+      "id": "W6-T1",
+      "wave": "W6",
+      "title": "Measure capacity and hosting cost",
+      "goal": "Build repeatable load scenarios from the measured settlement workload.",
+      "acceptanceCriteria": [
+        "Publish tested concurrency, latency and cost with hardware and scenario details.",
+        "Demonstrate backup restoration and controlled capacity refusal under overload."
+      ],
+      "dependencies": [
+        "W5-T1",
+        "W5-T2"
+      ],
+      "status": "PLANNED",
+      "body": "Build repeatable load scenarios from the measured settlement workload.\n\nStart only after the listed prerequisites and scope are accepted by a maintainer. Work in the project's own repository. Document assumptions, unresolved questions and reproducible evidence. This is a proposed work package, not a claim that the implementation already exists."
+    },
+    {
+      "id": "W6-T2",
+      "wave": "W6",
+      "title": "Run an accessible community season",
+      "goal": "Pilot a limited season with clear host responsibilities and player feedback.",
+      "acceptanceCriteria": [
+        "Keyboard, readable UI and onboarding are tested by players with varied needs.",
+        "Publish retention, moderation burden and fun findings without treating a pilot as global-scale proof."
+      ],
+      "dependencies": [
+        "W5-T1",
+        "W5-T2"
+      ],
+      "status": "PLANNED",
+      "body": "Pilot a limited season with clear host responsibilities and player feedback.\n\nStart only after the listed prerequisites and scope are accepted by a maintainer. Work in the project's own repository. Document assumptions, unresolved questions and reproducible evidence. This is a proposed work package, not a claim that the implementation already exists."
+    }
+  ]
+}
