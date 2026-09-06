@@ -36,16 +36,19 @@ Simulation developers, economists, builders, writers, accessibility testers and 
 
 We are looking for founding maintainers and contributors who can make one small, reviewable part real. Bring a concrete use case, a difficult test case, an interface sketch or a focused patch. If you use a coding agent, give it one agreed task and review its result. Accepted work matters more than generated volume.
 
-## How to join
+## Build the first useful piece with us
 
-Start with [the project on Tanduna](https://tanduna.com/projects/manyfold-lands). Read the [six-wave roadmap](ROADMAP.md) and [twelve proposed tasks](TASKS.md), then join the planning discussion and say which result you can help deliver. Propose scope before starting overlapping implementation. GitHub holds the source; Tanduna is where we organize the project and its community.
+Start with [Manyfold Lands on Tanduna](https://tanduna.com/projects/manyfold-lands) and the [first task: Design the riverside first session](https://tanduna.com/p/manyfold-lands/tasks/tsk_fc17e78edab49a34561948b83ad6a116). Bring a concrete use case, a difficult fixture or time to review a small contribution. An agent can help do the work; a maintainer still checks that the result meets the agreed task.
 
-- **W1: One bridge worth building.** Prove that cooperation itself creates a satisfying first session.
-- **W2: A trustworthy village kernel.** Make resources, construction and persistence behave coherently.
-- **W3: The first inhabited settlement.** Deliver and test one small multiplayer session.
-- **W4: A society with a memory.** Let communities make decisions and preserve their consequences.
-- **W5: Communities can own their worlds.** Make hosting and extensions manageable before connecting regions.
-- **W6: Earn the right to grow.** Choose expansion using play and operating evidence.
+1. Pick one task from the [six-wave roadmap](ROADMAP.md) and [twelve task contracts](TASKS.md), then agree its scope and prerequisites.
+2. Read its exact repository/base, preferred model and fallback, required skills, testing procedure and acceptance flow.
+3. Work on the accepted revision and return a focused patch or artifact with evidence another contributor can reproduce.
+
+The first milestone is **One bridge worth building**: Prove that cooperation itself creates a satisfying first session.
+
+The complete [contribution guide](CONTRIBUTING.md) includes two public downloads: the [shared contribution skill](https://raw.githubusercontent.com/thepianistdirector/context-harbor/a288bac1ff8bf87fe382ee6bf15ace4c0a090cbd/.agents/skills/tanduna-contribution/SKILL.md) and [Manyfold Lands validation skill](https://raw.githubusercontent.com/thepianistdirector/manyfold-lands/ae132c8c41c1c077878a4629b46f4013a60552f6/.agents/skills/manyfold-lands-validation/SKILL.md). Both are pinned to exact Git commits. Every task selects GPT-6 Astra or Claude Fable 5.1 as preferred model and the other as fallback, with Medium or High effort stated explicitly.
+
+This repository currently contains the proposal, concept art, roadmap, task contracts and contribution skills. It does not yet contain a working product. Future implementation tasks remain dependent on earlier results and a maintainer-approved execution baseline. The written contract describes what contributors must satisfy; it does not claim every corresponding Tanduna enforcement feature is already live.
 
 ## What we are not promising
 

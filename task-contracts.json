@@ -1,0 +1,723 @@
+{
+  "project": "manyfold-lands",
+  "schema": "maintainer-authored-contract-v1",
+  "platformEnforcement": "Not claimed by this document; verify the current Tanduna task revision and production capabilities.",
+  "tasks": [
+    {
+      "taskKey": "W1-T1",
+      "taskId": "tsk_fc17e78edab49a34561948b83ad6a116",
+      "taskUrl": "https://tanduna.com/p/manyfold-lands/tasks/tsk_fc17e78edab49a34561948b83ad6a116",
+      "title": "Design the riverside first session",
+      "repositoryUrl": "https://github.com/thepianistdirector/manyfold-lands",
+      "baseBranch": "main",
+      "planningBaseCommit": "ae132c8c41c1c077878a4629b46f4013a60552f6",
+      "baseMeaning": "Verified planning source containing public skills; not a claim that future prerequisite implementation exists.",
+      "executionGate": "Maintainer accepts the scoped design protocol; this is not product implementation.",
+      "primaryModel": {
+        "provider": "openai",
+        "model": "gpt-6-astra",
+        "effort": "medium"
+      },
+      "fallbackModel": {
+        "provider": "anthropic",
+        "model": "claude-fable-5-1",
+        "effort": "medium"
+      },
+      "requiredSkills": [
+        {
+          "name": "tanduna-contribution",
+          "url": "https://raw.githubusercontent.com/thepianistdirector/context-harbor/a288bac1ff8bf87fe382ee6bf15ace4c0a090cbd/.agents/skills/tanduna-contribution/SKILL.md",
+          "version": "a288bac1ff8bf87fe382ee6bf15ace4c0a090cbd"
+        },
+        {
+          "name": "manyfold-lands-validation",
+          "url": "https://raw.githubusercontent.com/thepianistdirector/manyfold-lands/ae132c8c41c1c077878a4629b46f4013a60552f6/.agents/skills/manyfold-lands-validation/SKILL.md",
+          "version": "ae132c8c41c1c077878a4629b46f4013a60552f6"
+        }
+      ],
+      "acceptanceCriteria": [
+        "Map the first 5, 15 and 45 minutes with player decisions and failure recovery.",
+        "A paper playtest identifies a useful action for each role without grinding prerequisites."
+      ],
+      "acceptanceWorkflow": [
+        "Contributor identifies the saved Tanduna task revision, repository/base, accepted prerequisites, selected primary or fallback model and effort, and exact required skill versions.",
+        "Contributor performs the task-specific testing procedure and maps each original acceptance criterion to setup, expected result, observed result and reproducible evidence. Failed and unrun checks remain visible.",
+        "Maintainer reproduces the material checks, reviews the scoped patch or design artifact and verifies the stated model/skill evidence. Unsupported model claims or missing evidence remain unresolved rather than accepted automatically.",
+        "Maintainer records acceptance or requested changes against the reviewed revision. A passing format check, generated patch or completed model invocation does not by itself satisfy the task."
+      ],
+      "testingWorkflow": {
+        "mode": "manual-protocol",
+        "procedure": "Walk a paper settlement through minutes 5, 15 and 45 with a builder, courier and fabricator. Repeat with one role missing; record the next useful action, stalled decisions and recovery at each checkpoint.",
+        "baselineCommands": [
+          "git rev-parse HEAD",
+          "git status --short",
+          "git diff --check ae132c8c41c1c077878a4629b46f4013a60552f6"
+        ],
+        "commandLimit": "These existing Git commands verify checkout identity and patch hygiene only. They do not replace functional tests.",
+        "runtimePrerequisite": null,
+        "evidenceLocation": "docs/work/W1-T1/acceptance.md"
+      },
+      "dependsOnTaskKeys": [],
+      "status": "MAINTAINER_CONTRACT_PREPARED_NOT_EXECUTION_APPROVED"
+    },
+    {
+      "taskKey": "W1-T2",
+      "taskId": "tsk_fb7c2259838a061d8968660009e69c3a",
+      "taskUrl": "https://tanduna.com/p/manyfold-lands/tasks/tsk_fb7c2259838a061d8968660009e69c3a",
+      "title": "Test roles and shared ownership",
+      "repositoryUrl": "https://github.com/thepianistdirector/manyfold-lands",
+      "baseBranch": "main",
+      "planningBaseCommit": "ae132c8c41c1c077878a4629b46f4013a60552f6",
+      "baseMeaning": "Verified planning source containing public skills; not a claim that future prerequisite implementation exists.",
+      "executionGate": "Prerequisite results must be accepted and integrated. Maintainer publishes a new task revision against that integrated base before execution; runtime work also needs the real harness and exact allowed paths.",
+      "primaryModel": {
+        "provider": "openai",
+        "model": "gpt-6-astra",
+        "effort": "high"
+      },
+      "fallbackModel": {
+        "provider": "anthropic",
+        "model": "claude-fable-5-1",
+        "effort": "high"
+      },
+      "requiredSkills": [
+        {
+          "name": "tanduna-contribution",
+          "url": "https://raw.githubusercontent.com/thepianistdirector/context-harbor/a288bac1ff8bf87fe382ee6bf15ace4c0a090cbd/.agents/skills/tanduna-contribution/SKILL.md",
+          "version": "a288bac1ff8bf87fe382ee6bf15ace4c0a090cbd"
+        },
+        {
+          "name": "manyfold-lands-validation",
+          "url": "https://raw.githubusercontent.com/thepianistdirector/manyfold-lands/ae132c8c41c1c077878a4629b46f4013a60552f6/.agents/skills/manyfold-lands-validation/SKILL.md",
+          "version": "ae132c8c41c1c077878a4629b46f4013a60552f6"
+        }
+      ],
+      "acceptanceCriteria": [
+        "Run a facilitated role simulation with newcomers and record moments of confusion or boredom.",
+        "Revise the loop so a missing role and a disconnected player do not halt the session."
+      ],
+      "acceptanceWorkflow": [
+        "Contributor identifies the saved Tanduna task revision, repository/base, accepted prerequisites, selected primary or fallback model and effort, and exact required skill versions.",
+        "Contributor performs the task-specific testing procedure and maps each original acceptance criterion to setup, expected result, observed result and reproducible evidence. Failed and unrun checks remain visible.",
+        "Maintainer reproduces the material checks, reviews the scoped patch or design artifact and verifies the stated model/skill evidence. Unsupported model claims or missing evidence remain unresolved rather than accepted automatically.",
+        "Maintainer records acceptance or requested changes against the reviewed revision. A passing format check, generated patch or completed model invocation does not by itself satisfy the task."
+      ],
+      "testingWorkflow": {
+        "mode": "manual-protocol",
+        "procedure": "Facilitate the role simulation with actual newcomers. Remove one role and simulate a disconnect midway; record confusion, idle time and whether remaining players can finish a useful shared step. Label a facilitator-only rehearsal separately.",
+        "baselineCommands": [
+          "git rev-parse HEAD",
+          "git status --short",
+          "git diff --check ae132c8c41c1c077878a4629b46f4013a60552f6"
+        ],
+        "commandLimit": "These existing Git commands verify checkout identity and patch hygiene only. They do not replace functional tests.",
+        "runtimePrerequisite": null,
+        "evidenceLocation": "docs/work/W1-T2/acceptance.md"
+      },
+      "dependsOnTaskKeys": [
+        "W1-T1"
+      ],
+      "status": "MAINTAINER_CONTRACT_PREPARED_NOT_EXECUTION_APPROVED"
+    },
+    {
+      "taskKey": "W2-T1",
+      "taskId": "tsk_1f7fc2c9a3f0b581c30299645c807d8d",
+      "taskUrl": "https://tanduna.com/p/manyfold-lands/tasks/tsk_1f7fc2c9a3f0b581c30299645c807d8d",
+      "title": "Build the resource transaction slice",
+      "repositoryUrl": "https://github.com/thepianistdirector/manyfold-lands",
+      "baseBranch": "main",
+      "planningBaseCommit": "ae132c8c41c1c077878a4629b46f4013a60552f6",
+      "baseMeaning": "Verified planning source containing public skills; not a claim that future prerequisite implementation exists.",
+      "executionGate": "Prerequisite results must be accepted and integrated. Maintainer publishes a new task revision against that integrated base before execution; runtime work also needs the real harness and exact allowed paths.",
+      "primaryModel": {
+        "provider": "openai",
+        "model": "gpt-6-astra",
+        "effort": "high"
+      },
+      "fallbackModel": {
+        "provider": "anthropic",
+        "model": "claude-fable-5-1",
+        "effort": "high"
+      },
+      "requiredSkills": [
+        {
+          "name": "tanduna-contribution",
+          "url": "https://raw.githubusercontent.com/thepianistdirector/context-harbor/a288bac1ff8bf87fe382ee6bf15ace4c0a090cbd/.agents/skills/tanduna-contribution/SKILL.md",
+          "version": "a288bac1ff8bf87fe382ee6bf15ace4c0a090cbd"
+        },
+        {
+          "name": "manyfold-lands-validation",
+          "url": "https://raw.githubusercontent.com/thepianistdirector/manyfold-lands/ae132c8c41c1c077878a4629b46f4013a60552f6/.agents/skills/manyfold-lands-validation/SKILL.md",
+          "version": "ae132c8c41c1c077878a4629b46f4013a60552f6"
+        }
+      ],
+      "acceptanceCriteria": [
+        "Repeated and interrupted transfers cannot duplicate or destroy items unexpectedly.",
+        "A saved simulation reloads with the same inventories and construction progress."
+      ],
+      "acceptanceWorkflow": [
+        "Contributor identifies the saved Tanduna task revision, repository/base, accepted prerequisites, selected primary or fallback model and effort, and exact required skill versions.",
+        "Contributor performs the task-specific testing procedure and maps each original acceptance criterion to setup, expected result, observed result and reproducible evidence. Failed and unrun checks remain visible.",
+        "Maintainer reproduces the material checks, reviews the scoped patch or design artifact and verifies the stated model/skill evidence. Unsupported model claims or missing evidence remain unresolved rather than accepted automatically.",
+        "Maintainer records acceptance or requested changes against the reviewed revision. A passing format check, generated patch or completed model invocation does not by itself satisfy the task."
+      ],
+      "testingWorkflow": {
+        "mode": "repository-harness-and-runtime",
+        "procedure": "Record inventories before a transfer and craft. Deliver each request twice, interrupt it at each state transition and reload the saved simulation; compare every item balance and construction counter with the expected ledger.",
+        "baselineCommands": [
+          "git rev-parse HEAD",
+          "git status --short",
+          "git diff --check ae132c8c41c1c077878a4629b46f4013a60552f6"
+        ],
+        "commandLimit": "These existing Git commands verify checkout identity and patch hygiene only. They do not replace functional tests.",
+        "runtimePrerequisite": "Exact functional commands, fixtures and paths must be ratified in the execution revision once the prerequisite-selected stack/harness exists. Do not claim these future checks ran.",
+        "evidenceLocation": "docs/work/W2-T1/acceptance.md"
+      },
+      "dependsOnTaskKeys": [
+        "W1-T1",
+        "W1-T2"
+      ],
+      "status": "MAINTAINER_CONTRACT_PREPARED_NOT_EXECUTION_APPROVED"
+    },
+    {
+      "taskKey": "W2-T2",
+      "taskId": "tsk_77382318aab6bed1cf19564240d254e3",
+      "taskUrl": "https://tanduna.com/p/manyfold-lands/tasks/tsk_77382318aab6bed1cf19564240d254e3",
+      "title": "Build cooperative placement and repair",
+      "repositoryUrl": "https://github.com/thepianistdirector/manyfold-lands",
+      "baseBranch": "main",
+      "planningBaseCommit": "ae132c8c41c1c077878a4629b46f4013a60552f6",
+      "baseMeaning": "Verified planning source containing public skills; not a claim that future prerequisite implementation exists.",
+      "executionGate": "Prerequisite results must be accepted and integrated. Maintainer publishes a new task revision against that integrated base before execution; runtime work also needs the real harness and exact allowed paths.",
+      "primaryModel": {
+        "provider": "openai",
+        "model": "gpt-6-astra",
+        "effort": "high"
+      },
+      "fallbackModel": {
+        "provider": "anthropic",
+        "model": "claude-fable-5-1",
+        "effort": "high"
+      },
+      "requiredSkills": [
+        {
+          "name": "tanduna-contribution",
+          "url": "https://raw.githubusercontent.com/thepianistdirector/context-harbor/a288bac1ff8bf87fe382ee6bf15ace4c0a090cbd/.agents/skills/tanduna-contribution/SKILL.md",
+          "version": "a288bac1ff8bf87fe382ee6bf15ace4c0a090cbd"
+        },
+        {
+          "name": "manyfold-lands-validation",
+          "url": "https://raw.githubusercontent.com/thepianistdirector/manyfold-lands/ae132c8c41c1c077878a4629b46f4013a60552f6/.agents/skills/manyfold-lands-validation/SKILL.md",
+          "version": "ae132c8c41c1c077878a4629b46f4013a60552f6"
+        }
+      ],
+      "acceptanceCriteria": [
+        "Two builders can work on the same structure without conflicting ownership or double spending.",
+        "Invalid placement explains its reason and leaves materials recoverable."
+      ],
+      "acceptanceWorkflow": [
+        "Contributor identifies the saved Tanduna task revision, repository/base, accepted prerequisites, selected primary or fallback model and effort, and exact required skill versions.",
+        "Contributor performs the task-specific testing procedure and maps each original acceptance criterion to setup, expected result, observed result and reproducible evidence. Failed and unrun checks remain visible.",
+        "Maintainer reproduces the material checks, reviews the scoped patch or design artifact and verifies the stated model/skill evidence. Unsupported model claims or missing evidence remain unresolved rather than accepted automatically.",
+        "Maintainer records acceptance or requested changes against the reviewed revision. A passing format check, generated patch or completed model invocation does not by itself satisfy the task."
+      ],
+      "testingWorkflow": {
+        "mode": "repository-harness-and-runtime",
+        "procedure": "Have two builders spend toward the same bridge segment concurrently. Repeat with an invalid position, insufficient material and an interrupted repair; compare structure ownership and resource balances before and after rejection.",
+        "baselineCommands": [
+          "git rev-parse HEAD",
+          "git status --short",
+          "git diff --check ae132c8c41c1c077878a4629b46f4013a60552f6"
+        ],
+        "commandLimit": "These existing Git commands verify checkout identity and patch hygiene only. They do not replace functional tests.",
+        "runtimePrerequisite": "Exact functional commands, fixtures and paths must be ratified in the execution revision once the prerequisite-selected stack/harness exists. Do not claim these future checks ran.",
+        "evidenceLocation": "docs/work/W2-T2/acceptance.md"
+      },
+      "dependsOnTaskKeys": [
+        "W1-T1",
+        "W1-T2"
+      ],
+      "status": "MAINTAINER_CONTRACT_PREPARED_NOT_EXECUTION_APPROVED"
+    },
+    {
+      "taskKey": "W3-T1",
+      "taskId": "tsk_431807d690b8ca355e8585a99b1aaca0",
+      "taskUrl": "https://tanduna.com/p/manyfold-lands/tasks/tsk_431807d690b8ca355e8585a99b1aaca0",
+      "title": "Synchronize a settlement with reconnect recovery",
+      "repositoryUrl": "https://github.com/thepianistdirector/manyfold-lands",
+      "baseBranch": "main",
+      "planningBaseCommit": "ae132c8c41c1c077878a4629b46f4013a60552f6",
+      "baseMeaning": "Verified planning source containing public skills; not a claim that future prerequisite implementation exists.",
+      "executionGate": "Prerequisite results must be accepted and integrated. Maintainer publishes a new task revision against that integrated base before execution; runtime work also needs the real harness and exact allowed paths.",
+      "primaryModel": {
+        "provider": "openai",
+        "model": "gpt-6-astra",
+        "effort": "high"
+      },
+      "fallbackModel": {
+        "provider": "anthropic",
+        "model": "claude-fable-5-1",
+        "effort": "high"
+      },
+      "requiredSkills": [
+        {
+          "name": "tanduna-contribution",
+          "url": "https://raw.githubusercontent.com/thepianistdirector/context-harbor/a288bac1ff8bf87fe382ee6bf15ace4c0a090cbd/.agents/skills/tanduna-contribution/SKILL.md",
+          "version": "a288bac1ff8bf87fe382ee6bf15ace4c0a090cbd"
+        },
+        {
+          "name": "manyfold-lands-validation",
+          "url": "https://raw.githubusercontent.com/thepianistdirector/manyfold-lands/ae132c8c41c1c077878a4629b46f4013a60552f6/.agents/skills/manyfold-lands-validation/SKILL.md",
+          "version": "ae132c8c41c1c077878a4629b46f4013a60552f6"
+        }
+      ],
+      "acceptanceCriteria": [
+        "Clients recover consistent world state after disconnect and delayed messages.",
+        "Capture actual server, bandwidth and client performance on documented hardware."
+      ],
+      "acceptanceWorkflow": [
+        "Contributor identifies the saved Tanduna task revision, repository/base, accepted prerequisites, selected primary or fallback model and effort, and exact required skill versions.",
+        "Contributor performs the task-specific testing procedure and maps each original acceptance criterion to setup, expected result, observed result and reproducible evidence. Failed and unrun checks remain visible.",
+        "Maintainer reproduces the material checks, reviews the scoped patch or design artifact and verifies the stated model/skill evidence. Unsupported model claims or missing evidence remain unresolved rather than accepted automatically.",
+        "Maintainer records acceptance or requested changes against the reviewed revision. A passing format check, generated patch or completed model invocation does not by itself satisfy the task."
+      ],
+      "testingWorkflow": {
+        "mode": "repository-harness-and-runtime",
+        "procedure": "Run the agreed client count, disconnect and reconnect one client, and delay or reorder updates. Compare authoritative state with each recovered client and capture latency, bandwidth and hardware over the agreed observation interval.",
+        "baselineCommands": [
+          "git rev-parse HEAD",
+          "git status --short",
+          "git diff --check ae132c8c41c1c077878a4629b46f4013a60552f6"
+        ],
+        "commandLimit": "These existing Git commands verify checkout identity and patch hygiene only. They do not replace functional tests.",
+        "runtimePrerequisite": "Exact functional commands, fixtures and paths must be ratified in the execution revision once the prerequisite-selected stack/harness exists. Do not claim these future checks ran.",
+        "evidenceLocation": "docs/work/W3-T1/acceptance.md"
+      },
+      "dependsOnTaskKeys": [
+        "W2-T1",
+        "W2-T2"
+      ],
+      "status": "MAINTAINER_CONTRACT_PREPARED_NOT_EXECUTION_APPROVED"
+    },
+    {
+      "taskKey": "W3-T2",
+      "taskId": "tsk_279ad995be37bbb8df218ddb871c5d8b",
+      "taskUrl": "https://tanduna.com/p/manyfold-lands/tasks/tsk_279ad995be37bbb8df218ddb871c5d8b",
+      "title": "Playtest the bridge session",
+      "repositoryUrl": "https://github.com/thepianistdirector/manyfold-lands",
+      "baseBranch": "main",
+      "planningBaseCommit": "ae132c8c41c1c077878a4629b46f4013a60552f6",
+      "baseMeaning": "Verified planning source containing public skills; not a claim that future prerequisite implementation exists.",
+      "executionGate": "Prerequisite results must be accepted and integrated. Maintainer publishes a new task revision against that integrated base before execution; runtime work also needs the real harness and exact allowed paths.",
+      "primaryModel": {
+        "provider": "openai",
+        "model": "gpt-6-astra",
+        "effort": "high"
+      },
+      "fallbackModel": {
+        "provider": "anthropic",
+        "model": "claude-fable-5-1",
+        "effort": "high"
+      },
+      "requiredSkills": [
+        {
+          "name": "tanduna-contribution",
+          "url": "https://raw.githubusercontent.com/thepianistdirector/context-harbor/a288bac1ff8bf87fe382ee6bf15ace4c0a090cbd/.agents/skills/tanduna-contribution/SKILL.md",
+          "version": "a288bac1ff8bf87fe382ee6bf15ace4c0a090cbd"
+        },
+        {
+          "name": "manyfold-lands-validation",
+          "url": "https://raw.githubusercontent.com/thepianistdirector/manyfold-lands/ae132c8c41c1c077878a4629b46f4013a60552f6/.agents/skills/manyfold-lands-validation/SKILL.md",
+          "version": "ae132c8c41c1c077878a4629b46f4013a60552f6"
+        }
+      ],
+      "acceptanceCriteria": [
+        "Observe at least two groups of new players completing or abandoning the session; publish findings with consent.",
+        "Record whether each player can explain their contribution and chooses to play again."
+      ],
+      "acceptanceWorkflow": [
+        "Contributor identifies the saved Tanduna task revision, repository/base, accepted prerequisites, selected primary or fallback model and effort, and exact required skill versions.",
+        "Contributor performs the task-specific testing procedure and maps each original acceptance criterion to setup, expected result, observed result and reproducible evidence. Failed and unrun checks remain visible.",
+        "Maintainer reproduces the material checks, reviews the scoped patch or design artifact and verifies the stated model/skill evidence. Unsupported model claims or missing evidence remain unresolved rather than accepted automatically.",
+        "Maintainer records acceptance or requested changes against the reviewed revision. A passing format check, generated patch or completed model invocation does not by itself satisfy the task."
+      ],
+      "testingWorkflow": {
+        "mode": "manual-protocol",
+        "procedure": "Observe two new groups from arrival to completion or abandonment. Record role choice, first useful action, crossing outcome and each player's explanation of their contribution; report consented findings and voluntary replay choice.",
+        "baselineCommands": [
+          "git rev-parse HEAD",
+          "git status --short",
+          "git diff --check ae132c8c41c1c077878a4629b46f4013a60552f6"
+        ],
+        "commandLimit": "These existing Git commands verify checkout identity and patch hygiene only. They do not replace functional tests.",
+        "runtimePrerequisite": null,
+        "evidenceLocation": "docs/work/W3-T2/acceptance.md"
+      },
+      "dependsOnTaskKeys": [
+        "W2-T1",
+        "W2-T2"
+      ],
+      "status": "MAINTAINER_CONTRACT_PREPARED_NOT_EXECUTION_APPROVED"
+    },
+    {
+      "taskKey": "W4-T1",
+      "taskId": "tsk_acb71f21bed48f7c79dbc4754a613c38",
+      "taskUrl": "https://tanduna.com/p/manyfold-lands/tasks/tsk_acb71f21bed48f7c79dbc4754a613c38",
+      "title": "Prototype settlement rules and public jobs",
+      "repositoryUrl": "https://github.com/thepianistdirector/manyfold-lands",
+      "baseBranch": "main",
+      "planningBaseCommit": "ae132c8c41c1c077878a4629b46f4013a60552f6",
+      "baseMeaning": "Verified planning source containing public skills; not a claim that future prerequisite implementation exists.",
+      "executionGate": "Prerequisite results must be accepted and integrated. Maintainer publishes a new task revision against that integrated base before execution; runtime work also needs the real harness and exact allowed paths.",
+      "primaryModel": {
+        "provider": "openai",
+        "model": "gpt-6-astra",
+        "effort": "high"
+      },
+      "fallbackModel": {
+        "provider": "anthropic",
+        "model": "claude-fable-5-1",
+        "effort": "high"
+      },
+      "requiredSkills": [
+        {
+          "name": "tanduna-contribution",
+          "url": "https://raw.githubusercontent.com/thepianistdirector/context-harbor/a288bac1ff8bf87fe382ee6bf15ace4c0a090cbd/.agents/skills/tanduna-contribution/SKILL.md",
+          "version": "a288bac1ff8bf87fe382ee6bf15ace4c0a090cbd"
+        },
+        {
+          "name": "manyfold-lands-validation",
+          "url": "https://raw.githubusercontent.com/thepianistdirector/manyfold-lands/ae132c8c41c1c077878a4629b46f4013a60552f6/.agents/skills/manyfold-lands-validation/SKILL.md",
+          "version": "ae132c8c41c1c077878a4629b46f4013a60552f6"
+        }
+      ],
+      "acceptanceCriteria": [
+        "A newcomer can understand who can change a rule and how to contest it.",
+        "A hostile-player scenario tests permissions, job rewards and recovery without real-money incentives."
+      ],
+      "acceptanceWorkflow": [
+        "Contributor identifies the saved Tanduna task revision, repository/base, accepted prerequisites, selected primary or fallback model and effort, and exact required skill versions.",
+        "Contributor performs the task-specific testing procedure and maps each original acceptance criterion to setup, expected result, observed result and reproducible evidence. Failed and unrun checks remain visible.",
+        "Maintainer reproduces the material checks, reviews the scoped patch or design artifact and verifies the stated model/skill evidence. Unsupported model claims or missing evidence remain unresolved rather than accepted automatically.",
+        "Maintainer records acceptance or requested changes against the reviewed revision. A passing format check, generated patch or completed model invocation does not by itself satisfy the task."
+      ],
+      "testingWorkflow": {
+        "mode": "repository-harness-and-runtime",
+        "procedure": "Walk a newcomer through a rule proposal and contest. Attempt an unauthorized rule change and an invalid reward claim; verify the accepted rules, ownership and balances survive both refused actions.",
+        "baselineCommands": [
+          "git rev-parse HEAD",
+          "git status --short",
+          "git diff --check ae132c8c41c1c077878a4629b46f4013a60552f6"
+        ],
+        "commandLimit": "These existing Git commands verify checkout identity and patch hygiene only. They do not replace functional tests.",
+        "runtimePrerequisite": "Exact functional commands, fixtures and paths must be ratified in the execution revision once the prerequisite-selected stack/harness exists. Do not claim these future checks ran.",
+        "evidenceLocation": "docs/work/W4-T1/acceptance.md"
+      },
+      "dependsOnTaskKeys": [
+        "W3-T1",
+        "W3-T2"
+      ],
+      "status": "MAINTAINER_CONTRACT_PREPARED_NOT_EXECUTION_APPROVED"
+    },
+    {
+      "taskKey": "W4-T2",
+      "taskId": "tsk_9393eec6524f494d77562166a9b0e15d",
+      "taskUrl": "https://tanduna.com/p/manyfold-lands/tasks/tsk_9393eec6524f494d77562166a9b0e15d",
+      "title": "Make world history playable",
+      "repositoryUrl": "https://github.com/thepianistdirector/manyfold-lands",
+      "baseBranch": "main",
+      "planningBaseCommit": "ae132c8c41c1c077878a4629b46f4013a60552f6",
+      "baseMeaning": "Verified planning source containing public skills; not a claim that future prerequisite implementation exists.",
+      "executionGate": "Prerequisite results must be accepted and integrated. Maintainer publishes a new task revision against that integrated base before execution; runtime work also needs the real harness and exact allowed paths.",
+      "primaryModel": {
+        "provider": "openai",
+        "model": "gpt-6-astra",
+        "effort": "high"
+      },
+      "fallbackModel": {
+        "provider": "anthropic",
+        "model": "claude-fable-5-1",
+        "effort": "high"
+      },
+      "requiredSkills": [
+        {
+          "name": "tanduna-contribution",
+          "url": "https://raw.githubusercontent.com/thepianistdirector/context-harbor/a288bac1ff8bf87fe382ee6bf15ace4c0a090cbd/.agents/skills/tanduna-contribution/SKILL.md",
+          "version": "a288bac1ff8bf87fe382ee6bf15ace4c0a090cbd"
+        },
+        {
+          "name": "manyfold-lands-validation",
+          "url": "https://raw.githubusercontent.com/thepianistdirector/manyfold-lands/ae132c8c41c1c077878a4629b46f4013a60552f6/.agents/skills/manyfold-lands-validation/SKILL.md",
+          "version": "ae132c8c41c1c077878a4629b46f4013a60552f6"
+        }
+      ],
+      "acceptanceCriteria": [
+        "A returning player can trace a landmark to the event and contributors that created it.",
+        "History survives save migration and does not expose private player information."
+      ],
+      "acceptanceWorkflow": [
+        "Contributor identifies the saved Tanduna task revision, repository/base, accepted prerequisites, selected primary or fallback model and effort, and exact required skill versions.",
+        "Contributor performs the task-specific testing procedure and maps each original acceptance criterion to setup, expected result, observed result and reproducible evidence. Failed and unrun checks remain visible.",
+        "Maintainer reproduces the material checks, reviews the scoped patch or design artifact and verifies the stated model/skill evidence. Unsupported model claims or missing evidence remain unresolved rather than accepted automatically.",
+        "Maintainer records acceptance or requested changes against the reviewed revision. A passing format check, generated patch or completed model invocation does not by itself satisfy the task."
+      ],
+      "testingWorkflow": {
+        "mode": "repository-harness-and-runtime",
+        "procedure": "Create a landmark, record its contributors and event lineage, then save, migrate and reload. Ask a returning player to identify what changed; inspect public history for unintended private information.",
+        "baselineCommands": [
+          "git rev-parse HEAD",
+          "git status --short",
+          "git diff --check ae132c8c41c1c077878a4629b46f4013a60552f6"
+        ],
+        "commandLimit": "These existing Git commands verify checkout identity and patch hygiene only. They do not replace functional tests.",
+        "runtimePrerequisite": "Exact functional commands, fixtures and paths must be ratified in the execution revision once the prerequisite-selected stack/harness exists. Do not claim these future checks ran.",
+        "evidenceLocation": "docs/work/W4-T2/acceptance.md"
+      },
+      "dependsOnTaskKeys": [
+        "W3-T1",
+        "W3-T2"
+      ],
+      "status": "MAINTAINER_CONTRACT_PREPARED_NOT_EXECUTION_APPROVED"
+    },
+    {
+      "taskKey": "W5-T1",
+      "taskId": "tsk_3828425109a222f6a78db7f9f9c1c9e7",
+      "taskUrl": "https://tanduna.com/p/manyfold-lands/tasks/tsk_3828425109a222f6a78db7f9f9c1c9e7",
+      "title": "Publish a region and content kit",
+      "repositoryUrl": "https://github.com/thepianistdirector/manyfold-lands",
+      "baseBranch": "main",
+      "planningBaseCommit": "ae132c8c41c1c077878a4629b46f4013a60552f6",
+      "baseMeaning": "Verified planning source containing public skills; not a claim that future prerequisite implementation exists.",
+      "executionGate": "Prerequisite results must be accepted and integrated. Maintainer publishes a new task revision against that integrated base before execution; runtime work also needs the real harness and exact allowed paths.",
+      "primaryModel": {
+        "provider": "openai",
+        "model": "gpt-6-astra",
+        "effort": "high"
+      },
+      "fallbackModel": {
+        "provider": "anthropic",
+        "model": "claude-fable-5-1",
+        "effort": "high"
+      },
+      "requiredSkills": [
+        {
+          "name": "tanduna-contribution",
+          "url": "https://raw.githubusercontent.com/thepianistdirector/context-harbor/a288bac1ff8bf87fe382ee6bf15ace4c0a090cbd/.agents/skills/tanduna-contribution/SKILL.md",
+          "version": "a288bac1ff8bf87fe382ee6bf15ace4c0a090cbd"
+        },
+        {
+          "name": "manyfold-lands-validation",
+          "url": "https://raw.githubusercontent.com/thepianistdirector/manyfold-lands/ae132c8c41c1c077878a4629b46f4013a60552f6/.agents/skills/manyfold-lands-validation/SKILL.md",
+          "version": "ae132c8c41c1c077878a4629b46f4013a60552f6"
+        }
+      ],
+      "acceptanceCriteria": [
+        "A second operator installs the reference world using only published instructions.",
+        "An incompatible content pack fails clearly without corrupting the saved world."
+      ],
+      "acceptanceWorkflow": [
+        "Contributor identifies the saved Tanduna task revision, repository/base, accepted prerequisites, selected primary or fallback model and effort, and exact required skill versions.",
+        "Contributor performs the task-specific testing procedure and maps each original acceptance criterion to setup, expected result, observed result and reproducible evidence. Failed and unrun checks remain visible.",
+        "Maintainer reproduces the material checks, reviews the scoped patch or design artifact and verifies the stated model/skill evidence. Unsupported model claims or missing evidence remain unresolved rather than accepted automatically.",
+        "Maintainer records acceptance or requested changes against the reviewed revision. A passing format check, generated patch or completed model invocation does not by itself satisfy the task."
+      ],
+      "testingWorkflow": {
+        "mode": "repository-harness-and-runtime",
+        "procedure": "Ask a second operator to install a clean reference region from the published instructions. Load a compatible pack and then an incompatible one; verify the latter fails clearly while the original save remains usable.",
+        "baselineCommands": [
+          "git rev-parse HEAD",
+          "git status --short",
+          "git diff --check ae132c8c41c1c077878a4629b46f4013a60552f6"
+        ],
+        "commandLimit": "These existing Git commands verify checkout identity and patch hygiene only. They do not replace functional tests.",
+        "runtimePrerequisite": "Exact functional commands, fixtures and paths must be ratified in the execution revision once the prerequisite-selected stack/harness exists. Do not claim these future checks ran.",
+        "evidenceLocation": "docs/work/W5-T1/acceptance.md"
+      },
+      "dependsOnTaskKeys": [
+        "W4-T1",
+        "W4-T2"
+      ],
+      "status": "MAINTAINER_CONTRACT_PREPARED_NOT_EXECUTION_APPROVED"
+    },
+    {
+      "taskKey": "W5-T2",
+      "taskId": "tsk_bc5b127286096a515b5ddf479515c5b4",
+      "taskUrl": "https://tanduna.com/p/manyfold-lands/tasks/tsk_bc5b127286096a515b5ddf479515c5b4",
+      "title": "Rehearse trade and abuse across regions",
+      "repositoryUrl": "https://github.com/thepianistdirector/manyfold-lands",
+      "baseBranch": "main",
+      "planningBaseCommit": "ae132c8c41c1c077878a4629b46f4013a60552f6",
+      "baseMeaning": "Verified planning source containing public skills; not a claim that future prerequisite implementation exists.",
+      "executionGate": "Prerequisite results must be accepted and integrated. Maintainer publishes a new task revision against that integrated base before execution; runtime work also needs the real harness and exact allowed paths.",
+      "primaryModel": {
+        "provider": "openai",
+        "model": "gpt-6-astra",
+        "effort": "high"
+      },
+      "fallbackModel": {
+        "provider": "anthropic",
+        "model": "claude-fable-5-1",
+        "effort": "high"
+      },
+      "requiredSkills": [
+        {
+          "name": "tanduna-contribution",
+          "url": "https://raw.githubusercontent.com/thepianistdirector/context-harbor/a288bac1ff8bf87fe382ee6bf15ace4c0a090cbd/.agents/skills/tanduna-contribution/SKILL.md",
+          "version": "a288bac1ff8bf87fe382ee6bf15ace4c0a090cbd"
+        },
+        {
+          "name": "manyfold-lands-validation",
+          "url": "https://raw.githubusercontent.com/thepianistdirector/manyfold-lands/ae132c8c41c1c077878a4629b46f4013a60552f6/.agents/skills/manyfold-lands-validation/SKILL.md",
+          "version": "ae132c8c41c1c077878a4629b46f4013a60552f6"
+        }
+      ],
+      "acceptanceCriteria": [
+        "Interrupted transfers settle once or recover ownership visibly.",
+        "Run adversarial economy and moderation scenarios before enabling persistent inter-region trade."
+      ],
+      "acceptanceWorkflow": [
+        "Contributor identifies the saved Tanduna task revision, repository/base, accepted prerequisites, selected primary or fallback model and effort, and exact required skill versions.",
+        "Contributor performs the task-specific testing procedure and maps each original acceptance criterion to setup, expected result, observed result and reproducible evidence. Failed and unrun checks remain visible.",
+        "Maintainer reproduces the material checks, reviews the scoped patch or design artifact and verifies the stated model/skill evidence. Unsupported model claims or missing evidence remain unresolved rather than accepted automatically.",
+        "Maintainer records acceptance or requested changes against the reviewed revision. A passing format check, generated patch or completed model invocation does not by itself satisfy the task."
+      ],
+      "testingWorkflow": {
+        "mode": "repository-harness-and-runtime",
+        "procedure": "Interrupt a region transfer before dispatch, after receipt and before acknowledgement, then retry. Reconcile both region ledgers and inspect griefing/abuse controls without introducing real-money incentives.",
+        "baselineCommands": [
+          "git rev-parse HEAD",
+          "git status --short",
+          "git diff --check ae132c8c41c1c077878a4629b46f4013a60552f6"
+        ],
+        "commandLimit": "These existing Git commands verify checkout identity and patch hygiene only. They do not replace functional tests.",
+        "runtimePrerequisite": "Exact functional commands, fixtures and paths must be ratified in the execution revision once the prerequisite-selected stack/harness exists. Do not claim these future checks ran.",
+        "evidenceLocation": "docs/work/W5-T2/acceptance.md"
+      },
+      "dependsOnTaskKeys": [
+        "W4-T1",
+        "W4-T2"
+      ],
+      "status": "MAINTAINER_CONTRACT_PREPARED_NOT_EXECUTION_APPROVED"
+    },
+    {
+      "taskKey": "W6-T1",
+      "taskId": "tsk_a350d4d722e1f9ce7d3d6d08e87e2f52",
+      "taskUrl": "https://tanduna.com/p/manyfold-lands/tasks/tsk_a350d4d722e1f9ce7d3d6d08e87e2f52",
+      "title": "Measure capacity and hosting cost",
+      "repositoryUrl": "https://github.com/thepianistdirector/manyfold-lands",
+      "baseBranch": "main",
+      "planningBaseCommit": "ae132c8c41c1c077878a4629b46f4013a60552f6",
+      "baseMeaning": "Verified planning source containing public skills; not a claim that future prerequisite implementation exists.",
+      "executionGate": "Prerequisite results must be accepted and integrated. Maintainer publishes a new task revision against that integrated base before execution; runtime work also needs the real harness and exact allowed paths.",
+      "primaryModel": {
+        "provider": "openai",
+        "model": "gpt-6-astra",
+        "effort": "high"
+      },
+      "fallbackModel": {
+        "provider": "anthropic",
+        "model": "claude-fable-5-1",
+        "effort": "high"
+      },
+      "requiredSkills": [
+        {
+          "name": "tanduna-contribution",
+          "url": "https://raw.githubusercontent.com/thepianistdirector/context-harbor/a288bac1ff8bf87fe382ee6bf15ace4c0a090cbd/.agents/skills/tanduna-contribution/SKILL.md",
+          "version": "a288bac1ff8bf87fe382ee6bf15ace4c0a090cbd"
+        },
+        {
+          "name": "manyfold-lands-validation",
+          "url": "https://raw.githubusercontent.com/thepianistdirector/manyfold-lands/ae132c8c41c1c077878a4629b46f4013a60552f6/.agents/skills/manyfold-lands-validation/SKILL.md",
+          "version": "ae132c8c41c1c077878a4629b46f4013a60552f6"
+        }
+      ],
+      "acceptanceCriteria": [
+        "Publish tested concurrency, latency and cost with hardware and scenario details.",
+        "Demonstrate backup restoration and controlled capacity refusal under overload."
+      ],
+      "acceptanceWorkflow": [
+        "Contributor identifies the saved Tanduna task revision, repository/base, accepted prerequisites, selected primary or fallback model and effort, and exact required skill versions.",
+        "Contributor performs the task-specific testing procedure and maps each original acceptance criterion to setup, expected result, observed result and reproducible evidence. Failed and unrun checks remain visible.",
+        "Maintainer reproduces the material checks, reviews the scoped patch or design artifact and verifies the stated model/skill evidence. Unsupported model claims or missing evidence remain unresolved rather than accepted automatically.",
+        "Maintainer records acceptance or requested changes against the reviewed revision. A passing format check, generated patch or completed model invocation does not by itself satisfy the task."
+      ],
+      "testingWorkflow": {
+        "mode": "repository-harness-and-runtime",
+        "procedure": "Run a documented load progression on named hardware with a fixed world/workload. Report sustained clients, server timing, bandwidth, duration and hosting assumptions, including the first workload that misses the agreed target.",
+        "baselineCommands": [
+          "git rev-parse HEAD",
+          "git status --short",
+          "git diff --check ae132c8c41c1c077878a4629b46f4013a60552f6"
+        ],
+        "commandLimit": "These existing Git commands verify checkout identity and patch hygiene only. They do not replace functional tests.",
+        "runtimePrerequisite": "Exact functional commands, fixtures and paths must be ratified in the execution revision once the prerequisite-selected stack/harness exists. Do not claim these future checks ran.",
+        "evidenceLocation": "docs/work/W6-T1/acceptance.md"
+      },
+      "dependsOnTaskKeys": [
+        "W5-T1",
+        "W5-T2"
+      ],
+      "status": "MAINTAINER_CONTRACT_PREPARED_NOT_EXECUTION_APPROVED"
+    },
+    {
+      "taskKey": "W6-T2",
+      "taskId": "tsk_0843fc6641dc13d3501c31d8c6f47681",
+      "taskUrl": "https://tanduna.com/p/manyfold-lands/tasks/tsk_0843fc6641dc13d3501c31d8c6f47681",
+      "title": "Run an accessible community season",
+      "repositoryUrl": "https://github.com/thepianistdirector/manyfold-lands",
+      "baseBranch": "main",
+      "planningBaseCommit": "ae132c8c41c1c077878a4629b46f4013a60552f6",
+      "baseMeaning": "Verified planning source containing public skills; not a claim that future prerequisite implementation exists.",
+      "executionGate": "Prerequisite results must be accepted and integrated. Maintainer publishes a new task revision against that integrated base before execution; runtime work also needs the real harness and exact allowed paths.",
+      "primaryModel": {
+        "provider": "openai",
+        "model": "gpt-6-astra",
+        "effort": "high"
+      },
+      "fallbackModel": {
+        "provider": "anthropic",
+        "model": "claude-fable-5-1",
+        "effort": "high"
+      },
+      "requiredSkills": [
+        {
+          "name": "tanduna-contribution",
+          "url": "https://raw.githubusercontent.com/thepianistdirector/context-harbor/a288bac1ff8bf87fe382ee6bf15ace4c0a090cbd/.agents/skills/tanduna-contribution/SKILL.md",
+          "version": "a288bac1ff8bf87fe382ee6bf15ace4c0a090cbd"
+        },
+        {
+          "name": "manyfold-lands-validation",
+          "url": "https://raw.githubusercontent.com/thepianistdirector/manyfold-lands/ae132c8c41c1c077878a4629b46f4013a60552f6/.agents/skills/manyfold-lands-validation/SKILL.md",
+          "version": "ae132c8c41c1c077878a4629b46f4013a60552f6"
+        }
+      ],
+      "acceptanceCriteria": [
+        "Keyboard, readable UI and onboarding are tested by players with varied needs.",
+        "Publish retention, moderation burden and fun findings without treating a pilot as global-scale proof."
+      ],
+      "acceptanceWorkflow": [
+        "Contributor identifies the saved Tanduna task revision, repository/base, accepted prerequisites, selected primary or fallback model and effort, and exact required skill versions.",
+        "Contributor performs the task-specific testing procedure and maps each original acceptance criterion to setup, expected result, observed result and reproducible evidence. Failed and unrun checks remain visible.",
+        "Maintainer reproduces the material checks, reviews the scoped patch or design artifact and verifies the stated model/skill evidence. Unsupported model claims or missing evidence remain unresolved rather than accepted automatically.",
+        "Maintainer records acceptance or requested changes against the reviewed revision. A passing format check, generated patch or completed model invocation does not by itself satisfy the task."
+      ],
+      "testingWorkflow": {
+        "mode": "manual-protocol",
+        "procedure": "Run the limited community season with the agreed accessibility modes and moderation procedure. Record onboarding, returning participation, recovery incidents and unresolved barriers; keep measured player counts separate from projections.",
+        "baselineCommands": [
+          "git rev-parse HEAD",
+          "git status --short",
+          "git diff --check ae132c8c41c1c077878a4629b46f4013a60552f6"
+        ],
+        "commandLimit": "These existing Git commands verify checkout identity and patch hygiene only. They do not replace functional tests.",
+        "runtimePrerequisite": null,
+        "evidenceLocation": "docs/work/W6-T2/acceptance.md"
+      },
+      "dependsOnTaskKeys": [
+        "W5-T1",
+        "W5-T2"
+      ],
+      "status": "MAINTAINER_CONTRACT_PREPARED_NOT_EXECUTION_APPROVED"
+    }
+  ]
+}
