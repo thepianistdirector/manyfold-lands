@@ -1,0 +1,55 @@
+name: CI
+
+# Runs on GitHub-hosted ubuntu-latest (0 InstaBox starts) and gates PR runs on
+# merge-readiness (`ready-to-merge` label on a non-draft PR) per owner rule
+# 2026-12-08-global-instabox-starts-efficiency-c7e182.
+on:
+  pull_request:
+    types: [labeled, ready_for_review, synchronize, reopened]
+  workflow_dispatch:
+  push:
+    branches: [main]
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+permissions:
+  contents: read
+
+jobs:
+  repo-checks:
+    if: >-
+      github.event_name != 'pull_request' ||
+      (!github.event.pull_request.draft && contains(github.event.pull_request.labels.*.name, 'ready-to-merge'))
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Check LICENSE leading whitespace and AGPL-3.0 header
+        run: |
+          python3 - <<'PY'
+          with open("LICENSE", "r", encoding="utf-8") as f:
+              text = f.read()
+          assert text, "LICENSE is empty"
+          assert not text[0].isspace(), f"LICENSE starts with whitespace: {text[:30]!r}"
+          assert text.startswith("GNU AFFERO GENERAL PUBLIC LICENSE"), "Unexpected LICENSE header"
+          print("LICENSE check passed")
+          PY
+
+      - name: Validate JSON files
+        run: |
+          python3 - <<'PY'
+          import json
+          for path in ("project-plan.json", "task-contracts.json", ".github/review-models.json"):
+              with open(path, "r", encoding="utf-8") as f:
+                  json.load(f)
+              print(f"Valid JSON: {path}")
+          PY
+
+      - name: Check core documentation files exist
+        run: |
+          for f in README.md ROADMAP.md CONTRIBUTING.md AGENTS.md PROGRESS.md BLOCKERS.md LICENSE; do
+            test -s "$f" || { echo "Missing or empty: $f"; exit 1; }
+          done
+          echo "Core docs check passed"

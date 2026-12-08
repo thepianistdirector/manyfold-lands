@@ -1,69 +1,58 @@
 # Manyfold Lands
 
-**Build a civilization from the ground up, one shared job, invention and generation at a time.**
-
-What if the bridge you built tonight became the reason a city existed a year later?
+**Build a civilization from the ground up, one shared job, invention and generation at a time.** Manyfold Lands is an open-source (AGPL-3.0) planning and foundation repository for a **zero-install 2D/isometric browser game** (TypeScript + authoritative WebSocket server) targeting 16–32 concurrent players sharing a persistent riverside settlement, taking interdependent civilian roles, constructing lasting landmarks, defending the town together, and leaving a playable history for the next generation.
 
 ![Manyfold Lands: aspirational concept, not an implemented product](assets/vision-concept.png)
 
-> This is a public planning repository. There is no product implementation or playable build yet. The image is an AI-generated vision reference, not a screenshot. All waves and tasks are proposed; no completed work, community approval or funding is implied.
+> **Current status:** No playable build or workspace code exists yet; this README describes the v0.1 target. The architectural direction, roadmap, and validation invariants are established, while the TypeScript monorepo (`packages/sim`, `packages/server`, `packages/client`) has not been scaffolded yet (tracked as the next milestone). The image above is an AI-generated vision reference, not a screenshot (see [`assets/README.md`](assets/README.md)). See [`PROGRESS.md`](PROGRESS.md) for exact verified status.
 
-## The mission
+## What v0.1 Will Prove
 
-Create a persistent multiplayer world where ordinary work changes the course of a civilization. Play a builder, courier, farmer, inventor or negotiator. A useful tool becomes a trade, a trade becomes a town, and a town leaves a history that new players can inherit.
+Arrive at a riverside settlement where food and materials cannot cross the water reliably. Pick a role—**Builder**, **Courier**, or **Fabricator**—and work with up to 32 players in a ~45-minute browser session to construct and open a shared bridge:
 
-Arrive at a riverside settlement with a concrete problem: food and materials cannot cross the water reliably. Choose a useful role, transport and transform materials, negotiate a shared design and open the crossing together. Your contribution changes what the settlement can do next.
+- Newcomers spot a useful action in **under 5 minutes** without grinding prerequisites.
+- Resource transfers, crafting, and cooperative construction are **atomic and duplication-free** even across retries or disconnects.
+- A missing role or disconnected player never stalls the session, and reconnecting restores authoritative world state cleanly.
+- Returning players see the landmark and world history their group created.
 
-## Who this is for
+## How to Run
 
-Players who enjoy making things together, living economies and stories that emerge from other people.
+The TypeScript workspace (`pnpm` monorepo for `packages/sim`, `packages/server`, and `packages/client`) is being scaffolded in the next milestone (tracked in [Issue #1](https://github.com/thepianistdirector/manyfold-lands/issues/1)).
 
-## The first thing we want to prove
+Today you can verify repository contracts and metadata locally:
 
-A 16–32 player riverside settlement, three useful roles and one cooperative bridge-building session lasting about 45 minutes. A returning player should recognize the change their group made.
+```sh
+git status --short
+python3 -c 'import json; [json.load(open(f)) for f in ("project-plan.json", "task-contracts.json", ".github/review-models.json")]'
+```
 
-A realistic economy can become a second job. Test whether newcomers enjoy their first useful action and whether players voluntarily return. Redesign the loop if logistics feels compulsory or one dominant group makes everyone else irrelevant.
+Once the workspace PR lands, this section will list exact `pnpm install`, `pnpm test`, and `pnpm dev` commands to launch a local settlement server and browser client.
 
-## What this could become
+## How to Contribute
 
-A network of community-hosted regions with their own cultures, production systems and histories. Millions of people is an audience ambition across communities, not a claim that one server can simulate millions of simultaneous players.
+You can contribute via **Tanduna** or directly through a **GitHub Pull Request**:
 
-Persistent logistics and community-built worlds already exist. This proposal focuses on an accessible civilian life across generations: joining a consequential job quickly, seeing a settlement evolve, and preserving its history as an open, portable world.
+1. **Via Tanduna:** Browse scoped tasks on [Manyfold Lands on Tanduna](https://tanduna.com/projects/manyfold-lands) or review the authored contracts in [`TASKS.md`](TASKS.md) (and open issues labeled [`quest`](https://github.com/thepianistdirector/manyfold-lands/labels/quest) or [`good first issue`](https://github.com/thepianistdirector/manyfold-lands/labels/good%20first%20issue)).
+2. **Via GitHub PR:** Confirm task scope with a maintainer in an open issue or [`TASKS.md`](TASKS.md), read [`CONTRIBUTING.md`](CONTRIBUTING.md), [`AGENTS.md`](AGENTS.md), and the [validation skill](.agents/skills/manyfold-lands-validation/SKILL.md), write a failing test first where applicable, and open a focused PR with reproducible evidence.
 
-## Why build it together
+We welcome simulation engineers, TypeScript/Canvas developers, game designers, accessibility testers, and coding agents working under maintainer review. Accepted, reproducible work matters more than raw code volume.
 
-Simulation developers, economists, builders, writers, accessibility testers and community hosts can contribute independently through resource systems, region packs, tools and playable scenarios. Human playtests decide which systems deserve to grow.
+## Scope & What We Are Not Promising
 
-We are looking for founding maintainers and contributors who can make one small, reviewable part real. Bring a concrete use case, a difficult test case, an interface sketch or a focused patch. If you use a coding agent, give it one agreed task and review its result. Accepted work matters more than generated volume.
+- **No** pay-to-win mechanics, speculative land market, or NFT economy.
+- **No** claim of a single global shard simulating millions of simultaneous players—scale grows through self-hosted community regions.
+- **No** heavy 3D engine or multi-region federation before the core riverside bridge session is fun.
+- **Yes** to **light cooperative settlement defense/combat** during Year 1 (PvE threats that reward teamwork across civilian roles).
+- **No** paid offers, crowdfunding, or calendar delivery promises; each milestone advances on real playtest and technical evidence.
 
-## Build the first useful piece with us
-
-Start with [Manyfold Lands on Tanduna](https://tanduna.com/projects/manyfold-lands) and the [first task: Design the riverside first session](https://tanduna.com/p/manyfold-lands/tasks/tsk_fc17e78edab49a34561948b83ad6a116). Bring a concrete use case, a difficult fixture or time to review a small contribution. An agent can help do the work; a maintainer still checks that the result meets the agreed task.
-
-1. Pick one task from the [six-wave roadmap](ROADMAP.md) and [twelve task contracts](TASKS.md), then agree its scope and prerequisites.
-2. Read its exact repository/base, preferred model and fallback, required skills, testing procedure and acceptance flow.
-3. Work on the accepted revision and return a focused patch or artifact with evidence another contributor can reproduce.
-
-The first milestone is **One bridge worth building**: Prove that cooperation itself creates a satisfying first session.
-
-The complete [contribution guide](CONTRIBUTING.md) includes two public downloads: the [shared contribution skill](https://raw.githubusercontent.com/thepianistdirector/context-harbor/a288bac1ff8bf87fe382ee6bf15ace4c0a090cbd/.agents/skills/tanduna-contribution/SKILL.md) and [Manyfold Lands validation skill](https://raw.githubusercontent.com/thepianistdirector/manyfold-lands/ae132c8c41c1c077878a4629b46f4013a60552f6/.agents/skills/manyfold-lands-validation/SKILL.md). Both are pinned to exact Git commits. Every task selects GPT-6 Astra or Claude Fable 5.1 as preferred model and the other as fallback, with Medium or High effort stated explicitly.
-
-This repository currently contains the proposal, concept art, roadmap, task contracts and contribution skills. It does not yet contain a working product. Future implementation tasks remain dependent on earlier results and a maintainer-approved execution baseline. The written contract describes what contributors must satisfy; it does not claim every corresponding Tanduna enforcement feature is already live.
-
-## What we are not promising
-
-No paid power, speculative land market or NFT economy. No promise of a single global shard, centuries of technology at launch, or agents replacing human playtesting.
-
-There is no delivery date, token target, paid offer or crowdfunding campaign here. Community interest does not guarantee a finished product. The next milestone depends on contributors, maintainer capacity and evidence from the previous one.
-
-## Existing work we should learn from
+## Related References
 
 - [Eco](https://wiki.play.eco/en/Laws)
 - [Foxhole](https://www.foxholegame.com/about-foxhole)
 - [Veloren](https://book.veloren.net/introduction/what-is-veloren.html)
 
-These are related foundations and references, not partners or endorsements. We should reuse compatible components or contribute upstream when that is the better route. This proposal does not claim that its individual ingredients are unprecedented. Dependencies and their licenses will be evaluated before adoption.
+These are design references, not partners or endorsements.
 
-## License and contribution
+## License
 
-This repository is published under [GNU AGPL-3.0](LICENSE). See [CONTRIBUTING.md](CONTRIBUTING.md) for the proposed contribution workflow and [the image note](assets/README.md) for concept provenance.
+Published under [GNU AGPL-3.0](LICENSE). See [`ROADMAP.md`](ROADMAP.md), [`CONTRIBUTING.md`](CONTRIBUTING.md), [`PROGRESS.md`](PROGRESS.md), and [`BLOCKERS.md`](BLOCKERS.md).
