@@ -1,0 +1,43 @@
+name: CI
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  repo-checks:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Check LICENSE leading whitespace and AGPL-3.0 header
+        run: |
+          python3 - <<'PY'
+          with open("LICENSE", "r", encoding="utf-8") as f:
+              text = f.read()
+          assert text, "LICENSE is empty"
+          assert not text[0].isspace(), f"LICENSE starts with whitespace: {text[:30]!r}"
+          assert text.startswith("GNU AFFERO GENERAL PUBLIC LICENSE"), "Unexpected LICENSE header"
+          print("LICENSE check passed")
+          PY
+
+      - name: Validate JSON files
+        run: |
+          python3 - <<'PY'
+          import json
+          for path in ("project-plan.json", "task-contracts.json", ".github/review-models.json"):
+              with open(path, "r", encoding="utf-8") as f:
+                  json.load(f)
+              print(f"Valid JSON: {path}")
+          PY
+
+      - name: Check core documentation files exist
+        run: |
+          for f in README.md ROADMAP.md CONTRIBUTING.md AGENTS.md PROGRESS.md BLOCKERS.md LICENSE; do
+            test -s "$f" || { echo "Missing or empty: $f"; exit 1; }
+          done
+          echo "Core docs check passed"

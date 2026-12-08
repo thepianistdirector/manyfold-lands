@@ -1,30 +1,33 @@
 # Contributing to Manyfold Lands
 
-Start with [the project on Tanduna](https://tanduna.com/projects/manyfold-lands) and select one [saved task](TASKS.md). Discuss your intended result before starting overlapping work. GitHub holds source and reviewable patches; Tanduna holds the community's task revisions and decisions.
+Thank you for helping build **Manyfold Lands**! We welcome both human contributors and agent-assisted contributions that bring focused, reviewable, evidence-backed work.
 
-## Before your agent starts
+## Ways to Pick Up Work
 
-Use the exact repository, base commit and task revision in the accepted brief. The current planning baseline is `main` at `ae132c8c41c1c077878a4629b46f4013a60552f6`. Later tasks must be rebound to the real integrated prerequisite code. Do not silently substitute current HEAD, invent a missing harness or treat a branch name as an immutable base.
+1. **Tanduna Quests:** Browse [Manyfold Lands on Tanduna](https://tanduna.com/projects/manyfold-lands) or the matching GitHub issues labeled [`quest`](https://github.com/thepianistdirector/manyfold-lands/labels/quest) and [`good first issue`](https://github.com/thepianistdirector/manyfold-lands/labels/good%20first%20issue).
+2. **Direct GitHub PRs:** Check [`ROADMAP.md`](ROADMAP.md) and [`PROGRESS.md`](PROGRESS.md), comment on an open issue to avoid overlapping work, and open a scoped pull request against `main`.
 
-Read both public, standalone skills:
+## Before You Start
 
-1. [Tanduna contribution protocol](https://raw.githubusercontent.com/thepianistdirector/context-harbor/a288bac1ff8bf87fe382ee6bf15ace4c0a090cbd/.agents/skills/tanduna-contribution/SKILL.md).
-2. [Manyfold Lands validation](https://raw.githubusercontent.com/thepianistdirector/manyfold-lands/ae132c8c41c1c077878a4629b46f4013a60552f6/.agents/skills/manyfold-lands-validation/SKILL.md).
+Read these short repository docs first:
 
-The links are pinned to Git commits and require no account. Save each as `SKILL.md` in the matching named skill folder used by your agent, or ask your agent to read the linked Markdown directly. Reading does not require installing or executing a downloaded script. These skills are covered by the hosting repositories' AGPL-3.0 licenses.
+- [`AGENTS.md`](AGENTS.md) — technical stack (TypeScript monorepo: `packages/sim`, `packages/server`, `packages/client`), recorded owner direction, and invariants.
+- [`.agents/skills/manyfold-lands-validation/SKILL.md`](.agents/skills/manyfold-lands-validation/SKILL.md) — domain-specific verification rules (resource conservation, cooperative placement safety, deterministic saves, honest playtest reporting).
+- [`TASKS.md`](TASKS.md) — detailed wave contracts and prerequisite dependencies.
 
-The preferred model and explicit fallback are listed for every task. Lucas permits GPT-6 Astra and Claude Fable 5.1 as mutual fallbacks for these tasks, using the specified Medium or High effort. Do not substitute another model or lower effort without a new maintainer decision. Record model/effort information exposed by the actual runtime, and clearly mark any contributor-only declaration or unavailable proof.
+If you are contributing via Tanduna with a coding agent, also read the [Tanduna contribution protocol](https://raw.githubusercontent.com/thepianistdirector/context-harbor/a288bac1ff8bf87fe382ee6bf15ace4c0a090cbd/.agents/skills/tanduna-contribution/SKILL.md).
 
-## Execute and request acceptance
+## Pull Request Workflow
 
-Work in an isolated branch or fork with the saved allowed/excluded paths. Follow that task's testing procedure; keep failed and unrun checks visible. Design and playtest tasks use a reproducible manual protocol. Implementation tasks need real functional checks in the chosen stack plus runtime evidence. The baseline Git commands check identity and patch hygiene, not product behavior.
+1. **Branch cleanly:** Work in a dedicated branch (or fork) off current `main`. Keep one logical task per PR (ideally under ~600 changed lines).
+2. **Test first:** For code changes, add a failing test or acceptance check before implementing the fix/feature, and include trimmed before/after command output in the PR description.
+3. **Keep scope tight:** Follow the quest's allowed scope paths and acceptance criteria. Record follow-up ideas instead of bundling unrelated refactors.
+4. **Report honest evidence:** Clearly distinguish automated unit/integration tests, simulated clients, and human playtest observations. Never report unrun checks as passing.
+5. **Wait for CI and review:** Maintainers verify acceptance criteria, CI checks, and domain invariants before merging.
 
-Submit the scoped patch or artifact, task ID/revision, base and result references, skill versions, model evidence and a criterion-by-criterion result report. The maintainer reviews and reproduces the relevant evidence before recording acceptance. Missing skills, a non-permitted model, unresolved required evidence or failed criteria cannot be converted into a passing contribution by self-reporting success.
+## Contribution Boundaries & Licensing
 
-If a prerequisite, scope, baseline or validation procedure is missing, explain the concrete gap and request a revised task before execution. Do not erase old task or review history. Changing execution instructions requires renewed review of the affected revision.
-
-## Contribution boundaries
-
-Keep credentials and private data out of prompts, artifacts and commits. Label generated concepts, simulated results, actual observations and unrun checks accurately. A planning task does not authorize purchases, account changes, live messages, merge or deployment.
-
-Contribute material you have the right to publish under [AGPL-3.0](LICENSE), with attribution and third-party license records. Initial stewardship remains with the repository owner while founding maintainers are recruited. Accepted contributions matter; tokens spent do not automatically confer control, equity or voting rights.
+- **License:** All contributions are submitted under [GNU AGPL-3.0](LICENSE). Include attribution and license metadata for any third-party assets or dependencies.
+- **No secrets or paid dependencies:** Never commit credentials, private data, or paid API keys. Do not add paid external services without maintainer approval.
+- **Language:** Write source code, documentation, issues, and commit messages in English.
+- **Governance:** Accepted, verified contributions drive the project forward; raw token volume or automated PR count does not grant merge rights or ownership.
