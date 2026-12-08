@@ -4,7 +4,7 @@
 
 ![Manyfold Lands: aspirational concept, not an implemented product](assets/vision-concept.png)
 
-> **Current status:** No playable build or workspace code exists yet; this README describes the v0.1 target. The architectural direction, roadmap, and validation invariants are established, while the TypeScript monorepo (`packages/sim`, `packages/server`, `packages/client`) has not been scaffolded yet (tracked as the next milestone). The image above is an AI-generated vision reference, not a screenshot (see [`assets/README.md`](assets/README.md)). See [`PROGRESS.md`](PROGRESS.md) for exact verified status.
+> **Current status:** Early TypeScript monorepo scaffold (`packages/sim`, `packages/server`, `packages/client`) plus W1-T1 riverside session design spec (`docs/design/riverside-first-session.md`). No playable client or multiplayer server exists yet; this README describes the v0.1 target. The image above is an AI-generated vision reference, not a screenshot (see [`assets/README.md`](assets/README.md)). See [`PROGRESS.md`](PROGRESS.md) for exact verified status.
 
 ## What v0.1 Will Prove
 
@@ -17,16 +17,15 @@ Arrive at a riverside settlement where food and materials cannot cross the water
 
 ## How to Run
 
-The TypeScript workspace (`pnpm` monorepo for `packages/sim`, `packages/server`, and `packages/client`) is being scaffolded in the next milestone (tracked in [Issue #1](https://github.com/thepianistdirector/manyfold-lands/issues/1)).
-
-Today you can verify repository contracts and metadata locally:
+Requires Node.js >= 22 and `pnpm`:
 
 ```sh
-git status --short
-python3 -c 'import json; [json.load(open(f)) for f in ("project-plan.json", "task-contracts.json", ".github/review-models.json")]'
+pnpm install --frozen-lockfile
+pnpm typecheck
+pnpm test
 ```
 
-Once the workspace PR lands, this section will list exact `pnpm install`, `pnpm test`, and `pnpm dev` commands to launch a local settlement server and browser client.
+Playable local server and browser client commands (`pnpm dev`) will be added as the W3 server and client milestones land (tracked in [Issue #1](https://github.com/thepianistdirector/manyfold-lands/issues/1)).
 
 ## How to Contribute
 
