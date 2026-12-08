@@ -50,7 +50,28 @@ jobs:
 
       - name: Check core documentation files exist
         run: |
-          for f in README.md ROADMAP.md CONTRIBUTING.md AGENTS.md PROGRESS.md BLOCKERS.md LICENSE; do
+          for f in README.md ROADMAP.md CONTRIBUTING.md AGENTS.md PROGRESS.md BLOCKERS.md LICENSE docs/design/riverside-first-session.md; do
             test -s "$f" || { echo "Missing or empty: $f"; exit 1; }
           done
           echo "Core docs check passed"
+
+  workspace-checks:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: pnpm/action-setup@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: pnpm
+
+      - name: Install workspace dependencies
+        run: pnpm install --frozen-lockfile
+
+      - name: Typecheck workspace
+        run: pnpm typecheck
+
+      - name: Run workspace unit tests
+        run: pnpm test
