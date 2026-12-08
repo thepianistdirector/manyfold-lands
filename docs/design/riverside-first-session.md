@@ -56,12 +56,12 @@ To validate this design reproducibly before live multiplayer sessions, fix these
   - Bank segments (1 and 6): `2 stone, 2 planks, 1 rope` each.
   - Mid-river segments (2, 3, 4, and 5): `2 stone, 4 planks, 2 rope` each.
   - Total bridge materials required: `12 stone, 20 planks, 10 rope`.
-- **Turn pacing & checkpoints:** Each player takes 1 role action (haul up to 6 items, craft 1 recipe, contribute materials to the active segment, or hot-swap role at camp) per **3-minute turn**:
+- **Turn pacing & checkpoints:** Each player takes **1 role action** (haul up to 6 items between two depots, craft 1 recipe, contribute available needed materials from Bridgehead to the active segment, or hot-swap role at camp) per **2.5-minute turn**:
   - **Minute 5** = end of Turn 2 (2 actions per player).
-  - **Minute 15** = end of Turn 5 (5 actions per player).
-  - **Minute 45** = end of Turn 15 (15 actions per player).
+  - **Minute 15** = end of Turn 6 (6 actions per player).
+  - **Minute 45** = end of Turn 18 (18 actions per player).
 
 **Procedure:**
-1. **Run A (Full 3-role team — 1 Builder, 1 Courier, 1 Fabricator):** Walk Turns 1–15 with the fixed stockpiles, yields, and segment costs above. At minutes 5, 15, and 45, record each role's next useful action, any idle turn or stall, and bridge progress.
-2. **Run B (Missing-role & disconnect stress test):** Start with the same 3-role team, remove the Fabricator after Turn 3 (~minute 9), and simulate the Courier disconnecting while carrying `4 timber` on Turn 6 (~minute 18). Verify camp role hot-swap and authoritative depot return allow the remaining 2 players to finish or recover without soft-locking or losing/duplicating items.
-3. **Evidence rule:** Record setup, turn log, stalls, recovery, and `PASS / FAIL / NOT RUN` per criterion in [`docs/work/W1-T1/acceptance.md`](../work/W1-T1/acceptance.md), explicitly distinguishing paper/synthetic walkthroughs from live human playtests.
+1. **Run A (Full 3-role team — 1 Builder, 1 Courier, 1 Fabricator):** Walk Turns 1–18 with the fixed stockpiles, yields, and segment costs above. At minutes 5 (Turn 2), 15 (Turn 6), and 45 (Turn 18), record each role's next useful action, any idle turn or stall, and bridge progress.
+2. **Run B (Missing-role & disconnect stress test):** Start with the same 3-role team, remove the Fabricator after Turn 3 (minute 7.5), and simulate the Courier disconnecting while carrying `4 timber` on Turn 6 (minute 15.0), leaving 1 surviving player. Verify camp role hot-swap and authoritative depot return allow the surviving player to keep advancing the bridge without soft-locking or losing/duplicating items.
+3. **Evidence rule:** Record setup, exact turn log, stalls, recovery, and `PASS / FAIL / NOT RUN` per criterion in [`docs/work/W1-T1/acceptance.md`](../work/W1-T1/acceptance.md), explicitly distinguishing paper/synthetic walkthroughs from live human playtests.
