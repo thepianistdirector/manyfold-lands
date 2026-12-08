@@ -1,21 +1,27 @@
 name: CI
 
-# Lightweight metadata check on GitHub-hosted ubuntu-latest (starts no InstaBox machines).
-# If heavy build/test jobs move to InstaBox runners later, gate them on merge-readiness.
+# Runs on GitHub-hosted ubuntu-latest (0 InstaBox starts) and gates PR runs on
+# merge-readiness (`ready-to-merge` label on a non-draft PR) per owner rule
+# 2026-12-08-global-instabox-starts-efficiency-c7e182.
 on:
   pull_request:
+    types: [labeled, ready_for_review, synchronize, reopened]
+  workflow_dispatch:
   push:
     branches: [main]
 
 concurrency:
   group: ci-${{ github.ref }}
-  cancel-in-progress: true
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
 
 permissions:
   contents: read
 
 jobs:
   repo-checks:
+    if: >-
+      github.event_name != 'pull_request' ||
+      (!github.event.pull_request.draft && contains(github.event.pull_request.labels.*.name, 'ready-to-merge'))
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
