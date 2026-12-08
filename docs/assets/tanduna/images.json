@@ -1,0 +1,22 @@
+[
+  {
+    "file": "cover.jpg",
+    "altText": "Painted riverside valley at sunset where small workers carry logs and push a handcart onto a half-built six-span wooden bridge on stone piers, beside tents and a water-powered sawmill.",
+    "cover": true
+  },
+  {
+    "file": "roles.jpg",
+    "altText": "One riverside scene showing the three roles: a Builder fitting a plank onto a bridge pier, a Courier pulling a timber-loaded handcart, and a Fabricator planing wood at a workshop bench next to coiled rope.",
+    "cover": false
+  },
+  {
+    "file": "interface-mock.jpg",
+    "altText": "Concept of the game in a browser window: the half-built bridge with one glowing segment ready to place, and a bottom bar with hammer, handcart and saw buttons plus timber, stone, plank and rope counters shown as dots.",
+    "cover": false
+  },
+  {
+    "file": "town-future.jpg",
+    "altText": "The same valley a year later: the bridge is finished and busy with traders, and the camp has grown into a market town with a granary, workshops, a watchtower and a low palisade along the bank.",
+    "cover": false
+  }
+]
