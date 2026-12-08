@@ -217,4 +217,101 @@ describe("deterministic resource transactions, crafting, and snapshots (W2-T1)",
     const corruptRes = deserializeSnapshot("{not-json");
     expect(corruptRes.ok).toBe(false);
   });
+
+  it("rejects a reused commandId whose payload differs instead of silently dropping the new command", () => {
+    let state = createSettlementState({ seed: 3 });
+    const first = applyCommand(state, {
+      commandId: "haul-1",
+      type: "transfer_resource",
+      from: { kind: "depot", id: "west-yard" },
+      to: { kind: "depot", id: "workshop" },
+      resource: "timber",
+      amount: 2
+    });
+    expect(first.ok).toBe(true);
+    state = first.state;
+
+    const conflicting = applyCommand(state, {
+      commandId: "haul-1",
+      type: "transfer_resource",
+      from: { kind: "depot", id: "west-yard" },
+      to: { kind: "depot", id: "bridgehead" },
+      resource: "stone",
+      amount: 3
+    });
+    expect(conflicting.ok).toBe(false);
+    expect(conflicting.deduplicated).toBe(false);
+    expect(conflicting.errorCode).toBe("command_id_conflict");
+    expect(conflicting.state).toEqual(state);
+
+    // Same payload with keys in another order is still the same command.
+    const sameReordered = applyCommand(state, {
+      amount: 2,
+      resource: "timber",
+      to: { id: "workshop", kind: "depot" },
+      from: { id: "west-yard", kind: "depot" },
+      type: "transfer_resource",
+      commandId: "haul-1"
+    });
+    expect(sameReordered.ok).toBe(true);
+    expect(sameReordered.deduplicated).toBe(true);
+    expect(sameReordered.state).toEqual(state);
+  });
+
+  it("refuses transfers and crafting by a disconnected actor so reclaim cannot race them", () => {
+    let state = createSettlementState({ seed: 4 });
+    const initialTotals = countTotalResources(state);
+    state = applyCommand(state, { commandId: "j", type: "join_player", actorId: "d1", handle: "Dee", role: "fabricator" }).state;
+    state = applyCommand(state, {
+      commandId: "pick",
+      type: "transfer_resource",
+      from: { kind: "depot", id: "west-yard" },
+      to: { kind: "actor", id: "d1" },
+      resource: "timber",
+      amount: 4
+    }).state;
+    state = applyCommand(state, { commandId: "dc", type: "set_connection", actorId: "d1", connected: false }).state;
+
+    const drop = applyCommand(state, {
+      commandId: "drop-after-dc",
+      type: "transfer_resource",
+      from: { kind: "actor", id: "d1" },
+      to: { kind: "depot", id: "workshop" },
+      resource: "timber",
+      amount: 4
+    });
+    expect(drop.ok).toBe(false);
+    expect(drop.errorCode).toBe("actor_disconnected");
+    expect(drop.state).toEqual(state);
+
+    const give = applyCommand(state, {
+      commandId: "give-after-dc",
+      type: "transfer_resource",
+      from: { kind: "depot", id: "west-yard" },
+      to: { kind: "actor", id: "d1" },
+      resource: "stone",
+      amount: 1
+    });
+    expect(give.ok).toBe(false);
+    expect(give.errorCode).toBe("actor_disconnected");
+
+    const craft = applyCommand(state, {
+      commandId: "craft-after-dc",
+      type: "craft_recipe",
+      actorId: "d1",
+      depotId: "workshop",
+      recipeId: "mill_planks"
+    });
+    expect(craft.ok).toBe(false);
+    expect(craft.errorCode).toBe("actor_disconnected");
+
+    const reclaimed = applyCommand(state, {
+      commandId: "reclaim",
+      type: "reclaim_disconnected_inventory",
+      actorId: "d1",
+      targetDepotId: "west-yard"
+    });
+    expect(reclaimed.ok).toBe(true);
+    expect(countTotalResources(reclaimed.state)).toEqual(initialTotals);
+  });
 });
