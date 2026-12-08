@@ -1,6 +1,6 @@
 # Manyfold Lands
 
-![A painted riverside valley where small workers build a wooden bridge together (illustration, not a screenshot)](docs/assets/cover.jpg)
+![A painted riverside valley where small workers build a wooden bridge together (illustration, not a screenshot)](docs/assets/tanduna/cover.jpg)
 
 **Manyfold Lands is a free game you play in a browser tab, where a group of people builds a lasting town together.** Nobody wins by beating anyone else. The group wins when the bridge it worked on opens, and the town remembers who built it. There is nothing to install and nothing to buy, and any community can run its own world.
 
@@ -8,7 +8,7 @@
 
 **What works today.** The first 45-minute session is designed and checked on paper, turn by turn: three roles (Builder, Courier, Fabricator) work together to build a six-part bridge across a river ([design](docs/design/riverside-first-session.md)). The code project (a TypeScript workspace with `packages/sim`, `packages/server` and `packages/client`) is set up with automated checks that run on every change.
 
-**What does not exist yet.** There is no playable game yet: no game server and no game screen. The next three months build both, step by step. The images on this page are illustrations of where the project is going, not screenshots ([how they were made](docs/assets/IMAGES.md)). See [`PROGRESS.md`](PROGRESS.md) for the exact verified status.
+**What does not exist yet.** There is no playable game yet: no game server and no game screen. The next three months build both, step by step. The images on this page are illustrations of where the project is going, not screenshots ([how they were made](docs/assets/tanduna/IMAGES.md)). See [`PROGRESS.md`](PROGRESS.md) for the exact verified status.
 
 **How you can help.** Pick a quest on the project's [Tanduna page](https://tanduna.com/projects/manyfold-lands/roadmap) or from the [quarter plan](docs/plan/quarter-1.md). Each one is small, says exactly what to change and how it is checked, and can be finished in one sitting by a person or a coding agent. Design, writing and testing quests are as welcome as code.
 
@@ -36,7 +36,7 @@ The full roadmap, with what each quarter must prove, is in [`ROADMAP.md`](ROADMA
 
 **5 years: the open commons for building worlds together.** The open, community-governed engine and library people reach for when they want to build a shared world, in a game, a classroom or a civic workshop. A foundation of players and contributors steers it, and no company can switch it off, sell its players' work or turn it into pay-to-win.
 
-![The same valley a year later, with the bridge finished and a market town on the bank (illustration)](docs/assets/town-future.jpg)
+![The same valley a year later, with the bridge finished and a market town on the bank (illustration)](docs/assets/tanduna/town-future.jpg)
 
 ## How to Run
 
