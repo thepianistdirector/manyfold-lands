@@ -12,11 +12,16 @@ Verified repository state for **Manyfold Lands**. Only merged or directly verifi
 - **2026-12-08 — T1 merged ([#2](https://github.com/thepianistdirector/manyfold-lands/pull/2), `c5710e2`):** Added `AGENTS.md`, `PROGRESS.md`, `BLOCKERS.md`, `.github/review-models.json`, and merge-gated `.github/workflows/ci.yml`; updated `README.md`, `ROADMAP.md`, and `CONTRIBUTING.md`; stripped leading whitespace from `LICENSE` while keeping AGPL-3.0 intact (GitHub detects `AGPL-3.0`).
 - **2026-12-08 — T2 merged ([#15](https://github.com/thepianistdirector/manyfold-lands/pull/15), `0533ded`):** Upgraded `ROADMAP.md`, `README.md`, and `AGENTS.md` to the full 12-month Q1–Q4 civilization-engine arc; published 12 scoped quests (`ML-Q01`–`ML-Q12`) in `tanduna/quests.json` linked to GitHub issues [#3](https://github.com/thepianistdirector/manyfold-lands/issues/3)–[#14](https://github.com/thepianistdirector/manyfold-lands/issues/14) with automated validator `scripts/validate-quests.mjs` on free GitHub-hosted `ubuntu-latest` CI.
 
-## In Progress
+- **2026-12-08 — T3 merged ([#16](https://github.com/thepianistdirector/manyfold-lands/pull/16), `735f67f`):** `pnpm` TypeScript workspace (`packages/sim`, `packages/server`, `packages/client`) with strict TypeScript, Vitest and a `workspace-checks` CI job on `ubuntu-latest`. Also the W1-T1 riverside first-session design (`docs/design/riverside-first-session.md`) and its paper walkthroughs (`docs/work/W1-T1/acceptance.md`), labeled as paper evidence and not live playtests. Approved by GPT-6.2 Astra and Opus 5.5 on the merged head.
 
-- **T3 — TypeScript `pnpm` workspace scaffold & W1-T1 riverside first-session design:** Initializing `packages/sim`, `packages/server`, `packages/client` with strict TypeScript, Vitest, CI `workspace-checks`, and `docs/design/riverside-first-session.md`.
+## Paused (owner scope rule, 2026-12-08 ~14:30Z)
 
-## Next Up
+Lucas limited this phase to the roadmap plus one foundation task (T3). Further building waits for his go-ahead.
 
-1. **T4–T7:** Build Q1 v0.1 deterministic resource kernel, cooperative bridge kit, authoritative 16–32 player WebSocket server with reconnect recovery, and zero-install 2D/isometric browser client.
-2. **T8:** Build Q2 Year-1 light cooperative settlement defense event and world history chronicle.
+- **T4 (W2-T1 resource kernel), [#17](https://github.com/thepianistdirector/manyfold-lands/pull/17), closed unmerged.** Its branch `task/T4-resource-transaction-kernel` stays on GitHub. Astra's round-1 findings, listed in the PR, must be fixed before it can merge: safe-integer bounds, receipts for rejected commands, own-property lookups, snapshot `config` validation, and a stricter atomicity test.
+- **T5 (W2-T2 bridge kit) and T6 (W3-T1 WebSocket server):** drafted on local branches only, never opened as PRs.
+
+## Next Up (when resumed)
+
+1. Contributors can pick up any open [`quest`](https://github.com/thepianistdirector/manyfold-lands/issues?q=is%3Aissue+is%3Aopen+label%3Aquest) issue (#3–#14). Quests with no prerequisites come first, starting with `ML-Q01` (#3).
+2. Fix the #17 findings and land W2-T1, then build T5–T7 toward the Q1 v0.1 riverside session.
