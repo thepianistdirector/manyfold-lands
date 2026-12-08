@@ -38,14 +38,14 @@ describe("deterministic resource transactions, crafting, and snapshots (W2-T1)",
     expect(countTotalResources(state)).toEqual(initialTotals);
     expect(state.actors.alice?.inventory.timber).toBe(4);
 
-    // Reject over-capacity transfer without mutating source or destination
+    // Reject over-capacity transfer without mutating source or destination (actor cap is 10, carries 4)
     const overCap = applyCommand(state, {
       commandId: "cmd-overcap-1",
       type: "transfer_resource",
       from: { kind: "depot", id: "west-yard" },
       to: { kind: "actor", id: "alice" },
       resource: "stone",
-      amount: 99
+      amount: 7
     });
     expect(overCap.ok).toBe(false);
     expect(overCap.errorCode).toBe("capacity_exceeded");
