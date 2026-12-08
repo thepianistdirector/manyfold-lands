@@ -31,13 +31,14 @@
 | **T11 (27.5m)** | Build S5 (`2s,4p,1r`) | Haul `2 rope` WS→BH | `mill_planks` (`2t→2p`) | 4/6 complete; S5 needs `1r` |
 | **T12 (30.0m)** | Build S5 (`1r`) → **S5 DONE** | Haul `2 planks` WS→BH | `mill_planks` (`2t→2p`) | 5/6 complete |
 | **T13 (32.5m)** | Build S6 (`2s,2p,1r`) → **S6 DONE (Crossing Opened)** | Surplus / inspect landmark | Surplus / inspect landmark | **6/6 complete** |
+| **T14–T18 (35.0m–45.0m)** | Inspect landmark (no material action) | Inspect landmark (no material action) | Inspect landmark (no material action) | **6/6 complete**; inventories unchanged: WY(`6t,16s`), WS(`2t,2p`), BH(empty) |
 
 ### Run A Checkpoint Summary
 
 | Checkpoint | Completed / Active Bridge | Next Useful Action per Role | Stalls Observed & Recovery |
 |---|---|---|---|
 | **Minute 5 (T2)** | S1 **completed**; S2 started (`2s, 2p, 1r`). Depots: WS (`7t, 4p, 2r`), BH (`4s`). | **Builder:** Place remaining `2p, 1r` on S2 once delivered.<br>**Courier:** Haul `4p, 2r` WS→BH.<br>**Fabricator:** Mill `2t→2p` at Workshop. | **No stall.** Every role completed a concrete action on T1 (2.5m) without grinding. |
-| **Minute 15 (T6)** | S1–S3 **completed**. Depots: WS (`6t, 4p`), BH (`6s, 1r`). | **Builder:** Lay S4 stone/rope footing.<br>**Courier:** Haul `4p` WS→BH.<br>**Fabricator:** Weave `1t→2r`. | **1-turn Builder wait on T3** while first Workshop batch was hauled; resolved on T4 when Courier delivered `4p, 2r`. |
+| **Minute 15 (T6)** | S1–S3 **completed**. Depots: WS (`6t, 4p`), BH (`6s, 1r`). | **Builder:** Lay S4 stone/rope footing.<br>**Courier:** Haul `4p` WS→BH.<br>**Fabricator:** Weave `1t→2r`. | **1-turn Builder wait on T3** while first Workshop batch was hauled; Courier delivered `4p, 2r` WS→BH on T3; Builder used it on T4 to finish S2 while Courier hauled timber WY→WS. |
 | **Minute 45 (T18)** | S1–S6 **completed at T13 (32.5m)**; **Crossing Opened** logged with all 3 handles. | Inspect completed crossing and surplus (`6t, 16s` in WY, `2t, 2p` in WS). | **No soft-lock.** 5 turns (12.5m) of margin remain inside the 45-minute window. |
 
 ---
