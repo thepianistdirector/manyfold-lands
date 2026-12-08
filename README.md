@@ -4,7 +4,7 @@
 
 ![Manyfold Lands: aspirational concept, not an implemented product](assets/vision-concept.png)
 
-> **Current status:** No playable build or workspace code exists yet; this README describes our 12-month vision and v0.1 target. Governance, the full Q1–Q4 roadmap, validation invariants, and 12 scoped contributor quests (`tanduna/quests.json`) are live; the TypeScript workspace (`packages/sim`, `packages/server`, `packages/client`) lands next in T3. The image above is an AI-generated vision reference, not a screenshot (see [`assets/README.md`](assets/README.md)). See [`PROGRESS.md`](PROGRESS.md) for exact verified status.
+> **Current status:** Early TypeScript monorepo scaffold (`packages/sim`, `packages/server`, `packages/client`), W1-T1 riverside session design spec (`docs/design/riverside-first-session.md`), full Q1–Q4 roadmap, and 12 scoped contributor quests (`tanduna/quests.json`). No playable browser client or multiplayer server exists yet; this README describes our 12-month vision and v0.1 target. The image above is an AI-generated vision reference, not a screenshot (see [`assets/README.md`](assets/README.md)). See [`PROGRESS.md`](PROGRESS.md) for exact verified status.
 
 ## Why We Are Building This
 
@@ -21,17 +21,17 @@ Read the full quarterly plan and observable gates in [`ROADMAP.md`](ROADMAP.md).
 
 ## How to Run
 
-The TypeScript workspace (`pnpm` monorepo for `packages/sim`, `packages/server`, and `packages/client`) has not been scaffolded yet (tracked as T3 in [Issue #1](https://github.com/thepianistdirector/manyfold-lands/issues/1)).
-
-Today you can verify repository contracts and the Tanduna quest catalog locally:
+Requires Node.js >= 22 and `pnpm`:
 
 ```sh
-git status --short
+pnpm install --frozen-lockfile
+pnpm typecheck
+pnpm test
 node scripts/validate-quests.mjs --self-test
 node scripts/validate-quests.mjs tanduna/quests.json
 ```
 
-Once T3 lands, this section will document `pnpm install`, `pnpm typecheck`, `pnpm test`, and local `pnpm dev` commands for the server and browser client.
+Playable local server and browser client commands (`pnpm dev`) will be added as the W3 server and client milestones land (tracked in [Issue #1](https://github.com/thepianistdirector/manyfold-lands/issues/1)).
 
 ## How to Contribute
 
