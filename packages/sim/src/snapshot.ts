@@ -114,6 +114,12 @@ export function deserializeSnapshot(raw: string): SnapshotParseResult {
     }
   }
 
+  for (const [commandId, receipt] of Object.entries(st.appliedCommands)) {
+    if (!isRecord(receipt) || typeof receipt.ok !== "boolean" || typeof receipt.fingerprint !== "string") {
+      return { ok: false, error: `Snapshot receipt '${commandId}' is invalid` };
+    }
+  }
+
   return {
     ok: true,
     snapshot: parsed as unknown as SettlementSnapshot

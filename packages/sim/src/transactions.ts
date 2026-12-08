@@ -87,15 +87,29 @@ function fail(state: SettlementState, errorCode: SimErrorCode, message: string):
   return { ok: false, deduplicated: false, state, errorCode, message };
 }
 
-function commit(state: SettlementState, commandId: string, next: Omit<SettlementState, "tick" | "eventSequence" | "appliedCommands">): CommandResult {
-  const receipt: CommandReceipt = { ok: true };
+/** Canonical JSON with sorted object keys, so equal payloads compare equal regardless of key order. */
+export function commandFingerprint(cmd: SimCommand): string {
+  const canon = (v: unknown): unknown => {
+    if (Array.isArray(v)) return v.map(canon);
+    if (typeof v === "object" && v !== null) {
+      const out: Record<string, unknown> = {};
+      for (const k of Object.keys(v).sort()) out[k] = canon((v as Record<string, unknown>)[k]);
+      return out;
+    }
+    return v;
+  };
+  return JSON.stringify(canon(cmd));
+}
+
+function commit(state: SettlementState, cmd: SimCommand, next: Omit<SettlementState, "tick" | "eventSequence" | "appliedCommands">): CommandResult {
+  const receipt: CommandReceipt = { ok: true, fingerprint: commandFingerprint(cmd) };
   const nextState: SettlementState = {
     ...next,
     tick: state.tick + 1,
     eventSequence: state.eventSequence + 1,
     appliedCommands: {
       ...state.appliedCommands,
-      [commandId]: receipt
+      [cmd.commandId]: receipt
     }
   };
   return { ok: true, deduplicated: false, state: nextState };
@@ -145,6 +159,9 @@ export function applyCommand(state: SettlementState, cmd: SimCommand): CommandRe
 
   const prior = state.appliedCommands[cmd.commandId];
   if (prior) {
+    if (prior.fingerprint !== commandFingerprint(cmd)) {
+      return fail(state, "command_id_conflict", `commandId ${cmd.commandId} was already used for a different command`);
+    }
     return {
       ok: prior.ok,
       deduplicated: true,
@@ -173,7 +190,7 @@ export function applyCommand(state: SettlementState, cmd: SimCommand): CommandRe
         capacity: DEFAULT_ACTOR_CAPACITY,
         inventory: createEmptyBag()
       };
-      return commit(state, cmd.commandId, {
+      return commit(state, cmd, {
         config: state.config,
         depots: state.depots,
         actors: { ...state.actors, [actor.id]: actor }
@@ -184,7 +201,7 @@ export function applyCommand(state: SettlementState, cmd: SimCommand): CommandRe
       const actor = state.actors[cmd.actorId];
       if (!actor) return fail(state, "unknown_actor", `Unknown actor ${cmd.actorId}`);
       if (!isValidRole(cmd.role)) return fail(state, "invalid_actor", `Invalid role ${String(cmd.role)}`);
-      return commit(state, cmd.commandId, {
+      return commit(state, cmd, {
         config: state.config,
         depots: state.depots,
         actors: { ...state.actors, [actor.id]: { ...actor, role: cmd.role } }
@@ -194,7 +211,7 @@ export function applyCommand(state: SettlementState, cmd: SimCommand): CommandRe
     case "set_connection": {
       const actor = state.actors[cmd.actorId];
       if (!actor) return fail(state, "unknown_actor", `Unknown actor ${cmd.actorId}`);
-      return commit(state, cmd.commandId, {
+      return commit(state, cmd, {
         config: state.config,
         depots: state.depots,
         actors: { ...state.actors, [actor.id]: { ...actor, connected: cmd.connected } }
@@ -224,6 +241,11 @@ export function applyCommand(state: SettlementState, cmd: SimCommand): CommandRe
           `Unknown destination ${cmd.to.kind}:${cmd.to.id}`
         );
       }
+      for (const ref of [cmd.from, cmd.to]) {
+        if (ref.kind === "actor" && !state.actors[ref.id]?.connected) {
+          return fail(state, "actor_disconnected", `Actor ${ref.id} is disconnected; reclaim its inventory instead`);
+        }
+      }
       if (src.inventory[cmd.resource] < cmd.amount) {
         return fail(
           state,
@@ -242,7 +264,7 @@ export function applyCommand(state: SettlementState, cmd: SimCommand): CommandRe
       const nextDstBag: ResourceBag = { ...dst.inventory, [cmd.resource]: dst.inventory[cmd.resource] + cmd.amount };
       let updated = setContainerInventory(state, cmd.from, nextSrcBag);
       updated = setContainerInventory(updated, cmd.to, nextDstBag);
-      return commit(state, cmd.commandId, {
+      return commit(state, cmd, {
         config: updated.config,
         depots: updated.depots,
         actors: updated.actors
@@ -250,7 +272,9 @@ export function applyCommand(state: SettlementState, cmd: SimCommand): CommandRe
     }
 
     case "craft_recipe": {
-      if (!state.actors[cmd.actorId]) return fail(state, "unknown_actor", `Unknown actor ${cmd.actorId}`);
+      const crafter = state.actors[cmd.actorId];
+      if (!crafter) return fail(state, "unknown_actor", `Unknown actor ${cmd.actorId}`);
+      if (!crafter.connected) return fail(state, "actor_disconnected", `Actor ${crafter.id} is disconnected`);
       if (!isValidDepot(cmd.depotId)) return fail(state, "unknown_depot", `Unknown depot ${String(cmd.depotId)}`);
       const recipe = RECIPES[cmd.recipeId];
       if (!recipe) return fail(state, "unknown_recipe", `Unknown recipe ${String(cmd.recipeId)}`);
@@ -271,7 +295,7 @@ export function applyCommand(state: SettlementState, cmd: SimCommand): CommandRe
       }
 
       const updated = setContainerInventory(state, { kind: "depot", id: cmd.depotId }, nextBag);
-      return commit(state, cmd.commandId, {
+      return commit(state, cmd, {
         config: updated.config,
         depots: updated.depots,
         actors: updated.actors
@@ -301,7 +325,7 @@ export function applyCommand(state: SettlementState, cmd: SimCommand): CommandRe
       }
       let updated = setContainerInventory(state, { kind: "actor", id: actor.id }, createEmptyBag());
       updated = setContainerInventory(updated, { kind: "depot", id: depot.id }, nextDepotBag);
-      return commit(state, cmd.commandId, {
+      return commit(state, cmd, {
         config: updated.config,
         depots: updated.depots,
         actors: updated.actors

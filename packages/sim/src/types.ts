@@ -42,12 +42,16 @@ export type ContainerRef =
 
 export interface CommandReceipt {
   readonly ok: boolean;
+  /** Canonical payload of the command that produced this receipt; a reused commandId must match it. */
+  readonly fingerprint: string;
   readonly errorCode?: SimErrorCode;
   readonly message?: string;
 }
 
 export type SimErrorCode =
   | "invalid_command_id"
+  | "command_id_conflict"
+  | "actor_disconnected"
   | "invalid_amount"
   | "invalid_actor"
   | "actor_already_exists"
