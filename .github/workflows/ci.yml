@@ -41,11 +41,16 @@ jobs:
         run: |
           python3 - <<'PY'
           import json
-          for path in ("project-plan.json", "task-contracts.json", ".github/review-models.json"):
+          for path in ("project-plan.json", "task-contracts.json", ".github/review-models.json", "tanduna/quests.json"):
               with open(path, "r", encoding="utf-8") as f:
                   json.load(f)
               print(f"Valid JSON: {path}")
           PY
+
+      - name: Validate Tanduna quest catalog
+        run: |
+          node scripts/validate-quests.mjs --self-test
+          node scripts/validate-quests.mjs tanduna/quests.json
 
       - name: Check core documentation files exist
         run: |
