@@ -1,11 +1,10 @@
 name: CI
 
-# Runs on GitHub-hosted ubuntu-latest (0 InstaBox starts) and gates PR runs on
-# merge-readiness (`ready-to-merge` label on a non-draft PR) per owner rule
-# 2026-12-08-global-instabox-starts-efficiency-c7e182.
+# Public repository: runs builds and tests on GitHub's free hosted ubuntu-latest
+# runners (never InstaBox) per owner directive:
+# 2026-12-08-manyfold-lands-infra-instabox-starts-efficien-6e460c
 on:
   pull_request:
-    types: [labeled, ready_for_review, synchronize, reopened]
   workflow_dispatch:
   push:
     branches: [main]
@@ -19,9 +18,6 @@ permissions:
 
 jobs:
   repo-checks:
-    if: >-
-      github.event_name != 'pull_request' ||
-      (!github.event.pull_request.draft && contains(github.event.pull_request.labels.*.name, 'ready-to-merge'))
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
@@ -41,11 +37,16 @@ jobs:
         run: |
           python3 - <<'PY'
           import json
-          for path in ("project-plan.json", "task-contracts.json", ".github/review-models.json"):
+          for path in ("project-plan.json", "task-contracts.json", ".github/review-models.json", "tanduna/quests.json"):
               with open(path, "r", encoding="utf-8") as f:
                   json.load(f)
               print(f"Valid JSON: {path}")
           PY
+
+      - name: Validate Tanduna quest catalog
+        run: |
+          node scripts/validate-quests.mjs --self-test
+          node scripts/validate-quests.mjs tanduna/quests.json
 
       - name: Check core documentation files exist
         run: |

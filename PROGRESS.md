@@ -4,19 +4,20 @@ Verified repository state for **Manyfold Lands**. Only merged or directly verifi
 
 ## Current Stage
 
-**Pre-v0.1 contributor-ready launch preparation** (tracking issue: [#1](https://github.com/thepianistdirector/manyfold-lands/issues/1)).
+**Pre-v0.1 launch readiness & Q1 foundation** (tracking issue: [#1](https://github.com/thepianistdirector/manyfold-lands/issues/1)).
 
 ## Verified Milestones
 
-- **2026-12-08 — Owner direction aligned:** Recorded Lucas's decisions on the 12-month north star (zero-install 2D/isometric TypeScript browser game + authoritative WebSocket server, 1 persistent region of 16–32 players), target contributors/players, v0.1 45-minute bridge session proof, and Year-1 scope boundaries (including light cooperative settlement defense).
+- **2026-12-08 — Owner direction & 12-month ambition aligned:** Recorded Lucas's decisions on the zero-install 2D/isometric TypeScript browser game + authoritative WebSocket server, 16–32 player persistent region, v0.1 45-minute bridge session proof, Year-1 light cooperative settlement defense, and the aggressive 12-month quarterly roadmap directive.
+- **2026-12-08 — T1 merged ([#2](https://github.com/thepianistdirector/manyfold-lands/pull/2), `c5710e2`):** Added `AGENTS.md`, `PROGRESS.md`, `BLOCKERS.md`, `.github/review-models.json`, and merge-gated `.github/workflows/ci.yml`; updated `README.md`, `ROADMAP.md`, and `CONTRIBUTING.md`; stripped leading whitespace from `LICENSE` while keeping AGPL-3.0 intact (GitHub detects `AGPL-3.0`).
+- **2026-12-08 — Mirror quest issues created:** Opened 12 scoped GitHub issues ([#3](https://github.com/thepianistdirector/manyfold-lands/issues/3)–[#14](https://github.com/thepianistdirector/manyfold-lands/issues/14)) labeled `quest` (and `good first issue` where applicable).
 
 ## In Progress
 
-- **T1 — Governance, contributor docs, AGPL-3.0 header cleanup, and baseline CI:** Open in PR #2; will move to Verified Milestones once merged.
+- **T2 — 12-month ambition upgrade + Tanduna quest catalog & validator:** Aligning `ROADMAP.md`, `README.md`, `AGENTS.md`, and `tanduna/quests.json` (`ML-Q01`–`ML-Q12`) to the full Q1–Q4 civilization-engine arc with automated CI validation.
 
 ## Next Up
 
-1. **T2:** Publish Tanduna quest catalog (`tanduna/quests.json`), automated quest validator, and matching GitHub issues labeled `quest` / `good first issue`.
-2. **T3:** Scaffold TypeScript `pnpm` workspace (`packages/sim`, `packages/server`, `packages/client`) + Vitest + W1-T1 riverside first-session design spec.
-3. **T4–T7:** Build v0.1 deterministic resource kernel, cooperative bridge kit, authoritative WebSocket server with reconnect recovery, and 2D/isometric browser client.
-4. **T8:** Add light cooperative settlement defense event (Year-1 defense slice).
+1. **T3:** Scaffold TypeScript `pnpm` workspace (`packages/sim`, `packages/server`, `packages/client`) + Vitest + W1-T1 riverside first-session design spec.
+2. **T4–T7:** Build Q1 v0.1 deterministic resource kernel, cooperative bridge kit, authoritative 16–32 player WebSocket server with reconnect recovery, and zero-install 2D/isometric browser client.
+3. **T8:** Build Q2 Year-1 light cooperative settlement defense event and world history chronicle.

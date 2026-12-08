@@ -1,0 +1,304 @@
+{
+  "schema_version": 1,
+  "project": "manyfold-lands",
+  "name": "Manyfold Lands",
+  "repo": "https://github.com/thepianistdirector/manyfold-lands",
+  "license": "AGPL-3.0",
+  "quests": [
+    {
+      "id": "ML-Q01",
+      "title": "Author printable role cards and 5/15/45-minute playtest checklist",
+      "quarter": "Q1",
+      "milestone": "W1",
+      "difficulty": "easy",
+      "good_first_issue": true,
+      "tier": "Vouched",
+      "objective": "Create concise player-facing role cards for Builder, Courier, and Fabricator plus a facilitator checklist for the 5, 15, and 45-minute riverside bridge checkpoints.",
+      "acceptance_criteria": [
+        "Each of the three roles has a concrete first useful action achievable in under 5 minutes without grinding.",
+        "Facilitator checklist defines observable pass/fail observations for confusion, idle time, and bridge completion at minutes 5, 15, and 45."
+      ],
+      "scope_paths": [
+        "docs/design/role-cards.md",
+        "docs/design/playtest-checklist.md"
+      ],
+      "test_command": "git diff --check && test -s docs/design/role-cards.md && test -s docs/design/playtest-checklist.md",
+      "expected_deliverable": "Pull request adding docs/design/role-cards.md and docs/design/playtest-checklist.md aligned with ROADMAP.md and .agents/skills/manyfold-lands-validation/SKILL.md.",
+      "depends_on": [],
+      "github_issue": "https://github.com/thepianistdirector/manyfold-lands/issues/3"
+    },
+    {
+      "id": "ML-Q02",
+      "title": "Document missing-role and mid-session disconnect recovery rules",
+      "quarter": "Q1",
+      "milestone": "W1",
+      "difficulty": "easy",
+      "good_first_issue": true,
+      "tier": "Vouched",
+      "objective": "Specify concrete fallback mechanics so a riverside session with an absent Builder, Courier, or Fabricator—or a player disconnecting while carrying materials—never soft-locks the bridge.",
+      "acceptance_criteria": [
+        "Covers all three single-role-missing cases plus mid-transfer disconnect recovery without duplicating or destroying carried items.",
+        "Defines clear player-visible cues explaining how another role can cover the gap temporarily."
+      ],
+      "scope_paths": [
+        "docs/design/role-fallback-matrix.md"
+      ],
+      "test_command": "git diff --check && test -s docs/design/role-fallback-matrix.md",
+      "expected_deliverable": "Pull request adding docs/design/role-fallback-matrix.md with worked edge-case walkthroughs.",
+      "depends_on": [
+        "ML-Q01"
+      ],
+      "github_issue": "https://github.com/thepianistdirector/manyfold-lands/issues/4"
+    },
+    {
+      "id": "ML-Q03",
+      "title": "Add property-based resource conservation tests to the simulation kernel",
+      "quarter": "Q1",
+      "milestone": "W2",
+      "difficulty": "medium",
+      "good_first_issue": true,
+      "tier": "Builder",
+      "objective": "Write seeded randomized command-sequence tests proving that repeated, reordered, and interrupted inventory transfers and crafting actions never duplicate or silently destroy resources.",
+      "acceptance_criteria": [
+        "Runs at least 200 deterministic seeded command sequences covering transfer, craft, retry, and invalid-capacity rejections.",
+        "Asserts exact conservation of every resource unit before and after each transaction and fails when a deliberate duplication bug is introduced."
+      ],
+      "scope_paths": [
+        "packages/sim/test/"
+      ],
+      "test_command": "pnpm --filter @manyfold-lands/sim test",
+      "expected_deliverable": "Pull request adding deterministic conservation property tests in packages/sim/test/ with passing CI output.",
+      "depends_on": [
+        "T4"
+      ],
+      "github_issue": "https://github.com/thepianistdirector/manyfold-lands/issues/5"
+    },
+    {
+      "id": "ML-Q04",
+      "title": "Implement snapshot schema versioning and incompatible-save rejection",
+      "quarter": "Q1",
+      "milestone": "W2",
+      "difficulty": "medium",
+      "good_first_issue": false,
+      "tier": "Builder",
+      "objective": "Add an explicit schema version envelope to settlement snapshots so compatible saves reload identically and corrupt or unsupported schema versions fail cleanly without mutating live world state.",
+      "acceptance_criteria": [
+        "Snapshot serialization includes schemaVersion, seed, and tick/event sequence and round-trips losslessly.",
+        "Loading an unknown future schema version or malformed payload returns a structured error and leaves existing state untouched."
+      ],
+      "scope_paths": [
+        "packages/sim/src/",
+        "packages/sim/test/"
+      ],
+      "test_command": "pnpm --filter @manyfold-lands/sim test",
+      "expected_deliverable": "Pull request implementing snapshot schema guard and regression tests in packages/sim.",
+      "depends_on": [
+        "T4"
+      ],
+      "github_issue": "https://github.com/thepianistdirector/manyfold-lands/issues/6"
+    },
+    {
+      "id": "ML-Q05",
+      "title": "Add bridge pier wear and cooperative repair cost calculation",
+      "quarter": "Q1",
+      "milestone": "W2",
+      "difficulty": "medium",
+      "good_first_issue": false,
+      "tier": "Builder",
+      "objective": "Extend the bridge construction kit so damaged bridge piers expose readable repair costs and accept pooled material contributions from multiple builders without double-spending.",
+      "acceptance_criteria": [
+        "Two builders repairing the same pier concurrently never consume more materials than the remaining repair cost.",
+        "Over-contribution or invalid repair target returns a clear reason and leaves unused materials in the actor's inventory."
+      ],
+      "scope_paths": [
+        "packages/sim/src/",
+        "packages/sim/test/"
+      ],
+      "test_command": "pnpm --filter @manyfold-lands/sim test",
+      "expected_deliverable": "Pull request implementing cooperative pier repair and concurrency/rejection tests in packages/sim.",
+      "depends_on": [
+        "T5"
+      ],
+      "github_issue": "https://github.com/thepianistdirector/manyfold-lands/issues/7"
+    },
+    {
+      "id": "ML-Q06",
+      "title": "Add 32-client reconnect and delayed-message soak test for the WebSocket server",
+      "quarter": "Q1",
+      "milestone": "W3",
+      "difficulty": "medium",
+      "good_first_issue": false,
+      "tier": "Builder",
+      "objective": "Build an automated multi-client integration harness that connects 32 simulated clients, drops and reconnects a subset mid-session, replays duplicate command IDs, and verifies state convergence.",
+      "acceptance_criteria": [
+        "All reconnected clients converge to the exact authoritative tick, inventories, and bridge progress hash.",
+        "Logs measured message count, reconnect recovery time, and server tick latency clearly labeled as simulated clients."
+      ],
+      "scope_paths": [
+        "packages/server/test/"
+      ],
+      "test_command": "pnpm --filter @manyfold-lands/server test",
+      "expected_deliverable": "Pull request adding an automated 32-client reconnect soak test and benchmark summary in packages/server/test/.",
+      "depends_on": [
+        "T6"
+      ],
+      "github_issue": "https://github.com/thepianistdirector/manyfold-lands/issues/8"
+    },
+    {
+      "id": "ML-Q07",
+      "title": "Add keyboard-only controls and high-contrast role HUD to the browser client",
+      "quarter": "Q1",
+      "milestone": "W3",
+      "difficulty": "easy",
+      "good_first_issue": true,
+      "tier": "Builder",
+      "objective": "Make the 2D/isometric riverside client operable without a mouse by adding keyboard navigation, clear focus indicators, and high-contrast status labels for all three roles.",
+      "acceptance_criteria": [
+        "Every primary role action (gather/fabricate, haul/transfer, build/repair, switch role) is reachable via documented keyboard shortcuts.",
+        "HUD status indicators remain legible without relying solely on color."
+      ],
+      "scope_paths": [
+        "packages/client/src/",
+        "packages/client/test/"
+      ],
+      "test_command": "pnpm --filter @manyfold-lands/client test",
+      "expected_deliverable": "Pull request adding keyboard bindings, accessible HUD labels, and unit tests in packages/client.",
+      "depends_on": [
+        "T7"
+      ],
+      "github_issue": "https://github.com/thepianistdirector/manyfold-lands/issues/9"
+    },
+    {
+      "id": "ML-Q08",
+      "title": "Build a <5-minute newcomer next-action hint banner in the client HUD",
+      "quarter": "Q1",
+      "milestone": "W3",
+      "difficulty": "medium",
+      "good_first_issue": true,
+      "tier": "Builder",
+      "objective": "Derive one clear, non-intrusive next-action hint from live settlement state so a first-time player immediately sees how their role helps advance the bridge.",
+      "acceptance_criteria": [
+        "Pure state-to-hint selector produces a concrete next action for each role across empty stock, missing planks, and ready-to-build states.",
+        "Player can dismiss or collapse the hint banner without hiding critical reconnect or error notices."
+      ],
+      "scope_paths": [
+        "packages/client/src/",
+        "packages/client/test/"
+      ],
+      "test_command": "pnpm --filter @manyfold-lands/client test",
+      "expected_deliverable": "Pull request adding the newcomer hint selector, HUD widget, and unit tests in packages/client.",
+      "depends_on": [
+        "T7"
+      ],
+      "github_issue": "https://github.com/thepianistdirector/manyfold-lands/issues/10"
+    },
+    {
+      "id": "ML-Q09",
+      "title": "Expose inspectable world history timeline and landmark contributor provenance",
+      "quarter": "Q2",
+      "milestone": "W4",
+      "difficulty": "medium",
+      "good_first_issue": false,
+      "tier": "Builder",
+      "objective": "Let returning players inspect completed landmarks (such as the riverside bridge) to see the chronological event log and public contributor handles recorded without private player metadata.",
+      "acceptance_criteria": [
+        "History entries survive snapshot save/reload and omit private identifiers (IPs, tokens, emails).",
+        "Client history panel renders landmark milestones in deterministic chronological order."
+      ],
+      "scope_paths": [
+        "packages/sim/src/",
+        "packages/client/src/",
+        "packages/sim/test/",
+        "packages/client/test/"
+      ],
+      "test_command": "pnpm test",
+      "expected_deliverable": "Pull request adding world-history query helpers, privacy regression tests, and a history drawer in packages/client.",
+      "depends_on": [
+        "T5",
+        "T7"
+      ],
+      "github_issue": "https://github.com/thepianistdirector/manyfold-lands/issues/11"
+    },
+    {
+      "id": "ML-Q10",
+      "title": "Implement telegraphed river surge and cooperative settlement defense event",
+      "quarter": "Q2",
+      "milestone": "W4",
+      "difficulty": "hard",
+      "good_first_issue": false,
+      "tier": "Builder",
+      "objective": "Add a Year-1 light cooperative PvE settlement threat where a telegraphed river surge or skirmisher wave threatens bridge piers and all three roles collaborate to fabricate barricades, deliver supplies, and reinforce defenses.",
+      "acceptance_criteria": [
+        "Threat telegraph gives clear warning ticks and displays exact barricade/repair needs before impact.",
+        "Successful defense logs a world-history event; failed defense damages piers recoverably without permanently soft-locking the settlement."
+      ],
+      "scope_paths": [
+        "packages/sim/src/",
+        "packages/server/src/",
+        "packages/sim/test/",
+        "packages/server/test/"
+      ],
+      "test_command": "pnpm test",
+      "expected_deliverable": "Pull request implementing the cooperative settlement defense event and deterministic simulation + server tests.",
+      "depends_on": [
+        "T5",
+        "T6",
+        "ML-Q05"
+      ],
+      "github_issue": "https://github.com/thepianistdirector/manyfold-lands/issues/12"
+    },
+    {
+      "id": "ML-Q11",
+      "title": "Build versioned Region & Content Pack manifest loader and validator",
+      "quarter": "Q3",
+      "milestone": "W5",
+      "difficulty": "medium",
+      "good_first_issue": false,
+      "tier": "Builder",
+      "objective": "Implement a versioned Region & Content Pack manifest schema and loader so any community operator can load custom regional resources, recipes, or scenarios while incompatible or malformed packs fail cleanly without corrupting saved worlds.",
+      "acceptance_criteria": [
+        "Valid region packs load deterministically with explicit packSchemaVersion, region metadata, and resource/recipe overrides.",
+        "Incompatible schema versions or malformed manifests return structured errors and leave live/saved world state untouched."
+      ],
+      "scope_paths": [
+        "packages/sim/src/",
+        "packages/sim/test/",
+        "packages/server/src/"
+      ],
+      "test_command": "pnpm test",
+      "expected_deliverable": "Pull request implementing the versioned Region & Content Pack loader, validation rules, and corruption-safety tests.",
+      "depends_on": [
+        "T4",
+        "ML-Q04"
+      ],
+      "github_issue": "https://github.com/thepianistdirector/manyfold-lands/issues/13"
+    },
+    {
+      "id": "ML-Q12",
+      "title": "Build static World Chronicle archive exporter and capacity benchmark report generator",
+      "quarter": "Q4",
+      "milestone": "W6",
+      "difficulty": "medium",
+      "good_first_issue": false,
+      "tier": "Builder",
+      "objective": "Enable community hosts to export a finished settlement's World History Chronicle as a standalone static JSON/HTML archive (free of private player identifiers) and generate repeatable single-region concurrency, tick-latency, and bandwidth benchmark reports.",
+      "acceptance_criteria": [
+        "Exported chronicle archive reproduces every recorded landmark, defense victory, and public contributor handle with zero private identifiers (IPs, tokens, emails).",
+        "Benchmark report outputs measured concurrent simulated clients, p50/p95 tick latency, bandwidth, hardware metadata, and explicit disclaimer separating simulated load from human playtests."
+      ],
+      "scope_paths": [
+        "packages/sim/src/",
+        "packages/server/src/",
+        "packages/server/test/"
+      ],
+      "test_command": "pnpm test",
+      "expected_deliverable": "Pull request adding the chronicle archive exporter, privacy tests, and reproducible regional benchmark reporter.",
+      "depends_on": [
+        "T6",
+        "ML-Q06",
+        "ML-Q09"
+      ],
+      "github_issue": "https://github.com/thepianistdirector/manyfold-lands/issues/14"
+    }
+  ]
+}
