@@ -32,7 +32,7 @@ This target is deliberately aggressive. Hitting it requires four hard engineerin
 - **First contributors:** Indie/open-source developers and Tanduna coding agents building deterministic simulation, authoritative WebSocket sync, accessible 2D/isometric UI, and content tooling.
 - **First players:** Small groups of cooperative logistics and living-economy players (fans of Eco, Foxhole, and Veloren) joining ~45-minute browser playtests with zero install friction.
 - **Explicit Year-1 scope:** Browser 2D/isometric client, authoritative TypeScript WebSocket server, 1 persistent region (16–32 players), cooperative construction & economy, voluntary civic jobs & transparent rules, playable world history, self-hostable Region & Content Kit, and **light cooperative settlement defense/combat** (PvE threats rewarding teamwork across all roles).
-- **Explicitly out of scope:** Pay-to-win mechanics, NFTs or speculative land markets, claiming a single global shard of millions of simultaneous players, heavy 3D engines, and PvP griefing.
+- **Explicitly out of scope:** Pay-to-win mechanics, NFTs or speculative land markets, claiming a single global shard of millions of simultaneous players, heavy 3D engines, PvP griefing, and multi-region federation before the core riverside bridge session is fun.
 
 ---
 

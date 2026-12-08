@@ -10,11 +10,11 @@ Verified repository state for **Manyfold Lands**. Only merged or directly verifi
 
 - **2026-12-08 — Owner direction & 12-month ambition aligned:** Recorded Lucas's decisions on the zero-install 2D/isometric TypeScript browser game + authoritative WebSocket server, 16–32 player persistent region, v0.1 45-minute bridge session proof, Year-1 light cooperative settlement defense, and the aggressive 12-month quarterly roadmap directive.
 - **2026-12-08 — T1 merged ([#2](https://github.com/thepianistdirector/manyfold-lands/pull/2), `c5710e2`):** Added `AGENTS.md`, `PROGRESS.md`, `BLOCKERS.md`, `.github/review-models.json`, and merge-gated `.github/workflows/ci.yml`; updated `README.md`, `ROADMAP.md`, and `CONTRIBUTING.md`; stripped leading whitespace from `LICENSE` while keeping AGPL-3.0 intact (GitHub detects `AGPL-3.0`).
-- **2026-12-08 — Mirror quest issues created:** Opened 10 scoped GitHub issues ([#3](https://github.com/thepianistdirector/manyfold-lands/issues/3)–[#12](https://github.com/thepianistdirector/manyfold-lands/issues/12)) labeled `quest` (and `good first issue` where applicable).
+- **2026-12-08 — Mirror quest issues created:** Opened 12 scoped GitHub issues ([#3](https://github.com/thepianistdirector/manyfold-lands/issues/3)–[#14](https://github.com/thepianistdirector/manyfold-lands/issues/14)) labeled `quest` (and `good first issue` where applicable).
 
 ## In Progress
 
-- **T2 — 12-month ambition upgrade + Tanduna quest catalog & validator:** Aligning `ROADMAP.md`, `README.md`, `AGENTS.md`, and `tanduna/quests.json` (`ML-Q01`–`ML-Q10`) to the full Q1–Q4 civilization-engine arc with automated CI validation.
+- **T2 — 12-month ambition upgrade + Tanduna quest catalog & validator:** Aligning `ROADMAP.md`, `README.md`, `AGENTS.md`, and `tanduna/quests.json` (`ML-Q01`–`ML-Q12`) to the full Q1–Q4 civilization-engine arc with automated CI validation.
 
 ## Next Up
 

@@ -1,6 +1,7 @@
 #!/usr/bin/env node
 import fs from "node:fs";
 import path from "node:path";
+import { pathToFileURL } from "node:url";
 
 const REQUIRED_FIELDS = [
   "id",
@@ -118,15 +119,53 @@ export function validateQuestCatalog(catalog) {
 }
 
 function runSelfTest() {
-  const badErrors = validateQuestCatalog({ project: "manyfold-lands", repo: "https://github.com/x/y", quests: [{}] });
-  if (badErrors.length === 0) {
-    console.error("Self-test failed: invalid catalog was accepted");
-    process.exit(1);
+  const validBase = (n) => ({
+    id: `ML-Q0${n}`,
+    title: `Sample quest number ${n}`,
+    quarter: "Q1",
+    milestone: "W1",
+    difficulty: "easy",
+    objective: "Provide a descriptive objective for self-test validation.",
+    acceptance_criteria: ["First observable criterion", "Second observable criterion"],
+    scope_paths: ["docs/"],
+    test_command: "git diff --check",
+    expected_deliverable: "Focused PR",
+    depends_on: [],
+    good_first_issue: true,
+    tier: "Vouched",
+    github_issue: `https://github.com/thepianistdirector/manyfold-lands/issues/${n}`
+  });
+
+  const fixture = {
+    project: "manyfold-lands",
+    repo: "https://github.com/thepianistdirector/manyfold-lands",
+    quests: [
+      validBase(1),
+      { ...validBase(2), id: "ML-Q01" }, // duplicate id
+      { ...validBase(3), objective: undefined }, // missing/invalid field
+      { ...validBase(4), depends_on: ["NO-SUCH-DEP"] }, // unknown dependency
+      validBase(5),
+      validBase(6)
+    ]
+  };
+  delete fixture.quests[2].objective;
+
+  const errs = validateQuestCatalog(fixture);
+  const checks = [
+    ["duplicate quest id", errs.some((e) => e.includes("duplicate quest id"))],
+    ["missing required field", errs.some((e) => e.includes("missing required field 'objective'"))],
+    ["unknown dependency", errs.some((e) => e.includes("unknown dependency 'NO-SUCH-DEP'"))]
+  ];
+  for (const [name, passed] of checks) {
+    if (!passed) {
+      console.error(`Self-test failed: expected diagnostic for ${name}; got:\n${errs.join("\n")}`);
+      process.exit(1);
+    }
   }
-  console.log(`Self-test passed (${badErrors.length} error(s) caught on invalid fixture).`);
+  console.log(`Self-test passed (${errs.length} diagnostics verified across per-quest rules).`);
 }
 
-if (import.meta.url === `file://${process.argv[1]}`) {
+if (process.argv[1] && import.meta.url === pathToFileURL(fs.realpathSync(process.argv[1])).href) {
   const args = process.argv.slice(2);
   if (args.includes("--self-test")) {
     runSelfTest();

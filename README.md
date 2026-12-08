@@ -37,7 +37,7 @@ Once T3 lands, this section will document `pnpm install`, `pnpm typecheck`, `pnp
 
 Every small PR directly advances the Q1–Q4 roadmap. Contribute via **Tanduna** or a **GitHub Pull Request**:
 
-1. **Via Tanduna:** Pick one of the 12 scoped quests in [`tanduna/quests.json`](tanduna/quests.json) (synced with [Manyfold Lands on Tanduna](https://tanduna.com/projects/manyfold-lands) and mirrored as GitHub issues labeled [`quest`](https://github.com/thepianistdirector/manyfold-lands/labels/quest) and [`good first issue`](https://github.com/thepianistdirector/manyfold-lands/labels/good%20first%20issue)).
+1. **Via Tanduna:** Browse the 12 scoped quests in [`tanduna/quests.json`](tanduna/quests.json) and the matching GitHub issues labeled [`quest`](https://github.com/thepianistdirector/manyfold-lands/labels/quest) and [`good first issue`](https://github.com/thepianistdirector/manyfold-lands/labels/good%20first%20issue) (direct publication to [tanduna.com](https://tanduna.com) is tracked in [`BLOCKERS.md`](BLOCKERS.md)).
 2. **Via GitHub PR:** Pick an open `quest` issue or review [`TASKS.md`](TASKS.md), confirm scope with a maintainer, read [`CONTRIBUTING.md`](CONTRIBUTING.md), [`AGENTS.md`](AGENTS.md), and the [validation skill](.agents/skills/manyfold-lands-validation/SKILL.md), write a failing test first where applicable, and submit a focused PR with reproducible evidence.
 
 We welcome simulation engineers, TypeScript/Canvas developers, game designers, accessibility testers, community server hosts, and coding agents working under maintainer review.
@@ -46,7 +46,7 @@ We welcome simulation engineers, TypeScript/Canvas developers, game designers, a
 
 - **No** pay-to-win mechanics, speculative land market, or NFT economy.
 - **No** claim of a single global shard simulating millions of simultaneous players—scale grows through self-hosted community regions.
-- **No** heavy 3D engine or PvP griefing.
+- **No** heavy 3D engine, PvP griefing, or multi-region federation before the core riverside bridge session is fun.
 - **Yes** to **light cooperative settlement defense/combat** during Year 1 (telegraphed PvE threats that reward teamwork across civilian roles).
 - **No** paid offers, crowdfunding, or unverified claims; every quarter graduates on real tests, measured benchmarks, and human playtest evidence.
 
