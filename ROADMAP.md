@@ -1,6 +1,6 @@
 # Manyfold Lands Roadmap — 12-Month Civilization Engine Arc
 
-> **Current state:** No playable build or workspace code exists yet; `main` holds the governance, roadmap, design contracts, and Tanduna quest catalog. The TypeScript workspace (`packages/sim`, `packages/server`, `packages/client`) lands next in T3. Every milestone below graduates only on reproducible tests, measured benchmarks, or observed playtest evidence—never on unverified claims.
+> **Current state:** No playable build exists yet. `main` holds the governance docs, this roadmap, the Tanduna quest catalog, the W1-T1 riverside session design and the TypeScript workspace scaffold (`packages/sim`, `packages/server`, `packages/client`, merged in T3, [#16](https://github.com/thepianistdirector/manyfold-lands/pull/16)). Every milestone below graduates only on reproducible tests, measured benchmarks, or observed playtest evidence—never on unverified claims.
 
 ## Why This Exists — What Changes for Players & Communities
 
