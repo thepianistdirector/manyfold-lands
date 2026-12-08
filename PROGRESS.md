@@ -14,6 +14,8 @@ Verified repository state for **Manyfold Lands**. Only merged or directly verifi
 
 - **2026-12-08 — T3 merged ([#16](https://github.com/thepianistdirector/manyfold-lands/pull/16), `735f67f`):** `pnpm` TypeScript workspace (`packages/sim`, `packages/server`, `packages/client`) with strict TypeScript, Vitest and a `workspace-checks` CI job on `ubuntu-latest`. Also the W1-T1 riverside first-session design (`docs/design/riverside-first-session.md`) and its paper walkthroughs (`docs/work/W1-T1/acceptance.md`), labeled as paper evidence and not live playtests. Approved by GPT-6.2 Astra and Opus 5.5 on the merged head.
 
+- **2026-12-08 — Tanduna page synced (~15:05Z):** The `manyfold-lands` project story on tanduna.com now carries the same 12-month vision, the Q1–Q4 arc and links to this repository. The 12 quests from `tanduna/quests.json` were created as task drafts with the same acceptance criteria, scope and test commands. They await web publication review (see `BLOCKERS.md`).
+
 ## Paused (owner scope rule, 2026-12-08 ~14:30Z)
 
 Lucas limited this phase to the roadmap plus one foundation task (T3). Further building waits for his go-ahead.
