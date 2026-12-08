@@ -1,6 +1,24 @@
 # Manyfold Lands Roadmap — 12-Month Civilization Engine Arc
 
-> **Current state:** No playable build exists yet. `main` holds the governance docs, this roadmap, the Tanduna quest catalog, the W1-T1 riverside session design and the TypeScript workspace scaffold (`packages/sim`, `packages/server`, `packages/client`, merged in T3, [#16](https://github.com/thepianistdirector/manyfold-lands/pull/16)). Every milestone below graduates only on reproducible tests, measured benchmarks, or observed playtest evidence—never on unverified claims.
+> **Current state:** No playable build exists yet. `main` holds the governance docs, this roadmap, the riverside first-session design and the TypeScript workspace scaffold (`packages/sim`, `packages/server`, `packages/client`, merged in [#16](https://github.com/thepianistdirector/manyfold-lands/pull/16)). The next quarter is planned quest by quest in [`docs/plan/quarter-1.md`](docs/plan/quarter-1.md) and published on Tanduna. Every milestone below graduates only on reproducible tests, measured benchmarks, or observed playtest evidence, never on unverified claims.
+
+## Next 3 months: the first playable bridge
+
+By March 1, 2027 a group of people should be able to open a link, pick a role, and build the bridge together in their browsers. The work runs in six two-week waves, 52 quests in all, published as one plan on the [Tanduna roadmap](https://tanduna.com/projects/manyfold-lands/roadmap). Each wave ends with something true that was not true before.
+
+**Wave 1 (December 8 to 21): Materials never vanish.** The game's rules engine stores, carries, crafts and saves materials, and tests prove nothing is ever duplicated or lost.
+
+**Wave 2 (December 22 to January 4): The bridge can be built together.** Several players pool materials into the six-part bridge, every refused action is explained in plain words, and the world keeps a public history of the opening.
+
+**Wave 3 (January 5 to 18): One shared world on a server.** One server holds the true copy of the riverside for up to 32 people. It survives retried commands, dropped connections and restarts, and saves the world to disk.
+
+**Wave 4 (January 19 to February 1): The river in a browser tab.** The riverside appears on screen, and players choose a role, haul, craft and build with the mouse. A dropped connection feels like a short pause.
+
+**Wave 5 (February 2 to 15): Anyone can join in five minutes.** Newcomers see one clear next step and a short tip for their role. The game can be played with the keyboard alone, reads without colour, and friends join from a shared link.
+
+**Wave 6 (February 16 to March 1): Ready for the first real sessions.** The server is tested with 32 simulated players and a full simulated session. A hosting guide, the playtest kit, an honest report template and the v0.1 release checklist are ready.
+
+Every wave and quest, with sizes and dependencies, is listed in [`docs/plan/quarter-1.md`](docs/plan/quarter-1.md). The machine-readable long-term roadmap that Tanduna shows is [`tanduna/roadmap.json`](tanduna/roadmap.json).
 
 ## Why This Exists — What Changes for Players & Communities
 
@@ -9,6 +27,18 @@ Online multiplayer worlds today force a false choice: corporate walled gardens t
 **Manyfold Lands exists to give ordinary people back the joy of building a lasting civilization together—in a browser tab, owned forever by the community that built it.**
 
 In 12 months, anyone should be able to click a link with zero installation, join 16–32 neighbors on a living 2D/isometric river valley, pick up a meaningful job in under 5 minutes, build real infrastructure, defend their town together against telegraphed threats, read the living chronicle of who shaped every bridge and watchtower, and host or mod their own persistent community world under GNU AGPL-3.0.
+
+## 12 months: from one bridge to a living town (in short)
+
+**By March 2027 (end of quarter 1, December to February).** You can open a link with friends, each pick a role, and build a bridge across the river together in about 45 minutes. A dropped connection does not cost anyone their work. Today none of this is playable.
+
+**By the end of May 2027 (quarter 2, March to May).** You can come back days later to a town that kept growing: a sawmill, a granary, a market and watchtowers. You can post and take on voluntary town jobs, vote on simple town rules, and defend the town together against a clearly announced river flood or raid. Every landmark shows who built and defended it.
+
+**By the end of August 2027 (quarter 3, June to August).** Any small community can run its own permanent world on a cheap server in under 15 minutes by following a published guide. It can swap in its own map and recipes without breaking saves, and test trading with a neighbouring world safely.
+
+**By the end of November 2027 (quarter 4, September to November).** You can play a multi-week season from a muddy riverbank to a defended town, with full keyboard play and readable colors. At the end you publish your town's illustrated history as a web page anyone can read. Open seasons run across several community-hosted worlds, with published measurements of how many players a server holds and what it costs.
+
+The detailed quarterly arc, with what ships and what each quarter must prove, follows below.
 
 ## The Bold 12-Month Vision (v1.0 Target)
 
@@ -104,6 +134,22 @@ Play a full multi-week generational season from muddy riverbank to thriving, def
 
 ---
 
+## Beyond Year 1
+
+### 3 years: a network of worlds owned by their players
+
+By late 2029, Manyfold Lands is a network of hundreds of player-hosted worlds. Each holds up to 100 people and costs about the price of a coffee per month to run. Neighbouring worlds are joined by trade roads and caravans, so a town of woodcutters can supply a town of shipbuilders two servers away, and every trade settles exactly once.
+
+Seasons last months. Towns elect councils, pass rules everyone can read and change, and keep public works going across generations of players. Schools and libraries use ready-made scenarios to teach cooperation, planning and local government by doing them. Players build and share their own maps, buildings, recipes and challenges in an open library, and every one of them works on any world that chooses it.
+
+### 5 years: the open commons for building worlds together
+
+By late 2031, Manyfold Lands is the open, community-governed engine and library that people reach for when they want to build a shared world together, in a game, a classroom or a civic workshop. Thousands of worlds run on it. Their chronicles form a public archive of how real groups organised, traded, argued and built, readable by anyone and free of personal data.
+
+A foundation of its players and contributors steers the project. No company can switch it off, sell its players' work, or turn it into pay-to-win. Its rules engine, hosting kit and content library are reused by other cooperative games and simulations. What it changes for people is simple: building something lasting with others becomes something anyone can do with a browser and an afternoon, and what they build belongs to them.
+
+---
+
 ## How Small Quests Ladder Up
 
 Every contributor quest in [`tanduna/quests.json`](tanduna/quests.json) (and its mirrored GitHub [`quest`](https://github.com/thepianistdirector/manyfold-lands/labels/quest) issues) is intentionally small enough for one focused PR while directly unlocking a quarterly milestone:
@@ -116,3 +162,5 @@ Every contributor quest in [`tanduna/quests.json`](tanduna/quests.json) (and its
 | **Q4** | W6 (Chronicle Export & Proven Scale `v1.0`) | `ML-Q12` |
 
 See [`TASKS.md`](TASKS.md) for detailed wave contracts and [`PROGRESS.md`](PROGRESS.md) for verified status.
+
+The quarter-1 quests that build the playable bridge (`ML-Q13` to `ML-Q64`, 52 quests in six waves) are listed in [`docs/plan/quarter-1.md`](docs/plan/quarter-1.md); they are tracked on Tanduna rather than as GitHub issues.
