@@ -23,7 +23,7 @@ Every role has a useful action reachable in **under 5 minutes** without grinding
 
 ### Minute 0–5: Arrival & First Useful Action
 - **Onboarding:** Player spawns at the West Bank Camp facing the broken river crossing with a single-line role selector (`Builder`, `Courier`, `Fabricator`) and one live hint pointing to the nearest needed action.
-- **Starter stockpile:** The camp begins with enough starter `timber`, `stone`, and `planks` so **every role can complete at least one meaningful action within 2 minutes**—zero empty-hands waiting.
+- **Starter stockpile:** The camp begins with starter `timber`, `stone`, `planks`, and `rope` (see exact depot counts in Section 5) so **every role can complete at least one meaningful action within 2 minutes**—zero empty-hands waiting.
 - **Checkpoint 5 min:** Pier 1 is visibly under construction; workshop has produced first planks/rope; at least one courier handoff reached the bridgehead.
 
 ### Minute 5–15: Supply Loop & Coordination Friction
@@ -46,8 +46,22 @@ Cooperation must never trap a player in a chore or soft-lock the bridge:
 
 ## 5. Reproducible Paper Playtest Protocol (W1-T1 / W1-T2)
 
-To validate this design before live multiplayer sessions:
-1. **Setup:** Print or open the 3 role summaries (`Builder`, `Courier`, `Fabricator`), start with starter bank stock (`timber: 12`, `stone: 12`, `planks: 4`, `rope: 2`), and 6 empty bridge segments.
-2. **Run A (Full 3-role team):** Walk turn-by-turn through checkpoints at minutes 5, 15, and 45. Record time to first useful action per role, any idle turns, and whether every participant can explain how their work changed the bridge.
-3. **Run B (Missing-role & disconnect stress test):** Remove one role at minute 10 and simulate a carrier disconnect at minute 20. Verify the group finishes or cleanly recovers using camp role hot-swap and depot return without halting.
-4. **Evidence rule:** Log setup, decisions, bottlenecks, and `PASS / FAIL / NOT RUN` per criterion in `docs/work/W1-T1/acceptance.md`, explicitly distinguishing paper/synthetic walkthroughs from live human playtests.
+To validate this design reproducibly before live multiplayer sessions, fix these exact parameters:
+
+- **Starter stockpiles:** West-bank yard (`timber: 24`, `stone: 24`), Workshop (`timber: 4`, `planks: 2`), Bridgehead (`stone: 4`, `planks: 4`, `rope: 2`). Total starter pool: `timber: 28`, `stone: 28`, `planks: 6`, `rope: 2`.
+- **Crafting yields (1 action each):**
+  - `mill_planks`: `2 timber -> 2 planks`
+  - `weave_rope`: `1 timber -> 2 rope`
+- **Bridge segment costs (6 segments total, built sequentially 1 -> 6):**
+  - Bank segments (1 and 6): `2 stone, 2 planks, 1 rope` each.
+  - Mid-river segments (2, 3, 4, and 5): `2 stone, 4 planks, 2 rope` each.
+  - Total bridge materials required: `12 stone, 20 planks, 10 rope`.
+- **Turn pacing & checkpoints:** Each player takes 1 role action (haul up to 6 items, craft 1 recipe, contribute materials to the active segment, or hot-swap role at camp) per **3-minute turn**:
+  - **Minute 5** = end of Turn 2 (2 actions per player).
+  - **Minute 15** = end of Turn 5 (5 actions per player).
+  - **Minute 45** = end of Turn 15 (15 actions per player).
+
+**Procedure:**
+1. **Run A (Full 3-role team — 1 Builder, 1 Courier, 1 Fabricator):** Walk Turns 1–15 with the fixed stockpiles, yields, and segment costs above. At minutes 5, 15, and 45, record each role's next useful action, any idle turn or stall, and bridge progress.
+2. **Run B (Missing-role & disconnect stress test):** Start with the same 3-role team, remove the Fabricator after Turn 3 (~minute 9), and simulate the Courier disconnecting while carrying `4 timber` on Turn 6 (~minute 18). Verify camp role hot-swap and authoritative depot return allow the remaining 2 players to finish or recover without soft-locking or losing/duplicating items.
+3. **Evidence rule:** Record setup, turn log, stalls, recovery, and `PASS / FAIL / NOT RUN` per criterion in [`docs/work/W1-T1/acceptance.md`](../work/W1-T1/acceptance.md), explicitly distinguishing paper/synthetic walkthroughs from live human playtests.
