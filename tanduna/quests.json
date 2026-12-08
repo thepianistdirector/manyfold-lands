@@ -8,6 +8,7 @@
     {
       "id": "ML-Q01",
       "title": "Author printable role cards and 5/15/45-minute playtest checklist",
+      "quarter": "Q1",
       "milestone": "W1",
       "difficulty": "easy",
       "good_first_issue": true,
@@ -29,11 +30,12 @@
     {
       "id": "ML-Q02",
       "title": "Document missing-role and mid-session disconnect recovery rules",
+      "quarter": "Q1",
       "milestone": "W1",
       "difficulty": "easy",
       "good_first_issue": true,
       "tier": "Vouched",
-      "objective": "Specify concrete fallback mechanics so a riverside session with an absent Builder, Courier, or Fabricator\u2014or a player disconnecting while carrying materials\u2014never soft-locks the bridge.",
+      "objective": "Specify concrete fallback mechanics so a riverside session with an absent Builder, Courier, or Fabricator—or a player disconnecting while carrying materials—never soft-locks the bridge.",
       "acceptance_criteria": [
         "Covers all three single-role-missing cases plus mid-transfer disconnect recovery without duplicating or destroying carried items.",
         "Defines clear player-visible cues explaining how another role can cover the gap temporarily."
@@ -51,6 +53,7 @@
     {
       "id": "ML-Q03",
       "title": "Add property-based resource conservation tests to the simulation kernel",
+      "quarter": "Q1",
       "milestone": "W2",
       "difficulty": "medium",
       "good_first_issue": true,
@@ -73,6 +76,7 @@
     {
       "id": "ML-Q04",
       "title": "Implement snapshot schema versioning and incompatible-save rejection",
+      "quarter": "Q1",
       "milestone": "W2",
       "difficulty": "medium",
       "good_first_issue": false,
@@ -96,6 +100,7 @@
     {
       "id": "ML-Q05",
       "title": "Add bridge pier wear and cooperative repair cost calculation",
+      "quarter": "Q1",
       "milestone": "W2",
       "difficulty": "medium",
       "good_first_issue": false,
@@ -119,6 +124,7 @@
     {
       "id": "ML-Q06",
       "title": "Add 32-client reconnect and delayed-message soak test for the WebSocket server",
+      "quarter": "Q1",
       "milestone": "W3",
       "difficulty": "medium",
       "good_first_issue": false,
@@ -141,6 +147,7 @@
     {
       "id": "ML-Q07",
       "title": "Add keyboard-only controls and high-contrast role HUD to the browser client",
+      "quarter": "Q1",
       "milestone": "W3",
       "difficulty": "easy",
       "good_first_issue": true,
@@ -164,6 +171,7 @@
     {
       "id": "ML-Q08",
       "title": "Build a <5-minute newcomer next-action hint banner in the client HUD",
+      "quarter": "Q1",
       "milestone": "W3",
       "difficulty": "medium",
       "good_first_issue": true,
@@ -187,6 +195,7 @@
     {
       "id": "ML-Q09",
       "title": "Expose inspectable world history timeline and landmark contributor provenance",
+      "quarter": "Q2",
       "milestone": "W4",
       "difficulty": "medium",
       "good_first_issue": false,
@@ -213,6 +222,7 @@
     {
       "id": "ML-Q10",
       "title": "Implement telegraphed river surge and cooperative settlement defense event",
+      "quarter": "Q2",
       "milestone": "W4",
       "difficulty": "hard",
       "good_first_issue": false,
@@ -236,6 +246,59 @@
         "ML-Q05"
       ],
       "github_issue": "https://github.com/thepianistdirector/manyfold-lands/issues/12"
+    },
+    {
+      "id": "ML-Q11",
+      "title": "Build versioned Region & Content Pack manifest loader and validator",
+      "quarter": "Q3",
+      "milestone": "W5",
+      "difficulty": "medium",
+      "good_first_issue": false,
+      "tier": "Builder",
+      "objective": "Implement a versioned Region & Content Pack manifest schema and loader so any community operator can load custom regional resources, recipes, or scenarios while incompatible or malformed packs fail cleanly without corrupting saved worlds.",
+      "acceptance_criteria": [
+        "Valid region packs load deterministically with explicit packSchemaVersion, region metadata, and resource/recipe overrides.",
+        "Incompatible schema versions or malformed manifests return structured errors and leave live/saved world state untouched."
+      ],
+      "scope_paths": [
+        "packages/sim/src/",
+        "packages/sim/test/",
+        "packages/server/src/"
+      ],
+      "test_command": "pnpm test",
+      "expected_deliverable": "Pull request implementing the versioned Region & Content Pack loader, validation rules, and corruption-safety tests.",
+      "depends_on": [
+        "T4",
+        "ML-Q04"
+      ],
+      "github_issue": "https://github.com/thepianistdirector/manyfold-lands/issues/13"
+    },
+    {
+      "id": "ML-Q12",
+      "title": "Build static World Chronicle archive exporter and capacity benchmark report generator",
+      "quarter": "Q4",
+      "milestone": "W6",
+      "difficulty": "medium",
+      "good_first_issue": false,
+      "tier": "Builder",
+      "objective": "Enable community hosts to export a finished settlement's World History Chronicle as a standalone static JSON/HTML archive (free of private player identifiers) and generate repeatable single-region concurrency, tick-latency, and bandwidth benchmark reports.",
+      "acceptance_criteria": [
+        "Exported chronicle archive reproduces every recorded landmark, defense victory, and public contributor handle with zero private identifiers (IPs, tokens, emails).",
+        "Benchmark report outputs measured concurrent simulated clients, p50/p95 tick latency, bandwidth, hardware metadata, and explicit disclaimer separating simulated load from human playtests."
+      ],
+      "scope_paths": [
+        "packages/sim/src/",
+        "packages/server/src/",
+        "packages/server/test/"
+      ],
+      "test_command": "pnpm test",
+      "expected_deliverable": "Pull request adding the chronicle archive exporter, privacy tests, and reproducible regional benchmark reporter.",
+      "depends_on": [
+        "T6",
+        "ML-Q06",
+        "ML-Q09"
+      ],
+      "github_issue": "https://github.com/thepianistdirector/manyfold-lands/issues/14"
     }
   ]
 }

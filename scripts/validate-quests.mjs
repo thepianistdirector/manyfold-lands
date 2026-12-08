@@ -5,6 +5,7 @@ import path from "node:path";
 const REQUIRED_FIELDS = [
   "id",
   "title",
+  "quarter",
   "milestone",
   "difficulty",
   "objective",
@@ -19,6 +20,7 @@ const REQUIRED_FIELDS = [
 ];
 
 const VALID_DIFFICULTIES = new Set(["easy", "medium", "hard"]);
+const VALID_QUARTERS = new Set(["Q1", "Q2", "Q3", "Q4"]);
 const VALID_MILESTONES = new Set(["W1", "W2", "W3", "W4", "W5", "W6"]);
 const VALID_TIERS = new Set(["Vouched", "Builder"]);
 
@@ -59,6 +61,9 @@ export function validateQuestCatalog(catalog) {
     }
     if (typeof quest.title !== "string" || quest.title.trim().length < 5) {
       errors.push(`${prefix}: title must be a non-empty string`);
+    }
+    if (!VALID_QUARTERS.has(quest.quarter)) {
+      errors.push(`${prefix}: invalid quarter '${quest.quarter}'`);
     }
     if (!VALID_MILESTONES.has(quest.milestone)) {
       errors.push(`${prefix}: invalid milestone '${quest.milestone}'`);
