@@ -47,7 +47,7 @@ The sequence reflects technical and playtest dependencies rather than calendar p
 **Outcome:** Settlements remember what players built, coordinate voluntary public jobs, and weather light cooperative threats together.
 - **W4-T1: Prototype settlement rules and public jobs.** Bounded proposals, transparent permissions, and voluntary jobs that cannot silently seize player work.
 - **W4-T2: Make world history playable.** Record major landmarks, inventions, defenses, and community decisions as inspectable history surviving save migrations.
-- **W4-T3: Light cooperative settlement defense.** Add telegraphed PvE threats (e.g., river surges or skirmishers targeting bridge piers) that builders, couriers, and fabricators counter together without soft-locking the session.
+- **W4-T3: Light cooperative settlement defense (proposed; contract pending in `TASKS.md`).** Add telegraphed PvE threats (e.g., river surges or skirmishers targeting bridge piers) that builders, couriers, and fabricators counter together without soft-locking the session.
 
 ### W5 — Communities can own their worlds
 **Outcome:** Any community operator can host a persistent region cleanly and extend content safely.

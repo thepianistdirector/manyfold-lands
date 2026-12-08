@@ -1,10 +1,10 @@
 # Manyfold Lands
 
-**Build a civilization from the ground up, one shared job, invention and generation at a time.** Manyfold Lands is an open-source (AGPL-3.0), zero-install 2D/isometric browser game built with TypeScript and an authoritative WebSocket server, where 16–32 players share a persistent riverside settlement, take interdependent civilian roles, construct lasting landmarks, defend the town together, and leave a playable history for the next generation.
+**Build a civilization from the ground up, one shared job, invention and generation at a time.** Manyfold Lands is an open-source (AGPL-3.0) planning and foundation repository for a **zero-install 2D/isometric browser game** (TypeScript + authoritative WebSocket server) targeting 16–32 concurrent players sharing a persistent riverside settlement, taking interdependent civilian roles, constructing lasting landmarks, defending the town together, and leaving a playable history for the next generation.
 
 ![Manyfold Lands: aspirational concept, not an implemented product](assets/vision-concept.png)
 
-> **Current status:** Pre-v0.1 foundation & active buildout. The architectural direction, roadmap, and validation invariants are established; the playable TypeScript monorepo (`packages/sim`, `packages/server`, `packages/client`) is actively being built milestone by milestone. The image above is an AI-generated vision reference, not a screenshot (see [`assets/README.md`](assets/README.md)). See [`PROGRESS.md`](PROGRESS.md) for exact verified status.
+> **Current status:** No playable build or workspace code exists yet; this README describes the v0.1 target. The architectural direction, roadmap, and validation invariants are established, while the TypeScript monorepo (`packages/sim`, `packages/server`, `packages/client`) has not been scaffolded yet (tracked as the next milestone). The image above is an AI-generated vision reference, not a screenshot (see [`assets/README.md`](assets/README.md)). See [`PROGRESS.md`](PROGRESS.md) for exact verified status.
 
 ## What v0.1 Will Prove
 
@@ -32,8 +32,8 @@ Once the workspace PR lands, this section will list exact `pnpm install`, `pnpm 
 
 You can contribute via **Tanduna** or directly through a **GitHub Pull Request**:
 
-1. **Via Tanduna:** Browse scoped quests on [Manyfold Lands on Tanduna](https://tanduna.com/projects/manyfold-lands) (and mirror issues labeled [`quest`](https://github.com/thepianistdirector/manyfold-lands/labels/quest) or [`good first issue`](https://github.com/thepianistdirector/manyfold-lands/labels/good%20first%20issue)).
-2. **Via GitHub PR:** Pick an open `quest` issue, read [`CONTRIBUTING.md`](CONTRIBUTING.md), [`AGENTS.md`](AGENTS.md), and the [validation skill](.agents/skills/manyfold-lands-validation/SKILL.md), write a failing test first, and open a focused PR with reproducible evidence.
+1. **Via Tanduna:** Browse scoped tasks on [Manyfold Lands on Tanduna](https://tanduna.com/projects/manyfold-lands) or review the authored contracts in [`TASKS.md`](TASKS.md) (and open issues labeled [`quest`](https://github.com/thepianistdirector/manyfold-lands/labels/quest) or [`good first issue`](https://github.com/thepianistdirector/manyfold-lands/labels/good%20first%20issue)).
+2. **Via GitHub PR:** Confirm task scope with a maintainer in an open issue or [`TASKS.md`](TASKS.md), read [`CONTRIBUTING.md`](CONTRIBUTING.md), [`AGENTS.md`](AGENTS.md), and the [validation skill](.agents/skills/manyfold-lands-validation/SKILL.md), write a failing test first where applicable, and open a focused PR with reproducible evidence.
 
 We welcome simulation engineers, TypeScript/Canvas developers, game designers, accessibility testers, and coding agents working under maintainer review. Accepted, reproducible work matters more than raw code volume.
 

@@ -1,9 +1,15 @@
 name: CI
 
+# Lightweight metadata check on GitHub-hosted ubuntu-latest (starts no InstaBox machines).
+# If heavy build/test jobs move to InstaBox runners later, gate them on merge-readiness.
 on:
   pull_request:
   push:
     branches: [main]
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
 
 permissions:
   contents: read

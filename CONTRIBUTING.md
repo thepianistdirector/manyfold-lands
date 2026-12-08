@@ -4,8 +4,8 @@ Thank you for helping build **Manyfold Lands**! We welcome both human contributo
 
 ## Ways to Pick Up Work
 
-1. **Tanduna Quests:** Browse [Manyfold Lands on Tanduna](https://tanduna.com/projects/manyfold-lands) or the matching GitHub issues labeled [`quest`](https://github.com/thepianistdirector/manyfold-lands/labels/quest) and [`good first issue`](https://github.com/thepianistdirector/manyfold-lands/labels/good%20first%20issue).
-2. **Direct GitHub PRs:** Check [`ROADMAP.md`](ROADMAP.md) and [`PROGRESS.md`](PROGRESS.md), comment on an open issue to avoid overlapping work, and open a scoped pull request against `main`.
+1. **Tanduna Tasks & Quests:** Browse [Manyfold Lands on Tanduna](https://tanduna.com/projects/manyfold-lands), the authored wave contracts in [`TASKS.md`](TASKS.md), or open GitHub issues labeled [`quest`](https://github.com/thepianistdirector/manyfold-lands/labels/quest) and [`good first issue`](https://github.com/thepianistdirector/manyfold-lands/labels/good%20first%20issue).
+2. **Direct GitHub PRs:** Check [`ROADMAP.md`](ROADMAP.md) and [`PROGRESS.md`](PROGRESS.md), confirm scope with a maintainer in an issue to avoid overlapping work, and open a scoped pull request against `main`.
 
 ## Before You Start
 
@@ -13,13 +13,15 @@ Read these short repository docs first:
 
 - [`AGENTS.md`](AGENTS.md) — technical stack (TypeScript monorepo: `packages/sim`, `packages/server`, `packages/client`), recorded owner direction, and invariants.
 - [`.agents/skills/manyfold-lands-validation/SKILL.md`](.agents/skills/manyfold-lands-validation/SKILL.md) — domain-specific verification rules (resource conservation, cooperative placement safety, deterministic saves, honest playtest reporting).
-- [`TASKS.md`](TASKS.md) — detailed wave contracts and prerequisite dependencies.
+- [`TASKS.md`](TASKS.md) & [`task-contracts.json`](task-contracts.json) — authored wave contracts, prerequisites, base commit SHAs, permitted model/effort pairs, and pinned skill versions.
 
 If you are contributing via Tanduna with a coding agent, also read the [Tanduna contribution protocol](https://raw.githubusercontent.com/thepianistdirector/context-harbor/a288bac1ff8bf87fe382ee6bf15ace4c0a090cbd/.agents/skills/tanduna-contribution/SKILL.md).
 
+**Saved-task contract precedence:** For any saved Tanduna task in [`TASKS.md`](TASKS.md) / [`task-contracts.json`](task-contracts.json), that task's specified base commit SHA, permitted model/effort pair, and pinned skill versions govern execution until a maintainer publishes a rebound revision. Do not silently substitute `HEAD`, another model, or lower effort; if prerequisites have landed since the saved commit, request a rebound revision first. Missing required skills, a non-permitted model, unresolved evidence, or failed checks cannot be converted into a passing contribution by self-reporting success.
+
 ## Pull Request Workflow
 
-1. **Branch cleanly:** Work in a dedicated branch (or fork) off current `main`. Keep one logical task per PR (ideally under ~600 changed lines).
+1. **Branch from the right base:** For saved Tanduna tasks, branch from the exact base SHA named in the accepted brief (requesting a maintainer rebind if prerequisites changed). For standalone GitHub issues without a pinned base SHA, branch off current `main`. Keep one logical task per PR (ideally under ~600 changed lines).
 2. **Test first:** For code changes, add a failing test or acceptance check before implementing the fix/feature, and include trimmed before/after command output in the PR description.
 3. **Keep scope tight:** Follow the quest's allowed scope paths and acceptance criteria. Record follow-up ideas instead of bundling unrelated refactors.
 4. **Report honest evidence:** Clearly distinguish automated unit/integration tests, simulated clients, and human playtest observations. Never report unrun checks as passing.

@@ -9,7 +9,10 @@ Verified repository state for **Manyfold Lands**. Only merged or directly verifi
 ## Verified Milestones
 
 - **2026-12-08 — Owner direction aligned:** Recorded Lucas's decisions on the 12-month north star (zero-install 2D/isometric TypeScript browser game + authoritative WebSocket server, 1 persistent region of 16–32 players), target contributors/players, v0.1 45-minute bridge session proof, and Year-1 scope boundaries (including light cooperative settlement defense).
-- **2026-12-08 — Governance, docs, license, and baseline CI (T1, in progress):** Added `AGENTS.md`, `PROGRESS.md`, `BLOCKERS.md`, `.github/review-models.json`, `.github/workflows/ci.yml`; updated `README.md`, `ROADMAP.md`, `CONTRIBUTING.md`; stripped leading whitespace from `LICENSE` while keeping AGPL-3.0 text intact.
+
+## In Progress
+
+- **T1 — Governance, contributor docs, AGPL-3.0 header cleanup, and baseline CI:** Open in PR #2; will move to Verified Milestones once merged.
 
 ## Next Up
 
