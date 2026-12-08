@@ -2,11 +2,11 @@
 
 ![A painted riverside valley where small workers build a wooden bridge together (illustration, not a screenshot)](docs/assets/tanduna/cover.jpg)
 
-**Manyfold Lands is a free game you play in a browser tab, where a group of people builds a lasting town together.** Nobody wins by beating anyone else. The group wins when the bridge it worked on opens, and the town remembers who built it. There is nothing to install and nothing to buy, and any community can run its own world.
+**Manyfold Lands is a free game, built in the open, that people will play in a browser tab to build a lasting town together.** Nobody wins by beating anyone else. The group wins when the bridge it worked on opens, and the town remembers who built it. The aim is nothing to install, nothing to buy, and a world any community can run itself. None of this is playable yet (see below).
 
 **Who it is for.** Groups of friends, clubs, classes and online communities that want a calm, cooperative game where everyone has a useful job from the first minutes. It is also for developers and designers who want to help build a fair, open multiplayer world that its players own.
 
-**What works today.** The first 45-minute session is designed and checked on paper, turn by turn: three roles (Builder, Courier, Fabricator) work together to build a six-part bridge across a river ([design](docs/design/riverside-first-session.md)). The code project (a TypeScript workspace with `packages/sim`, `packages/server` and `packages/client`) is set up with automated checks that run on every change.
+**What works today.** The first 45-minute session is designed and checked on paper, turn by turn: three roles (Builder, Courier, Fabricator) work together to build a six-part bridge across a river ([design](docs/design/riverside-first-session.md)). The code project (a TypeScript workspace with `packages/sim`, `packages/server` and `packages/client`) is set up with automated checks that run on every pull request and every push to `main`.
 
 **What does not exist yet.** There is no playable game yet: no game server and no game screen. The next three months build both, step by step. The images on this page are illustrations of where the project is going, not screenshots ([how they were made](docs/assets/tanduna/IMAGES.md)). See [`PROGRESS.md`](PROGRESS.md) for the exact verified status.
 
