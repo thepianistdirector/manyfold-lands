@@ -29,5 +29,5 @@ Lucas limited this phase to the roadmap plus one foundation task (T3). Further b
 
 ## Next Up (when resumed)
 
-1. Contributors can pick up any open [`quest`](https://github.com/thepianistdirector/manyfold-lands/issues?q=is%3Aissue+is%3Aopen+label%3Aquest) issue (#3–#14). Quests with no prerequisites come first, starting with `ML-Q01` (#3).
+1. Contributors pick a quest on the [Tanduna roadmap](https://tanduna.com/projects/manyfold-lands/roadmap). The quests with no prerequisites come first: `ML-Q65` (materials never vanish) and `ML-Q69` (newcomer and facilitator design pack). The full list is in [`docs/plan/quarter-1.md`](docs/plan/quarter-1.md).
 2. Fix the #17 findings and land W2-T1, then build T5–T7 toward the Q1 v0.1 riverside session.
