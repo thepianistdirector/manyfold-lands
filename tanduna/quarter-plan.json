@@ -1,8 +1,11 @@
 {
   "schemaVersion": 1,
   "project": "manyfold-lands",
-  "note": "Desired six-wave grouping for quarter 1. Waves 1-6 are already published as tpub_fa993e71ac16778e61acb520c7cadf0f; ML-Q01 and ML-Q02 are published separately (tpub_52eb7e5645f11e075347a23ff149a5b7) and move into wave 1 when Tanduna re-plan ships.",
+  "note": "Quarter 1 plan as published on Tanduna (tpub_79e1dfa74109fbe53a361c964850a6f9, 2026-12-09): six waves, 37 quests ML-Q65 to ML-Q101. It replaces the earlier plans tpub_fa993e71ac16778e61acb520c7cadf0f and tpub_52eb7e5645f11e075347a23ff149a5b7; their 54 quests are closed as moved to this plan.",
   "publishedPlans": [
+    "tpub_79e1dfa74109fbe53a361c964850a6f9"
+  ],
+  "replacedPlans": [
     "tpub_fa993e71ac16778e61acb520c7cadf0f",
     "tpub_52eb7e5645f11e075347a23ff149a5b7"
   ],
@@ -14,48 +17,64 @@
       "trueOnceDone": "The game's rules engine stores, moves, crafts and saves materials, and tests prove nothing is ever duplicated or lost.",
       "quests": [
         {
-          "questId": "ML-Q01",
-          "taskId": "tsk_74d843223e355f3d2dc696003fce06ab"
+          "questId": "ML-Q65",
+          "taskId": "tsk_70a6623316e74bec6f70db1496db0ad2",
+          "size": "L",
+          "lineTarget": 900,
+          "dependsOn": [],
+          "replaces": [
+            "ML-Q13",
+            "ML-Q14"
+          ]
         },
         {
-          "questId": "ML-Q02",
-          "taskId": "tsk_3461a860c5514810d27d60853bc7b900"
+          "questId": "ML-Q66",
+          "taskId": "tsk_b8bd0772e02e17936cd62fd474f81cac",
+          "size": "L",
+          "lineTarget": 1000,
+          "dependsOn": [
+            "ML-Q65"
+          ],
+          "replaces": [
+            "ML-Q15",
+            "ML-Q19"
+          ]
         },
         {
-          "questId": "ML-Q13",
-          "taskId": "tsk_4af41faed10a6e497e1422b60db478b1"
+          "questId": "ML-Q67",
+          "taskId": "tsk_83768383d18a9309911ca775f47074f6",
+          "size": "S",
+          "lineTarget": 300,
+          "dependsOn": [
+            "ML-Q66"
+          ],
+          "replaces": [
+            "ML-Q16"
+          ]
         },
         {
-          "questId": "ML-Q14",
-          "taskId": "tsk_bd184d976f953728955143a689b880b0"
+          "questId": "ML-Q68",
+          "taskId": "tsk_4ea9f6bb7fd5da795dd69d01bbafe94e",
+          "size": "M",
+          "lineTarget": 600,
+          "dependsOn": [
+            "ML-Q66"
+          ],
+          "replaces": [
+            "ML-Q18"
+          ]
         },
         {
-          "questId": "ML-Q15",
-          "taskId": "tsk_eb9af0174e1b7498782522e6b48fb71a"
-        },
-        {
-          "questId": "ML-Q16",
-          "taskId": "tsk_0a9512bd1d3cb2173b3c1afc738b5b81"
-        },
-        {
-          "questId": "ML-Q56",
-          "taskId": "tsk_e9148facc46f931bfd1096fab41620f9"
-        },
-        {
-          "questId": "ML-Q17",
-          "taskId": "tsk_098f9824c9e264bbfb2dfe9a3c10e7b3"
-        },
-        {
-          "questId": "ML-Q18",
-          "taskId": "tsk_d1646212f31b573fa9fe479716b8ed78"
-        },
-        {
-          "questId": "ML-Q19",
-          "taskId": "tsk_a35689e76ada35e920f6d3052ab415bc"
-        },
-        {
-          "questId": "ML-Q55",
-          "taskId": "tsk_f288635b8d44cc7ec86c3f134c318ccb"
+          "questId": "ML-Q69",
+          "taskId": "tsk_a42bffe8f67bcd0067173975536fb85e",
+          "size": "M",
+          "lineTarget": 600,
+          "dependsOn": [],
+          "replaces": [
+            "ML-Q01",
+            "ML-Q02",
+            "ML-Q55"
+          ]
         }
       ]
     },
@@ -66,40 +85,60 @@
       "trueOnceDone": "Several players pool materials into the six-part bridge, every refusal is explained, and the opening enters the world's history.",
       "quests": [
         {
-          "questId": "ML-Q20",
-          "taskId": "tsk_0b4d27d28dc2e9a49fa3c81f4168eb22"
+          "questId": "ML-Q70",
+          "taskId": "tsk_8f6ace0f6f742773f3a1bc7e806251bc",
+          "size": "L",
+          "lineTarget": 900,
+          "dependsOn": [
+            "ML-Q68",
+            "ML-Q66"
+          ],
+          "replaces": [
+            "ML-Q20",
+            "ML-Q21"
+          ]
         },
         {
-          "questId": "ML-Q21",
-          "taskId": "tsk_0f94fbcdf6c7693a8e5bf636ef3369e3"
+          "questId": "ML-Q71",
+          "taskId": "tsk_c3a54d09b44d4e676905f85a57d541bd",
+          "size": "L",
+          "lineTarget": 900,
+          "dependsOn": [
+            "ML-Q67",
+            "ML-Q70"
+          ],
+          "replaces": [
+            "ML-Q56",
+            "ML-Q58",
+            "ML-Q24"
+          ]
         },
         {
-          "questId": "ML-Q58",
-          "taskId": "tsk_47ccdb713dcbf193525cf5985544fb48"
+          "questId": "ML-Q72",
+          "taskId": "tsk_6f9f5febf0927dc9f79296ece91f4acb",
+          "size": "M",
+          "lineTarget": 600,
+          "dependsOn": [
+            "ML-Q70",
+            "ML-Q71"
+          ],
+          "replaces": [
+            "ML-Q22",
+            "ML-Q59"
+          ]
         },
         {
-          "questId": "ML-Q22",
-          "taskId": "tsk_e12e7e9edd4734aeee8cb6f8dde35043"
-        },
-        {
-          "questId": "ML-Q59",
-          "taskId": "tsk_db8f55bf9af68bb16cba9f6f69d80fc1"
-        },
-        {
-          "questId": "ML-Q23",
-          "taskId": "tsk_50c1cd4b6f4eba71ef1f2110af2feae2"
-        },
-        {
-          "questId": "ML-Q24",
-          "taskId": "tsk_6dce9db27a18a7654e34883bd463545a"
-        },
-        {
-          "questId": "ML-Q25",
-          "taskId": "tsk_d040ec3ad1c54969775e4ac53fdecb39"
-        },
-        {
-          "questId": "ML-Q26",
-          "taskId": "tsk_e7701ae142efda39a9d618f8641b543e"
+          "questId": "ML-Q73",
+          "taskId": "tsk_a1fa20a34fe81dc2eced4f04419f501e",
+          "size": "S",
+          "lineTarget": 300,
+          "dependsOn": [
+            "ML-Q70",
+            "ML-Q67"
+          ],
+          "replaces": [
+            "ML-Q23"
+          ]
         }
       ]
     },
@@ -110,40 +149,87 @@
       "trueOnceDone": "Up to 32 people share one world on a server, and a dropped connection resumes with nothing lost.",
       "quests": [
         {
-          "questId": "ML-Q27",
-          "taskId": "tsk_b87311d5d3904e4a10e545fe26d6e052"
+          "questId": "ML-Q74",
+          "taskId": "tsk_75662c9a406e182f8ba54c0f5d92f0d2",
+          "size": "L",
+          "lineTarget": 900,
+          "dependsOn": [
+            "ML-Q66"
+          ],
+          "replaces": [
+            "ML-Q27",
+            "ML-Q28"
+          ]
         },
         {
-          "questId": "ML-Q28",
-          "taskId": "tsk_33ed8a34bce0dbf28556d23b52843ef8"
+          "questId": "ML-Q75",
+          "taskId": "tsk_8a2dfbab04eeb77cf44addbf55c42758",
+          "size": "M",
+          "lineTarget": 600,
+          "dependsOn": [
+            "ML-Q74"
+          ],
+          "replaces": [
+            "ML-Q57",
+            "ML-Q30"
+          ]
         },
         {
-          "questId": "ML-Q57",
-          "taskId": "tsk_8ce0e55f1ce9adee610fc4ac16fb8ec2"
+          "questId": "ML-Q76",
+          "taskId": "tsk_15f0c4f0f534d8d45429be8c86bf4a22",
+          "size": "L",
+          "lineTarget": 900,
+          "dependsOn": [
+            "ML-Q74",
+            "ML-Q70",
+            "ML-Q71"
+          ],
+          "replaces": [
+            "ML-Q29",
+            "ML-Q33"
+          ]
         },
         {
-          "questId": "ML-Q29",
-          "taskId": "tsk_4f6685e65590ffb9a2bb2f88734c207b"
+          "questId": "ML-Q77",
+          "taskId": "tsk_3a9b9090a313d3d268776e433175ff7a",
+          "size": "M",
+          "lineTarget": 600,
+          "dependsOn": [
+            "ML-Q76",
+            "ML-Q75",
+            "ML-Q78"
+          ],
+          "replaces": [
+            "ML-Q31"
+          ]
         },
         {
-          "questId": "ML-Q30",
-          "taskId": "tsk_99cf2336e3ddec40f0a49a6956cddde1"
+          "questId": "ML-Q78",
+          "taskId": "tsk_730bd84b0483c853df034ad8039881c7",
+          "size": "M",
+          "lineTarget": 600,
+          "dependsOn": [
+            "ML-Q76",
+            "ML-Q75"
+          ],
+          "replaces": [
+            "ML-Q17",
+            "ML-Q32"
+          ]
         },
         {
-          "questId": "ML-Q31",
-          "taskId": "tsk_e82e216a9c11d8f63c7aafeb5d2c91cf"
-        },
-        {
-          "questId": "ML-Q32",
-          "taskId": "tsk_73bcdc8c0d3932aa7eab6463e55b51a9"
-        },
-        {
-          "questId": "ML-Q33",
-          "taskId": "tsk_417bdd1c1418f935b9a58c687170ee0d"
-        },
-        {
-          "questId": "ML-Q34",
-          "taskId": "tsk_a7681b3544cb699012916e4668781242"
+          "questId": "ML-Q79",
+          "taskId": "tsk_67c16329ae85484373b120225bd1011a",
+          "size": "M",
+          "lineTarget": 600,
+          "dependsOn": [
+            "ML-Q76",
+            "ML-Q68",
+            "ML-Q75"
+          ],
+          "replaces": [
+            "ML-Q34"
+          ]
         }
       ]
     },
@@ -154,40 +240,93 @@
       "trueOnceDone": "The riverside is drawn in the browser and players choose a role, haul, craft and build with the mouse.",
       "quests": [
         {
-          "questId": "ML-Q35",
-          "taskId": "tsk_2d612b087fbbe8c9c36c15d6720d8b50"
+          "questId": "ML-Q80",
+          "taskId": "tsk_e243108e6b49b6cd577bab2016d8ddea",
+          "size": "L",
+          "lineTarget": 1000,
+          "dependsOn": [
+            "ML-Q74"
+          ],
+          "replaces": [
+            "ML-Q35",
+            "ML-Q36",
+            "ML-Q64"
+          ]
         },
         {
-          "questId": "ML-Q36",
-          "taskId": "tsk_a2e3c57d31432ba3ab2a6465f2770983"
+          "questId": "ML-Q81",
+          "taskId": "tsk_545331786b4266de0436dd89d4520f74",
+          "size": "M",
+          "lineTarget": 600,
+          "dependsOn": [
+            "ML-Q80",
+            "ML-Q76"
+          ],
+          "replaces": [
+            "ML-Q37"
+          ]
         },
         {
-          "questId": "ML-Q37",
-          "taskId": "tsk_d466fa1fbedfa24b6e82ffd4033d34e4"
+          "questId": "ML-Q82",
+          "taskId": "tsk_dbb8d9ac656781ac4a8a9c068e9078d1",
+          "size": "M",
+          "lineTarget": 600,
+          "dependsOn": [
+            "ML-Q81",
+            "ML-Q73"
+          ],
+          "replaces": [
+            "ML-Q38"
+          ]
         },
         {
-          "questId": "ML-Q38",
-          "taskId": "tsk_957b24feca5b16bef85563fc4b92c1d2"
+          "questId": "ML-Q83",
+          "taskId": "tsk_f6bb5067be2a0ae580e1b5f15df20381",
+          "size": "L",
+          "lineTarget": 900,
+          "dependsOn": [
+            "ML-Q82"
+          ],
+          "replaces": [
+            "ML-Q39",
+            "ML-Q40"
+          ]
         },
         {
-          "questId": "ML-Q39",
-          "taskId": "tsk_5c3e757c3045fd6f106db754f4041584"
+          "questId": "ML-Q84",
+          "taskId": "tsk_dbff440589d2fcae9f56394dae9e32e1",
+          "size": "M",
+          "lineTarget": 600,
+          "dependsOn": [
+            "ML-Q83",
+            "ML-Q72"
+          ],
+          "replaces": [
+            "ML-Q41"
+          ]
         },
         {
-          "questId": "ML-Q40",
-          "taskId": "tsk_1f16c062ff4aaccfa532237f1fe7be97"
+          "questId": "ML-Q85",
+          "taskId": "tsk_3c3cd8fea1063374b2a5fc1982862c54",
+          "size": "S",
+          "lineTarget": 300,
+          "dependsOn": [
+            "ML-Q80",
+            "ML-Q77"
+          ],
+          "replaces": [
+            "ML-Q42"
+          ]
         },
         {
-          "questId": "ML-Q41",
-          "taskId": "tsk_9b78e2aa3b3e93a6edb2c18a0efc211b"
-        },
-        {
-          "questId": "ML-Q42",
-          "taskId": "tsk_e9cb16d8ea5fcd90d1e01da0ec946e0b"
-        },
-        {
-          "questId": "ML-Q60",
-          "taskId": "tsk_ce8375aa8e32335eb6372dc35d4dc39b"
+          "questId": "ML-Q86",
+          "taskId": "tsk_75eb8f7be1dabc89453c43e868babc0e",
+          "size": "M",
+          "lineTarget": 600,
+          "dependsOn": [
+            "ML-Q80"
+          ],
+          "replaces": []
         }
       ]
     },
@@ -198,36 +337,106 @@
       "trueOnceDone": "A shared link, a clear next step for newcomers, a safe nickname, keyboard play and readable colors.",
       "quests": [
         {
-          "questId": "ML-Q43",
-          "taskId": "tsk_b16e97ca1625f48739b6cf751ab8fc73"
+          "questId": "ML-Q87",
+          "taskId": "tsk_c14544f2940f00c3bb6618fd125a9447",
+          "size": "M",
+          "lineTarget": 600,
+          "dependsOn": [
+            "ML-Q84",
+            "ML-Q71"
+          ],
+          "replaces": [
+            "ML-Q60",
+            "ML-Q46"
+          ]
         },
         {
-          "questId": "ML-Q44",
-          "taskId": "tsk_983155b6386ac9515f37fc0719e26ba2"
+          "questId": "ML-Q88",
+          "taskId": "tsk_6e313885c7d110c4efedbdc00e8e8afb",
+          "size": "L",
+          "lineTarget": 900,
+          "dependsOn": [
+            "ML-Q82",
+            "ML-Q84",
+            "ML-Q69"
+          ],
+          "replaces": [
+            "ML-Q62",
+            "ML-Q43"
+          ]
         },
         {
-          "questId": "ML-Q45",
-          "taskId": "tsk_b33066546e15bf078cdf0f8892e2d6c8"
+          "questId": "ML-Q89",
+          "taskId": "tsk_cb5d7c09dbe52538fde2d229b57e5d84",
+          "size": "M",
+          "lineTarget": 600,
+          "dependsOn": [
+            "ML-Q83",
+            "ML-Q84"
+          ],
+          "replaces": [
+            "ML-Q44"
+          ]
         },
         {
-          "questId": "ML-Q46",
-          "taskId": "tsk_f8d9bc21e812f10655b1aad884ff7a95"
+          "questId": "ML-Q90",
+          "taskId": "tsk_7bbb56b3d5d31d0761e7f68727c710e4",
+          "size": "S",
+          "lineTarget": 300,
+          "dependsOn": [
+            "ML-Q84"
+          ],
+          "replaces": [
+            "ML-Q45"
+          ]
         },
         {
-          "questId": "ML-Q47",
-          "taskId": "tsk_2d0085fbcbf6991c3f86d3849d1d2914"
+          "questId": "ML-Q91",
+          "taskId": "tsk_19d0b197493a50b48538917e3951ce75",
+          "size": "M",
+          "lineTarget": 600,
+          "dependsOn": [
+            "ML-Q80",
+            "ML-Q74"
+          ],
+          "replaces": [
+            "ML-Q48",
+            "ML-Q61"
+          ]
         },
         {
-          "questId": "ML-Q48",
-          "taskId": "tsk_5a7cf39e78bc15717d1b0b811b3cd946"
+          "questId": "ML-Q92",
+          "taskId": "tsk_6323cfec9179acd9d854233b706fde0e",
+          "size": "M",
+          "lineTarget": 600,
+          "dependsOn": [
+            "ML-Q76",
+            "ML-Q81"
+          ],
+          "replaces": []
         },
         {
-          "questId": "ML-Q61",
-          "taskId": "tsk_93ab33dd25640e577bcceed983032767"
+          "questId": "ML-Q93",
+          "taskId": "tsk_801e8e93d27fd14bb40da494183ba7bb",
+          "size": "M",
+          "lineTarget": 600,
+          "dependsOn": [
+            "ML-Q83",
+            "ML-Q84"
+          ],
+          "replaces": []
         },
         {
-          "questId": "ML-Q62",
-          "taskId": "tsk_d76b0825971e219c204a61c35afe9214"
+          "questId": "ML-Q94",
+          "taskId": "tsk_dbf72921efc6c11cd770c722df58dced",
+          "size": "M",
+          "lineTarget": 600,
+          "dependsOn": [
+            "ML-Q83",
+            "ML-Q84",
+            "ML-Q87"
+          ],
+          "replaces": []
         }
       ]
     },
@@ -238,36 +447,102 @@
       "trueOnceDone": "A full simulated session, a 32-player soak test, a hosting guide and an honest playtest kit are ready.",
       "quests": [
         {
-          "questId": "ML-Q49",
-          "taskId": "tsk_c13d3199e5de642184bc983a37768aff"
+          "questId": "ML-Q95",
+          "taskId": "tsk_174c5fa3ce8a74a3196112020328ca9a",
+          "size": "M",
+          "lineTarget": 600,
+          "dependsOn": [
+            "ML-Q80",
+            "ML-Q74",
+            "ML-Q79",
+            "ML-Q75"
+          ],
+          "replaces": [
+            "ML-Q47",
+            "ML-Q51"
+          ]
         },
         {
-          "questId": "ML-Q50",
-          "taskId": "tsk_853061a524fb5bc1e35310c173dda0ba"
+          "questId": "ML-Q96",
+          "taskId": "tsk_e12711dc2d6023e52a5d2c882c205643",
+          "size": "L",
+          "lineTarget": 900,
+          "dependsOn": [
+            "ML-Q77",
+            "ML-Q78",
+            "ML-Q76"
+          ],
+          "replaces": [
+            "ML-Q49",
+            "ML-Q50"
+          ]
         },
         {
-          "questId": "ML-Q51",
-          "taskId": "tsk_60f505404f9d9cd2236e161166addd85"
+          "questId": "ML-Q97",
+          "taskId": "tsk_97b583d400189d686dc007d7a7a0cb11",
+          "size": "M",
+          "lineTarget": 600,
+          "dependsOn": [
+            "ML-Q96",
+            "ML-Q95",
+            "ML-Q69"
+          ],
+          "replaces": [
+            "ML-Q52",
+            "ML-Q53",
+            "ML-Q54"
+          ]
         },
         {
-          "questId": "ML-Q52",
-          "taskId": "tsk_c57401fad5b935d46d8370868a7e6678"
+          "questId": "ML-Q98",
+          "taskId": "tsk_29652f5d456408971f486efa36141551",
+          "size": "L",
+          "lineTarget": 900,
+          "dependsOn": [
+            "ML-Q76",
+            "ML-Q71",
+            "ML-Q78",
+            "ML-Q73"
+          ],
+          "replaces": [
+            "ML-Q26",
+            "ML-Q63"
+          ]
         },
         {
-          "questId": "ML-Q53",
-          "taskId": "tsk_c99a8d8053a05079cbb602ccdbc06d1d"
+          "questId": "ML-Q99",
+          "taskId": "tsk_a8092c50b2cfcba731c4f3d689f2d1b3",
+          "size": "M",
+          "lineTarget": 600,
+          "dependsOn": [
+            "ML-Q75",
+            "ML-Q79"
+          ],
+          "replaces": []
         },
         {
-          "questId": "ML-Q54",
-          "taskId": "tsk_a9e54b989109648ba6b74b976a658a83"
+          "questId": "ML-Q100",
+          "taskId": "tsk_ca107d08e35c18ff1bfcf191f4aa577c",
+          "size": "M",
+          "lineTarget": 600,
+          "dependsOn": [
+            "ML-Q76",
+            "ML-Q81",
+            "ML-Q75"
+          ],
+          "replaces": []
         },
         {
-          "questId": "ML-Q63",
-          "taskId": "tsk_646e75a5cf9d28fd0b0a4b75a27c27e7"
-        },
-        {
-          "questId": "ML-Q64",
-          "taskId": "tsk_733e1b203a0bb632785e05381fce235b"
+          "questId": "ML-Q101",
+          "taskId": "tsk_f16d57ff44994842ac7e722217ecccfd",
+          "size": "M",
+          "lineTarget": 600,
+          "dependsOn": [
+            "ML-Q97",
+            "ML-Q95",
+            "ML-Q88"
+          ],
+          "replaces": []
         }
       ]
     }
