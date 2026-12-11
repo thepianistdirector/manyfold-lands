@@ -1,0 +1,46 @@
+# First cart · local play rehearsal
+
+One shared cart can feed the Workshop or the bridge. Play in two or three tabs, or switch jobs in one. This small experiment uses the transfer primitive from [#24](https://github.com/thepianistdirector/manyfold-lands/pull/24). It is a draft for testing the [riverside design](../../docs/design/riverside-first-session.md). It has no production hosting, accounts, private inventories or real-time walking.
+
+## Start from the repository root on this branch
+
+Use Node 22 or newer and pnpm 12.15.0.
+
+```sh
+pnpm install --frozen-lockfile
+pnpm --filter @manyfold-lands/rehearsal start
+```
+
+Open <http://127.0.0.1:3000/> in each tab on this computer. Keep the host running. Only use this with people you trust. Everyone can switch jobs and use the same cart.
+
+1. **Builder** — Fit the starter pieces. The second span lacks two planks and one rope.
+2. **Fabricator** — Weave once. You have spent one timber to make two rope.
+3. **Courier** — Load two planks and one rope. Try four timber as well. The cart holds six so that last pickup should fail.
+4. Stop the server with Ctrl+C while the cart is full enough to block the pickup. Restart with the same command. The tabs reconnect and show the load. Deliver it. Switch back to Builder and finish the second span.
+5. Keep supplying stone from West Yard and turning timber into planks or rope. Once all six spans open, let the next crew choose which building should get the remaining timber. The choice is a saved recommendation. No building is built or timber spent.
+
+For another run, stop and use a fresh filename. Try milling twice before weaving. Which trip does this add?
+
+```sh
+SHIFT_FILE=second-shift.json pnpm --filter @manyfold-lands/rehearsal start
+```
+
+## What this checks
+
+Run from the root. The last command needs Chromium at /usr/bin/chromium or a CHROMIUM path. It starts a temporary server on port 3192, overridable with TEST_PORT. Its save is separate from the playable instance.
+
+```sh
+pnpm typecheck
+pnpm test
+pnpm --filter @manyfold-lands/rehearsal browser
+```
+
+Three simulated Chromium tabs use real WebSockets. Compare every tab after each accepted move. Reject stale replay and two bad pickups, restart with a mixed load, finish all six spans, then reload the successor’s choice. The scripted route spends 18 timber making 14 planks and 8 rope. The bridge holds 12 stone, 20 planks and 10 rope. Expect 10 timber and 16 stone left. Script timings include tab setup. They say nothing about human comprehension, idle time or enjoyment.
+
+## Boundaries
+
+This is one trusted local rehearsal. The server serialises moves by revision and replaces a small action log before broadcasting. It refuses stale actions instead of returning the original receipt. Versioning is by filename only. An unreadable log stops startup. The log is local to the package by default. Never run two hosts on the same save.
+
+Jobs are stations that anyone can use. Closing the tab leaves the communal cart in place. There is no identity rejoin or timed reclaim. To keep this finite exercise recoverable, the Workshop stops producing each output once enough exists for all six spans. These are rehearsal choices. The production quests still require their own acceptance evidence.
+
+Dependencies added for this experiment are ws (MIT), @types/ws (MIT) and playwright-core (Apache-2.0). Artwork is drawn on Canvas in this package.

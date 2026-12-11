@@ -1,0 +1,205 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>First cart · Manyfold Lands</title>
+<style>
+*{box-sizing:border-box}
+body{background:#f7f1df;color:#203d35;font:16px/1.45 system-ui;margin:0}
+main{max-width:1120px;margin:auto;padding:22px}
+header,.row,nav{display:flex;justify-content:space-between;align-items:center;gap:6px}
+header{border-bottom:2px solid #294e42;padding-bottom:14px;margin-bottom:20px}
+h1,h2,h3{font: bold 32px/1.15 Georgia,serif;margin:0}
+h2{font-size:26px} h3{font-size:21px}
+small{font-size:12px;font-weight:bold;text-transform:uppercase;letter-spacing:1.6px;color:#78411e}
+#status{font-size:14px;font-weight:600}
+.grid{display:grid;grid-template-columns:1.78fr 1fr;gap:22px}
+canvas{display:block;width:100%;border-radius:10px;border:1px solid #826337;background:#b4c483}
+#progress{margin:12px 0 4px}
+#need{font-size:17px;margin-bottom:16px}
+aside{background:#fffaf0;padding:20px;border:1px solid #d4c79f;border-radius:12px}
+nav{margin:12px 0;flex-wrap:wrap}
+button{background:#f3ead1;color:#1c4238;font:bold 15px system-ui;padding:10px;cursor:pointer;
+ border:1px solid #b6a980;border-radius:7px;min-height:46px;flex:1;box-shadow:0 2px #cab88d}
+button:hover{filter:brightness(.94)}
+button:active{transform:translateY(2px);box-shadow:none}
+button:focus-visible{outline:3px solid #ae401d;outline-offset:3px}
+button[aria-pressed=true],#actions button:last-child{background:#205647;color:white;border-color:#174538;box-shadow:0 2px #15382e}
+#actions{display:grid;grid-template-columns:1fr 1fr;gap:9px}
+#actions button:last-child{grid-column:1/-1}
+#cue{min-height:68px;margin:12px 0}
+#notice{color:#9c341b;font-weight:600}
+#last{background:#e6e8cd;border-left:4px solid #819450;padding:12px 15px;margin:10px 0}
+table{border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums;text-align:center}
+td,th{border-bottom:1px solid #d9cda9;padding:8px 4px}
+th:first-child{text-align:left}
+tr:last-child{background:#ede0bb}
+footer{border-top:1px solid #caba96;margin-top:20px;padding:14px 0;font-size:14px}
+@media(max-width:810px){.grid{grid-template-columns:1fr}main{padding:12px}aside{padding:14px}h1{font-size:24px}table{font-size:14px}#cue{min-height:0}button{font-size:14px}}
+</style>
+<main>
+<header><div><small>Riverside Crossing · Local rehearsal</small><h1>Manyfold Lands</h1></div><span id="status" role="status">Connecting…</span></header>
+<div class="grid">
+<section>
+<canvas width="1280" height="600" aria-label="A river with six bridge sites. The counts below describe the crossing."></canvas>
+<h2 id="progress">Meet at the west bank</h2>
+<div id="need"></div>
+<table aria-label="Shared supplies"><thead><tr><th>Stores</th><th>Timber</th><th>Stone</th><th>Planks</th><th>Rope</th></tr></thead><tbody id="stores"></tbody></table>
+</section>
+<aside>
+<small>West Bank Camp</small>
+<h2>Choose your job</h2>
+<nav aria-label="Jobs"></nav>
+<div id="cue"></div>
+<div id="actions"></div>
+<p id="notice" role="alert"></p>
+<small>Last move</small>
+<p id="last" aria-live="polite"></p>
+<details><summary>How to open the crossing</summary>
+<p>Only the Bridgehead supplies the Builder. Fit what you can, then ask for the pieces missing above the stores. One cart holds six items. The Courier takes stone and timber from West Yard, planks and rope from the Workshop.</p>
+<p>After the first span, weave once. Pack two planks and one rope, deliver them and fit the next span. Try switching jobs or open this page in another tab to help.</p>
+</details>
+</aside>
+</div>
+<footer>One shared cart · Jobs can change at any time · Each accepted move saves automatically on this host.</footer>
+</main>
+<script>
+const el = id => document.getElementById(id);
+const ctx = document.querySelector("canvas").getContext("2d");
+ctx.scale(2,2);
+function landscape(done, started, load) {
+  let seed = 19;
+  const random = () => (seed = seed * 16807 % 2147483647) / 2147483647;
+  function shape(color, points) {
+    ctx.fillStyle = color;
+    ctx.beginPath();
+    for (let i=0; i<points.length; i+=2) ctx.lineTo(points[i],points[i+1]);
+    ctx.closePath(); ctx.fill();
+  }
+  function oval(x,y,w,h,color) {
+    ctx.fillStyle=color; ctx.beginPath(); ctx.ellipse(x,y,w,h,0,0,Math.PI*2); ctx.fill();
+  }
+  function box(x,y,w,h,c) { ctx.fillStyle=c; ctx.fillRect(x,y,w,h); }
+  const bend = y => 367 + 40*Math.cos(y/72) - y/8;
+  for(let y=0;y<300;y++) {
+    const x=bend(y), edge=random()*3;
+    box(0,y,640,1.1,"#adbf75");
+    for (const [width,color] of [[130,"#90a85f"],[117,"#e4c189"],[110,"#997453"],[103,"#80bfac"],[94,"#51a29d"],[74,"#398c91"]])
+      box(x-width+edge,y,width*2,1.1,color);
+  }
+  for(let i=0;i<3600;i++) {
+    const x=random()*640,y=random()*300, wet=Math.abs(x-bend(y))<99;
+    oval(x,y,random()*(wet?10:4),random()*1.6,wet?"#d6f5d52b":i%2?"#697f442b":"#ffeaaa55");
+  }
+  for (const [x,y] of [[90,85],[115,223],[555,125]]) {
+    const end=x>400?431:226;
+    for(let t=0;t<=1;t+=.005) oval(x+(end-x)*t,y+(153-y)*t,13,7,"#e0bb7d");
+  }
+  function pine(x,y,h) {
+    oval(x+5,y,13,4,"#304c3844");box(x-2,y-14,4,14,"#694933");
+    for (const f of [1,.73,.47]) {
+      const top=y-h-8+(1-f)*18, w=h*f*.42;
+      shape("#275448",[x,top,x-w,top+h*f,x+w,top+h*f]);
+      shape("#527c49",[x,top,x-w,top+h*f,x,top+h*f-4]);
+    }
+  }
+  for(let i=0;i<85;i++){
+    const y=random()*300,x=random()*640;
+    if(Math.abs(x-bend(y))>132 && (y<42||y>266||x<32||x>608)) pine(x,y,25+random()*30);
+  }
+  function house(x,y,c) {
+    oval(x,y+4,40,10,"#77583155");
+    box(x-30,y-28,60,30,"#ffe3a4");box(x+6,y-28,24,30,"#c58a50");
+    box(x-19,y-17,13,19,"#67432e");box(x+12,y-18,10,10,"#513a2d");
+    shape("#823f2f",[x-38,y-25,x-15,y-50,x+17,y-50,x+38,y-25]);
+    shape(c,[x-38,y-25,x-15,y-50,x+16,y-50,x-1,y-25]);
+    box(x+11,y-56,9,13,"#735542");
+  }
+  house(94,76,"#bc633a");house(112,214,"#c88042"); house(548,121,"#c8873e");
+  for (let i=0;i<6;i++) {
+    const x=221+i*36,y=153-i*2;
+    if(i<done || (started && i===done)) {
+      box(x,y-12,36,34,"#664033");
+      for(let j=0;j<(i<done?6:3);j++) box(x+6*j,y-16,5,32,j%2?"#e5ac61":"#ffcf86");
+      for(const f of [-14,15]){box(x,y+f-7,5,14,"#5a382c");oval(x+2,y+f-7,3,2,"#edc887");}
+    } else {
+      oval(x+17,y,14,13,i===done?"#ffda85":"#266e71");
+      ctx.font="bold 14px system-ui";ctx.textAlign="center";ctx.fillStyle=i===done?"#413723":"white";ctx.fillText(i+1,x+17,y+5);
+    }
+  }
+  const cx=load ? 211 : 155, cy=load ? 124 : 104;
+  oval(cx,cy+8,19,4,"#34593977");
+  box(cx-14,cy-6,27,11,"#865333");box(cx-13,cy-5,25,5,"#d39454");
+  for (let i=0;i<load;i++) box(cx-12+(i%3)*8,cy-10-5*Math.floor(i/3),7,5,"#fff0af");
+  for (const dx of [-8,8]) {oval(cx+dx,cy+6,5,5,"#463429");oval(cx+dx,cy+6,2,2,"#d2a266")}
+  for(const [x,y,name] of [[93,93,"West Yard"],[112,231,"Workshop"],[162,154,"Bridgehead"],[550,139,"East fields"]]){
+    oval(x,y,51,13,"#213f36");
+    ctx.fillStyle="#fff4ce";ctx.font="bold 13px system-ui";ctx.textAlign="center";ctx.fillText(name,x,y+4);
+  }
+}
+let role="Courier", state, socket, pending=false;
+let reminder="";
+const cues={
+  Courier:"Pack up to six items. Deliver timber to the Workshop and everything else to the Bridgehead.",
+  Builder:"Fit the pieces at the Bridgehead. Ask the Courier for the gap between the next span and the bank.",
+  Fabricator:"At the Workshop, spend 1 timber for 2 rope or 2 timber for 2 planks. Leave timber for the next job.",
+  Successor:"What should the next crew save timber for? Leave a recommendation. No supplies will be spent."
+};
+function button(label, fn) {
+  const b=document.createElement("button");
+  b.textContent=label; b.onclick=fn; return b;
+}
+function controls() {
+  const nav=document.querySelector("nav");
+  nav.replaceChildren();
+  for(const key of Object.keys(state.jobs)) {
+    if((key==="Successor") !== (state.spans===6)) continue;
+    const b=button(key,()=>{role=key; el("notice").textContent=""; controls(); nav.querySelector('[aria-pressed=true]').focus()});
+    b.setAttribute("aria-pressed",String(key===role));nav.append(b);
+  }
+  el("cue").textContent=state.priority ? "The next crew chose a "+state.priority+". The old cart is still here." : cues[role]+reminder;
+  el("actions").replaceChildren();
+  if(state.priority) return;
+  for(const [action,label] of Object.entries(state.jobs[role])) {
+    el("actions").append(button(label,()=>{
+      if(pending || socket.readyState!==1) return;
+      pending=true;el("notice").textContent="";
+      socket.send(JSON.stringify({action,role,revision:state.revision}));
+    }));
+  }
+}
+function update(s) {
+  const redraw=!state || s.spans===6 && role!=="Successor" || state.priority!==s.priority;
+  state=s;
+  if(s.spans===6) role="Successor";
+  if(redraw) controls();
+  el("notice").textContent="";
+  const items=Object.entries(s.need).filter(([,n])=>n);
+  const shortage=items.filter(([k,v])=>v>s.bank[k]).map(([k,v])=>(v-s.bank[k])+" "+k);
+  reminder=" "+(shortage.length?"Bring "+shortage.join(" and ")+" to the bank.":"The Builder can finish this span now.");
+  if (s.spans<6) el("cue").textContent=cues[role]+reminder;
+  el("status").textContent="Saved · Move "+s.revision;
+  el("last").textContent=s.last;
+  el("progress").textContent=s.spans===6?"Crossing open · 6 of 6":s.spans+" of 6 spans built";
+  el("need").textContent=s.spans===6?"Leave a plan for the next crew.":"Still to fit · "+items.map(([k,n])=>n+" "+k).join(" · ");
+  el("stores").replaceChildren();
+  for(const [id,label] of [["yard","West Yard"],["shop","Workshop"],["bank","Bridgehead"],["cart","Cart"]]){
+    const tr=el("stores").insertRow();
+    const th=document.createElement("th");th.textContent=label;tr.append(th);
+    for(const key of ["timber","stone","planks","rope"]) tr.insertCell().textContent=s[id][key];
+  }
+  landscape(s.spans,s.partial,Object.values(s.cart).reduce((a,b)=>a+b,0));
+}
+function connect(){
+  socket=new WebSocket((location.protocol==="https:"?"wss://":"ws://")+location.host+"/");
+  socket.onmessage=e=>{
+    pending=false;
+    const s=JSON.parse(e.data);
+    if(s.error) el("notice").textContent=s.error;
+    else update(s);
+  };
+  socket.onclose=()=>{el("status").textContent="Rejoining…"; setTimeout(connect,800)};
+}
+connect();
+</script>
+</html>

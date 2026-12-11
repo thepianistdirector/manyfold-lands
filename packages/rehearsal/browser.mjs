@@ -1,0 +1,103 @@
+// Three simulated seats, one disposable world. Requires an installed Chromium.
+import { chromium } from "playwright-core";
+import assert from "node:assert/strict";
+import { spawn } from "node:child_process";
+import { once } from "node:events";
+import { mkdtempSync, readFileSync } from "node:fs";
+import { tmpdir } from "node:os";
+import { join } from "node:path";
+
+const save = join(mkdtempSync(join(tmpdir(), "first-cart-")), "shift.json");
+const port = process.env.TEST_PORT ?? "3192";
+const url = "http://127.0.0.1:" + port;
+async function start() {
+  const child = spawn(process.execPath, ["dist/rehearsal/server.js"], {
+    env: { ...process.env, SHIFT_FILE: save, PORT: port, PREVIEW_ORIGIN: url },
+    stdio: ["ignore", "pipe", "inherit"]
+  });
+  await Promise.race([once(child.stdout, "data"), once(child, "exit").then(() => {
+    throw Error("Test server exited before listening");
+  })]);
+  return child;
+}
+async function stop(child) {
+  if (child.exitCode === null && child.signalCode === null) {
+    const end = once(child, "exit");
+    child.kill();
+    await end;
+  }
+}
+const browser = await chromium.launch({ executablePath: process.env.CHROMIUM ?? "/usr/bin/chromium" });
+let host;
+try {
+  host = await start();
+  const tabs = [];
+  const startTime = performance.now();
+  const first = new Map();
+  const click = (tab, name) => tab.getByRole("button", { name, exact:true }).click();
+  const expectMove = n => Promise.all(tabs.map(p => p.getByText("Saved · Move " + n, { exact:true }).waitFor()));
+  const counts = p => p.locator("#stores td").evaluateAll(cells => cells.map(c => Number(c.textContent)));
+  for (const name of ["Builder", "Courier", "Fabricator"]) {
+    const tab = await browser.newPage({ viewport: { width: 1120, height: 820 } });
+    tab.on("pageerror", e => { throw e; });
+    tab.setDefaultTimeout(5000);
+    await tab.goto(url);
+    await click(tab, name);
+    tabs.push(tab);
+  }
+  const [builder, courier, maker] = tabs;
+  let move = 0;
+  async function act(p, name) {
+    await click(p, name);
+    await expectMove(++move);
+    if(!first.has(p)) first.set(p, Math.round(performance.now()-startTime));
+    const stock = await counts(p);
+    for (const tab of tabs) assert.deepEqual(await counts(tab), stock);
+  }
+  await act(builder, "Fit available pieces");
+  await builder.evaluate(() => socket.send(JSON.stringify({ role:"Builder", action:"fit", revision:0 })));
+  await builder.getByText("The load changed. Check the new counts.").waitFor();
+  await click(courier, "Load 1 rope");
+  await courier.getByText("Need 1 rope at the Workshop.").waitFor();
+  await act(maker, "Weave 2 rope");
+  await act(courier, "Load 2 planks");
+  await act(courier, "Load 1 rope");
+  const loaded = await counts(courier);
+  assert.deepEqual(loaded.slice(-4), [0,0,2,1]);
+  await click(courier, "Load 4 timber");
+  await courier.getByText("No room. Deliver the cart first.").waitFor();
+  assert.deepEqual(await counts(courier), loaded);
+  await stop(host);
+  await courier.getByText("Rejoining…").waitFor();
+  host = await start();
+  await expectMove(4);
+  assert.deepEqual(await counts(courier), loaded);
+  await act(courier, "Deliver cart");
+  await act(builder, "Fit available pieces");
+  await builder.getByText("2 of 6 spans built").waitFor();
+  assert.deepEqual(await counts(maker), [24,24,0,0,3,0,0,1,0,0,0,0,0,0,0,0]);
+  console.log("Simulated clients: 3 tabs, stale replay rejected, 2 stock refusals, loaded restart, 2 spans, 1 spare rope.");
+  console.log("Scripted first actions in ms from tab setup, Builder / Courier / Fabricator:",tabs.map(t => first.get(t)));
+  if (process.env.CAPTURE) await courier.screenshot({ path: process.env.CAPTURE, fullPage:true });
+  const repeat = async (n, ...names) => {
+    for (let i=0;i<n;i++) for (const label of names) await act(courier, label);
+  };
+  await repeat(4,"Load 4 timber","Deliver cart");
+  for (let i=0;i<7;i++) await act(maker,"Mill 2 planks");
+  for (let i=0;i<3;i++) await act(maker,"Weave 2 rope");
+  await repeat(2,"Load 4 stone","Deliver cart");
+  await repeat(7,"Load 2 planks","Load 1 rope","Deliver cart");
+  for (let i=0;i<4;i++) await act(builder,"Fit available pieces");
+  await maker.getByText("Crossing open · 6 of 6").waitFor();
+  await act(maker, "Save for a granary");
+  await builder.reload();
+  await builder.getByText(/next crew chose a granary/).waitFor();
+  assert.equal(JSON.parse(readFileSync(save)).length,move);
+  assert.deepEqual(await counts(builder),[8,16,0,0,2,0,0,0,0,0,0,0,0,0,0,0]);
+  await builder.setViewportSize({width:390,height:844});
+  assert(await builder.evaluate(() => document.documentElement.scrollWidth <= innerWidth));
+  console.log("Simulated clients:",move,"saved moves, 6 spans, 10 timber, 16 stone, granary choice after reload.");
+} finally {
+  if (host) await stop(host);
+  await browser.close();
+}
