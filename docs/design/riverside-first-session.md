@@ -1,6 +1,6 @@
 # Riverside First Session Design Specification (W1-T1)
 
-> **Status:** Design specification (`W1-T1`). This document defines the target 45-minute cooperative riverside bridge session and a reproducible paper playtest protocol. No live human playtest observations are claimed here; human playtest evidence will be recorded separately under `W1-T2` and `W3-T2`.
+> **Status:** Design specification (`W1-T1`). This document defines the target 45-minute cooperative riverside bridge session and a reproducible paper playtest protocol. No live human playtest observations are claimed here; human playtest evidence will be recorded separately under [ML-Q101](../plan/quarter-1.md).
 
 ## 1. Premise & Visible Shared Problem
 
@@ -17,7 +17,7 @@ Every role has a useful action reachable in **under 5 minutes** without grinding
 |---|---|---|---|
 | **Builder** | Place initial stone footing on Pier 1 using starter bank stockpile. | Construct and repair bridge segments, anchor piers, inspect placement requirements. | Planks and rope delivered to bridgehead depot. |
 | **Courier** | Haul timber and stone from the west-bank yard to the workshop and bridgehead. | Move bulk materials between gathering yards, workshop, and bridgehead depots without loss. | Fabricated planks/rope ready at workshop; builder requests at bridgehead. |
-| **Fabricator** | Mill starter timber into planks and weave rope at the riverside workshop. | Transform raw timber into planks and fiber/timber into binding rope; craft emergency barricades. | Raw timber hauled by couriers; clear bridgehead demand cues. |
+| **Fabricator** | Mill starter timber into planks and weave rope at the riverside workshop. | Transform raw timber into planks and timber into binding rope; craft emergency barricades. | Raw timber hauled by couriers; clear bridgehead demand cues. |
 
 ## 3. Session Arc (Minutes 5, 15, and 45)
 
@@ -41,7 +41,7 @@ Every role has a useful action reachable in **under 5 minutes** without grinding
 Cooperation must never trap a player in a chore or soft-lock the bridge:
 
 1. **Role hot-swap at camp:** Any player can switch roles at the West Bank Camp in one action (with a short cooldown only to avoid accidental double-clicks), ensuring a 1–2 player or lopsided group can cover a missing Fabricator, Courier, or Builder.
-2. **Disconnect safety:** If a player disconnects while carrying materials, their inventory remains persisted to their actor slot for reconnect recovery; after an idle grace window (configurable, default 120 seconds), unplaced bridge-bound materials can be safely returned to the West Bank Depot via an authoritative atomic transfer (zero duplication, zero silent loss).
+2. **Disconnect safety:** If a player disconnects while carrying materials, their inventory remains persisted to their actor slot for reconnect recovery; after an idle grace window (configurable, default 120 seconds), unplaced bridge-bound materials can be safely returned to the West Yard via an authoritative atomic transfer (zero duplication, zero silent loss).
 3. **Reconnect recovery:** Reconnecting restores the player's role, authoritative inventory, current bridge progress, and world history snapshot cleanly.
 
 ## 5. Reproducible Paper Playtest Protocol (W1-T1 / W1-T2)
