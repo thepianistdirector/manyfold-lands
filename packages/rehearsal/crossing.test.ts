@@ -13,7 +13,9 @@ function reconcile(s: Shift) {
     const loose = [...Object.values(s.world.depots), ...Object.values(s.world.players)]
       .reduce((n, c) => n + c.stock[key], 0);
     const charter = s.crossing && key === "timber" ? 4 : 0;
-    const freight = s.crossing?.delivered[key] ?? 0;
+    const succession = s.crossing?.succession;
+    const allocated = succession && (key === "timber" || key === "stone") ? succession[key] : 0;
+    const freight = (s.crossing?.delivered[key] ?? 0) + allocated;
     // Independent of the route rules. Recount all recipe inputs and outputs from the log.
     const mills = s.log.filter(x => x === "mill").length;
     const rope = s.log.filter(x => x === "weave").length;
@@ -68,4 +70,31 @@ it("leaves private player loads out of the charter and both freight routes", () 
   const result = ["port", "coast", "inland", "inland"].reduce(step, start);
   expect(result.world.players.other).toBe(privateLoad);
   expect(JSON.stringify(result.crossing)).not.toContain("Hidden");
+});
+
+it.each(["port", "repair"])("a later crew can challenge the %s charter at an actual cost", choice => {
+  const funded = step(council(), choice);
+  expect(play(funded, "extend")).toMatch(/supply/i);
+  const second = ["inland", "coast", choice === "port" ? "inland" : "coast"].reduce(step, funded);
+  for (const decision of ["reserve","extend"]) {
+    let s = step(second, decision);
+    expect(s.crossing?.delivered.timber).toBe(2);
+    reconcile(s);
+    const spent = s.crossing?.succession;
+    expect(spent?.allocation).toBe(decision === "reserve" ? "granary" : choice === "port" ? "bridge" : "port");
+    expect(spent?.timber).toBe(4);
+    expect(typeof play(s, "coast")).toBe("string");
+    expect(typeof play(s, "extend")).toBe("string");
+    s = step(restore(JSON.stringify(s.log)), "carry");
+    expect(s.crossing?.succession?.stone).toBe(decision === "reserve" ? 3 : 6);
+    if (decision === "reserve") s = step(s, "carry");
+    expect(s.crossing?.succession?.stone).toBe(6);
+    expect(s.crossing?.succession?.trips).toBe(decision === "reserve" ? 2 : 1);
+    expect(typeof play(s, "carry")).toBe("string");
+    expect(restore(JSON.stringify(s.log))).toEqual(s);
+    reconcile(s);
+    expect(s.world.depots.westYard.stock.stone).toBe(4);
+    expect(s.crossing?.delivered.stone).toBe(6);
+    expect(second.crossing?.delivered.timber).toBe(6);
+  }
 });

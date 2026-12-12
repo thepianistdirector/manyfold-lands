@@ -8,7 +8,9 @@ export const jobs = {
   Fabricator: { weave: "Weave 2 rope", mill: "Mill 2 planks" },
   Successor: { granary: "Save for a granary", sawmill: "Save for a sawmill" },
   Council: { repair: "Reinforce the bridge", port: "Build the port" },
-  Heirs: { inland: "Haul stone inland", coast: "Send timber to the coast" }
+  Heirs: { inland: "Haul stone inland", coast: "Send timber to the coast" },
+  Stewards: { reserve: "Keep the original pledge", extend: "Fund the missing route" },
+  Carriers: { carry: "Carry the next load" }
 };
 
 export interface Shift {
@@ -49,7 +51,7 @@ export function play(s: Shift, action: string): Shift | string {
       return { ...next("The next crew favours a " + action + "."), priority: action };
     }
     if (!s.priority) return "The crossing is open. Choose a priority before funding a charter.";
-    const result = cross(world, s.crossing, action);
+    const result = cross(world, s.crossing, action, s.priority);
     if (typeof result === "string") return result;
     return { ...next(result.message), world: result.world, crossing: result.crossing };
   }

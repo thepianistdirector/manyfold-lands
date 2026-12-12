@@ -3,7 +3,17 @@ import type { RiversideWorld, Stock } from "./world.js";
 export type Charter = "port" | "repair";
 export type Destination = "inland" | "coast";
 
+export interface Succession {
+  readonly allocation: "bridge" | "port" | "granary" | "sawmill";
+  readonly timber: 4;
+  readonly route: "bridge" | "port" | "ford" | "footpath";
+  readonly capacity: number;
+  readonly stone: number;
+  readonly trips: number;
+}
+
 export interface Crossing {
+  readonly succession?: Succession;
   readonly charter: Charter;
   readonly delivered: Stock;
   readonly trips: Readonly<Record<Destination, number>>;
@@ -35,7 +45,7 @@ function collect(world: RiversideWorld, key: "stone" | "timber", amount: number)
   return { ...world, depots, players: { ...world.players, cart: { ...cart, stock } } };
 }
 
-export function cross(world: RiversideWorld, current: Crossing | undefined, action: string):
+export function cross(world: RiversideWorld, current: Crossing | undefined, action: string, priority: string):
     { world: RiversideWorld; crossing: Crossing; message: string } | string {
   if (action === "port" || action === "repair") {
     if (current) return "The charter is already funded.";
@@ -50,6 +60,31 @@ export function cross(world: RiversideWorld, current: Crossing | undefined, acti
       : "Four timber reinforced the bridge. The coast kept its footpath." };
   }
   if (!current) return "Deliver four timber to fund a charter first.";
+  if (current.succession) {
+    if (action !== "carry") return "The second council has already chosen.";
+    const old = current.succession;
+    const amount = Math.min(old.capacity, 6 - old.stone);
+    if (!amount) return "The last shipment is complete.";
+    const next = collect(world, "stone", amount);
+    if (!next) return "The last shipment needs more stone.";
+    const succession = { ...old, trips: old.trips + 1, stone: old.stone + amount };
+    return { world: next, crossing: { ...current, succession },
+      message: "The next crew took " + amount + " stone by " + old.route + "." };
+  }
+  if (action === "reserve" || action === "extend") {
+    if (current.delivered.stone !== 6 || current.delivered.timber !== 6) return "Supply both banks first.";
+    if (priority !== "granary" && priority !== "sawmill") return "No recorded priority.";
+    const target = current.charter === "port" ? "inland" : "coast";
+    const alternative = current.charter === "port" ? "repair" : "port";
+    const path = route(action === "extend" ? alternative : current.charter, target);
+    const allocation = action === "reserve" ? priority : target === "inland" ? "bridge" : "port";
+    const succession: Succession = {
+      allocation, timber: 4, route: path.name, capacity: path.capacity, stone: 0, trips: 0
+    };
+    const delivered = { ...current.delivered, timber: current.delivered.timber - succession.timber };
+    return { world, crossing: { ...current, delivered, succession },
+      message: "The second council set aside four of the six coastal timber for the " + allocation + "." };
+  }
   if (action !== "inland" && action !== "coast") return "Choose a delivery.";
   const { name, material, capacity } = route(current.charter, action);
   const amount = Math.min(capacity, 6 - current.delivered[material]);
