@@ -73,7 +73,7 @@ Only the shared cart and public depots supply these orders. Four timber stay in 
 
 Once both banks have their six supplies, the second council can use **Keep the original pledge** to set four coastal timber aside for the granary or sawmill. **Fund the missing route** puts the same four timber into reopening the bridge or building the port instead. The coast keeps two loose timber in either case. A pledge reserves stock. It does not simulate a working building.
 
-Restart on the same file. The third crew must move six more stone to the bank that used to have the slower route. Press **Carry the next load**. With both routes funded, one trip finishes the order. Keeping the pledge takes two trips. On the scripted opening the yard now has four stone left. The private replay and portable files cover the first flood only. They never change this second decision.
+Restart on the same file. The third crew must move six more stone to the bank that used to have the slower route. Press **Carry the next load**. With both routes funded, one trip finishes the order. Keeping the pledge takes two trips. On the scripted opening the yard now has four stone left. The town sends no later decision into the private replay. Each reader can choose again.
 
 ## Replay the other charter
 
@@ -82,6 +82,12 @@ Use the private replay below the town. Select **Try the other charter** after th
 Save a Markdown chronicle, a comparison of both routes or an editable fork.json separately. Read a fork back into another tab, even before a host picks its charter. A bad import leaves the previous replay intact. The browser runs the simulation locally with no write operation on the live game. It receives only the public charter and the rule version for this exercise. The town view above still needs the shared server.
 
 A fork is a scenario, not a signed account of an event. Anyone can edit the recorded charter. It has a fixed six-unit order per bank, no inventory references, no actor fields and no import into the shared world. The route rules come from the same simulation module as the live handoff.
+
+## Pass on a half-finished trip
+
+Finish both orders in the private replay under the port charter. Choose **Replay the pledge**, then **Move stone in my replay**. Three stone cross the ford. Download a playable HTML copy and hand it to another crew. They can finish the last trip or start the order again with **Replay the investment**. The reopened bridge carries all six in one trip. Under a repaired first charter the same choice changes a footpath to a port.
+
+Only the HTML copy keeps this local decision and trip count. JSON and Markdown still cover the first flood. Changing an earlier trip clears the later decision. The public exercise always starts the third order with six available stone and never reads reserves or the name of a town pledge.
 
 ## Challenge a local recommendation
 

@@ -82,7 +82,7 @@ footer{border-top:1px solid #caba96;margin-top:20px;padding:14px 0;font-size:14p
 <section id="history">
 <small>Private replay · on this device</small>
 <h2>What if the town chose differently?</h2>
-<p id="prompt">Replay the first flood and its two orders. Later council decisions stay in the town. Each crew still needs six items. Starting a route resets only this replay.</p>
+<p id="prompt">Play both orders, then try a second decision of your own. The town shares only the first charter. Each crew still needs six items. Starting a route resets only this replay.</p>
 <button id="branch" hidden>Try the other charter</button>
 <label>Open fork.json <input type="file" id="import" accept=".json"></label>
 <p id="history-note" role="status"></p>
@@ -95,6 +95,13 @@ footer{border-top:1px solid #caba96;margin-top:20px;padding:14px 0;font-size:14p
 <section><p id="coast"></p><button id="send-coast">Replay coastal trip</button></section>
 </div>
 <button id="back">Undo local trip</button>
+<section id="later" hidden>
+<h3>What will a third crew inherit?</h3>
+<p>Set aside four of the six coastal timber for a pledge or spend them on the missing route. Two stay at the coast. Each choice starts a fresh six-stone order on the slower bank. Changing a first-flood trip clears this order.</p>
+<button id="reserve">Replay the pledge</button><button id="extend">Replay the investment</button>
+<p id="haul" role="status"></p>
+<button id="carry" disabled>Move stone in my replay</button>
+</section>
 <section id="adviser">
 <h3>Ask the route adviser</h3>
 <p>Compare every remaining trip order on this device. Choose who needs supplies first. Already delivered loads stay put.</p>
@@ -109,7 +116,7 @@ footer{border-top:1px solid #caba96;margin-top:20px;padding:14px 0;font-size:14p
 <button id="accept" disabled>Apply to my replay</button>
 <button id="recover" disabled>Undo plan</button>
 </section>
-<p>Save only what you want to share. A fork contains the two charter choices, rules version and replay trips.</p>
+<p>The HTML copy carries your later decision and trips too. Markdown and JSON stop at the first flood.</p>
 <button id="book">Playable copy · HTML</button>
 <button id="save-chronicle">Chronicle · Markdown</button>
 <button id="save-fork">Resume file · JSON</button>

@@ -70,10 +70,47 @@ try {
   await click(reader,"Apply to my replay");
   await click(reader,"Undo plan");
   await reader.getByText(/ford · 3 of 6 stone/).waitFor();
+  await click(reader,"Plan locally");
+  await click(reader,"Apply to my replay");
+  // Start a slow import before the player makes the second decision.
+  await reader.evaluate(() => {
+    const input = document.getElementById("import");
+    window.pendingImport = input.onchange({target:{files:[{
+      size:100, text:()=>new Promise(resolve=>{window.finishRead=resolve;})
+    }]}});
+  });
+  await click(reader,"Replay the pledge");
+  await click(reader,"Move stone in my replay");
+  await reader.getByText(/ford · 3 of 6 stone/).waitFor();
+  await reader.evaluate(async data => {
+    window.finishRead(data);
+    await window.pendingImport;
+  }, JSON.stringify(fork));
+  assert.match(await reader.locator("#haul").innerText(), /Pledge kept · ford · 3 of 6 stone/);
+  const [copy]=await Promise.all([reader.waitForEvent("download"), click(reader,"Playable copy · HTML")]);
+  const heir=await ctx.newPage();
+  heir.setDefaultTimeout(4000);
+  heir.on("request",r=>requests.push(r.url()));
+  await heir.setContent(readFileSync(await copy.path(),"utf8"));
+  await heir.getByText(/ford · 3 of 6 stone/).waitFor();
+  await click(heir,"Move stone in my replay");
+  await heir.getByText(/Pledge kept · ford · 6 of 6 stone/).waitFor();
+  assert(await heir.getByRole("button",{name:"Move stone in my replay"}).isDisabled());
+  await click(heir,"Replay the investment");
+  await click(heir,"Move stone in my replay");
+  await heir.getByText(/Route funded · bridge · 6 of 6 stone/).waitFor();
+  await click(heir,"Undo local trip");
+  assert(await heir.locator("#later").isHidden());
+  const completed = {...fork, moves:["inland","coast","coast"]};
+  for (const data of [
+    {fork, later:{decision:"reserve",trips:1}},
+    {fork:completed, later:{decision:"reserve",trips:9}},
+    {fork:completed, later:{decision:"reserve",trips:1,hidden:true}}
+  ]) await recoverCopy(replaceRecord(JSON.stringify(data)));
   assert.deepEqual(requests,[]);
   assert.ok(await reader.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));
   if (process.env.OFFLINE_CAPTURE) await reader.screenshot({path:process.env.OFFLINE_CAPTURE,fullPage:true});
-  console.log("Host stopped. Offline Chromium resumed a selected fork, replayed the other charter and reversed advice. No network requests.");
+  console.log("Host stopped. Offline Chromium reversed advice, passed a half-finished shipment to another tab and tried both decisions. No network requests.");
 } finally {
   if (child.exitCode===null && child.signalCode===null) child.kill();
   await browser.close();

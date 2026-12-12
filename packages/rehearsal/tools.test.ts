@@ -37,6 +37,7 @@ it("uses the same operation for direct calls and MCP without exposing a town mut
     "archive.inspect":{archive}, "history.fork":{archive,scenario:"repair"},
     "history.step":{fork,to:"coast"}, "outcomes.compare":{archive},
     "routes.plan":{fork,priority:"coast"}, "proposal.review":{fork,proposal},
+    "council.replay":{fork:{...fork,moves:["inland","coast","coast"]},decision:"reserve",trips:1},
     "archive.export":{fork,selection:["fork","chronicle"]}
   };
   expect(operations.map(x=>x.name).sort()).toEqual(Object.keys(examples).sort());

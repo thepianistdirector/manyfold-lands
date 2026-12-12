@@ -28,6 +28,13 @@ export function route(charter: Charter, to: Destination) {
     : { name: "footpath", capacity: 3, material: "timber" } as const;
 }
 
+export function successionRoute(charter: Charter, decision: "extend" | "reserve") {
+  const target = charter === "port" ? "inland" : "coast";
+  const alternative = charter === "port" ? "repair" : "port";
+  // The third crew carries stone even when the coast originally ordered timber.
+  return { ...route(decision === "extend" ? alternative : charter, target), material: "stone" } as const;
+}
+
 // Only the three depots and this rehearsal's shared cart pledge stock.
 // Stage the entire consignment. A shortfall discards all tentative debits.
 function collect(world: RiversideWorld, key: "stone" | "timber", amount: number) {
@@ -74,10 +81,8 @@ export function cross(world: RiversideWorld, current: Crossing | undefined, acti
   if (action === "reserve" || action === "extend") {
     if (current.delivered.stone !== 6 || current.delivered.timber !== 6) return "Supply both banks first.";
     if (priority !== "granary" && priority !== "sawmill") return "No recorded priority.";
-    const target = current.charter === "port" ? "inland" : "coast";
-    const alternative = current.charter === "port" ? "repair" : "port";
-    const path = route(action === "extend" ? alternative : current.charter, target);
-    const allocation = action === "reserve" ? priority : target === "inland" ? "bridge" : "port";
+    const path = successionRoute(current.charter, action);
+    const allocation = action === "reserve" ? priority : current.charter === "port" ? "bridge" : "port";
     const succession: Succession = {
       allocation, timber: 4, route: path.name, capacity: path.capacity, stone: 0, trips: 0
     };

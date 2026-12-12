@@ -38,9 +38,18 @@ JS
 | outcomes.compare | archive | Trip counts for both charters |
 | routes.plan | fork, priority | Proposed schedule and its base |
 | proposal.review | fork, proposal | Before, after, arrival order and reason, or an error |
+| council.replay | fork, decision, trips | Allocation, route and third shipment balance |
 | archive.export | fork, selection | Selected strings for chronicle, routes or fork |
 
 Use an array of names for selection. The public archive schema is crossing/1. The proposal has version 1. The operation catalog supplies JSON input schemas. Unknown fields are refused. The library, command and transports use the same simulation code as the browser. There is no server save operation here.
+
+To test the next generation, supply all three trips in a completed fork. Choose reserve for the pledge or extend for the missing route. Start with zero trips and increment by one. The operation derives the entire balance from public rules. It refuses an extra trip.
+
+```sh
+printf '%s\n' '{"fork":{"archive":{"schema":"crossing/1","recorded":"port"},"scenario":"port","moves":["inland","coast","inland"]},"decision":"reserve","trips":1}' | node "$tool" council.replay
+```
+
+Expect three stone on the far bank, three left and two loose timber. Try extend at the same trip count to move all six stone.
 
 ## HTTP and MCP
 
