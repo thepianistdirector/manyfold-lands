@@ -150,3 +150,8 @@ it("refuses two identifiers for the same resolved container", () => {
   const alias = { ...w, depots: { ...w.depots, workshop: w.depots.westYard } };
   expect(transfer(alias, move(yard, shop, 1))).toEqual({ok:false, reason:"same_holder", world:alias});
 });
+
+it("keeps the default seed through a save when JavaScript omits the argument", () => {
+  const world = createRiversideWorld(undefined as unknown as number);
+  expect(JSON.parse(JSON.stringify(world))).toMatchObject({ seed: 1 });
+});

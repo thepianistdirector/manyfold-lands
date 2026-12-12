@@ -37,6 +37,7 @@ th:first-child{text-align:left}
 tr:last-child{background:#ede0bb}
 footer{border-top:1px solid #caba96;margin-top:20px;padding:14px 0;font-size:14px}
 @media(max-width:810px){.grid{grid-template-columns:1fr}main{padding:12px}aside{padding:14px}h1{font-size:24px}table{font-size:14px}#cue{min-height:0}button{font-size:14px}}
+#actions[inert]{opacity:.55}
 #history{margin-top:18px;border-top:2px solid #294e42;padding:16px 0}
 #history button{margin:4px 3px 4px 0}
 #history button:disabled{cursor:default}
@@ -234,7 +235,7 @@ function controls() {
     role==="Heirs" ? "Your inheritance" : "Choose your job";
   for(const [action,label] of Object.entries(state.jobs[role])) {
     const control=button(label,()=>{
-      if(pending || socket.readyState!==1) return;
+      if(el("actions").inert || pending || socket.readyState!==1) return;
       pending=true;el("notice").textContent="";
       socket.send(JSON.stringify({action,role,revision:state.revision}));
     });
@@ -297,15 +298,17 @@ function update(s, initial) {
   landscape(s.spans,s.partial,Object.values(s.cart).reduce((a,b)=>a+b,0));
 }
 function connect(){
-  let initial=true;
+  // A new host can present a different load at the same move number.
+  const actions=el("actions");
+  actions.inert=true;
   socket=new WebSocket((location.protocol==="https:"?"wss://":"ws://")+location.host+"/");
   socket.onmessage=e=>{
     pending=false;
     const s=JSON.parse(e.data);
     if(s.error) el("notice").textContent=s.error;
-    else { update(s,initial); initial=false; }
+    else { update(s,actions.inert); actions.inert=false; }
   };
-  socket.onclose=()=>{el("status").textContent="Rejoining…"; setTimeout(connect,800)};
+  socket.onclose=()=>{actions.inert=true; el("status").textContent="Rejoining…"; setTimeout(connect,800)};
 }
 connect();
 </script>
