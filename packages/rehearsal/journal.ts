@@ -16,10 +16,15 @@ export function encode(shift: Shift) {
   return JSON.stringify(record(shift));
 }
 
-export function decode(data: string): Shift {
+export function readPrimary(path: string): Shift {
+  // Only a pre-upgrade primary can legitimately lack a version and digest.
+  return decode(readFileSync(path, "utf8"), !existsSync(path + ".previous"));
+}
+
+export function decode(data: string, allowLegacy = false): Shift {
   const input = JSON.parse(data);
   // Older rehearsals only wrote the ordered moves. Upgrade on the next successful save.
-  if (Array.isArray(input)) return restore(data);
+  if (allowLegacy && Array.isArray(input)) return restore(data);
   if (input?.schemaVersion !== 1 || !Array.isArray(input.moves)) throw Error("Unknown rehearsal save.");
   const result = restore(JSON.stringify(input.moves));
   const expected = record(result);

@@ -41,8 +41,28 @@ try {
   reader.on("pageerror", e=>{throw e;});
   const requests=[];
   reader.on("request",r=>requests.push(r.url()));
+  const fork = {archive:{schema:"crossing/1",recorded:"port"},scenario:"repair",moves:["coast"]};
+  async function recoverCopy(damaged) {
+    const seat = await ctx.newPage();
+    seat.setDefaultTimeout(4000);
+    seat.on("request",r=>requests.push(r.url()));
+    seat.on("pageerror",e=>{throw e;});
+    await seat.setContent(damaged);
+    await seat.getByText(/Cannot read this copy/).waitFor();
+    await seat.locator("#import").setInputFiles({
+      name:"fork.json",mimeType:"application/json",buffer:Buffer.from(JSON.stringify(fork))
+    });
+    await seat.getByText(/footpath · 3 of 6 timber/).waitFor();
+    const [saved] = await Promise.all([seat.waitForEvent("download"),click(seat,"Resume file · JSON")]);
+    assert.deepEqual(JSON.parse(readFileSync(await saved.path(),"utf8")),fork);
+    await seat.close();
+  }
+  const replaceRecord=data=>html.replace(/(id="public-fork">)[^<]+/,(_,prefix)=>prefix+data);
+  await recoverCopy(replaceRecord("{"));
   await reader.setContent(html);
   await reader.getByText(/footpath · 3 of 6 timber/).waitFor();
+  await click(reader,"Restart alternate charter");
+  await reader.getByText(/footpath · 0 of 6 timber/).waitFor();
   await click(reader,"Restart recorded charter");
   await click(reader,"Replay inland trip");
   await reader.getByText(/ford · 3 of 6 stone/).waitFor();
@@ -52,9 +72,21 @@ try {
   await reader.getByText(/ford · 3 of 6 stone/).waitFor();
   await click(reader,"Plan locally");
   await click(reader,"Apply to my replay");
+  // Start a slow import before the player makes the second decision.
+  await reader.evaluate(() => {
+    const input = document.getElementById("import");
+    window.pendingImport = input.onchange({target:{files:[{
+      size:100, text:()=>new Promise(resolve=>{window.finishRead=resolve;})
+    }]}});
+  });
   await click(reader,"Replay the pledge");
   await click(reader,"Move stone in my replay");
   await reader.getByText(/ford · 3 of 6 stone/).waitFor();
+  await reader.evaluate(async data => {
+    window.finishRead(data);
+    await window.pendingImport;
+  }, JSON.stringify(fork));
+  assert.match(await reader.locator("#haul").innerText(), /Pledge kept · ford · 3 of 6 stone/);
   const [copy]=await Promise.all([reader.waitForEvent("download"), click(reader,"Playable copy · HTML")]);
   const heir=await ctx.newPage();
   heir.setDefaultTimeout(4000);
@@ -69,6 +101,12 @@ try {
   await heir.getByText(/Route funded · bridge · 6 of 6 stone/).waitFor();
   await click(heir,"Undo local trip");
   assert(await heir.locator("#later").isHidden());
+  const completed = {...fork, moves:["inland","coast","coast"]};
+  for (const data of [
+    {fork, later:{decision:"reserve",trips:1}},
+    {fork:completed, later:{decision:"reserve",trips:9}},
+    {fork:completed, later:{decision:"reserve",trips:1,hidden:true}}
+  ]) await recoverCopy(replaceRecord(JSON.stringify(data)));
   assert.deepEqual(requests,[]);
   assert.ok(await reader.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));
   if (process.env.OFFLINE_CAPTURE) await reader.screenshot({path:process.env.OFFLINE_CAPTURE,fullPage:true});

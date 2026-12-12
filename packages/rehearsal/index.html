@@ -249,11 +249,14 @@ function controls() {
     el("actions").append(control);
   }
 }
-function update(s) {
+function buildingRole() {
+  return ["Builder","Courier","Fabricator"].includes(role) ? role : "Courier";
+}
+function update(s, initial) {
   const arrived=s.crossing?.delivered;
   const nextRole = s.crossing?.succession ? "Carriers" :
-    arrived?.timber===6 && arrived.stone===6 ? "Stewards" : s.crossing ? "Heirs" : s.priority ? "Council" : s.spans===6 ? "Successor" : role;
-  const redraw=!state || nextRole!==role;
+    arrived?.timber===6 && arrived.stone===6 ? "Stewards" : s.crossing ? "Heirs" : s.priority ? "Council" : s.spans===6 ? "Successor" : buildingRole();
+  const redraw=initial || !state || nextRole!==role;
   state=s;
   el("branch").hidden=!s.archive;
   role=nextRole;
@@ -272,7 +275,9 @@ function update(s) {
     const leg=s.crossing.succession;
     document.querySelector("aside h2").textContent=leg.stone===6 ? "Shipment complete" : "The third crew";
     el("progress").textContent="Third generation · "+leg.route;
-    el("need").textContent="4 timber for the "+leg.allocation+" · 2 timber left at the coast · 6 stone inland";
+    const destination=s.crossing.charter==="port" ? "inland" : "to the coast";
+    el("need").textContent="4 timber for the "+leg.allocation+" · 2 timber left at the coast · "+
+      "First order · 6 stone inland. Next order · 6 stone "+destination+".";
     el("cue").textContent=cues.Carriers+" "+leg.stone+" of 6 stone moved by "+leg.route+" in "+leg.trips+
       (leg.trips===1?" trip.":" trips.");
     el("actions").firstElementChild.disabled=leg.stone===6;
@@ -299,12 +304,13 @@ function update(s) {
   landscape(s.spans,s.partial,Object.values(s.cart).reduce((a,b)=>a+b,0));
 }
 function connect(){
+  let initial=true;
   socket=new WebSocket((location.protocol==="https:"?"wss://":"ws://")+location.host+"/");
   socket.onmessage=e=>{
     pending=false;
     const s=JSON.parse(e.data);
     if(s.error) el("notice").textContent=s.error;
-    else update(s);
+    else { update(s,initial); initial=false; }
   };
   socket.onclose=()=>{el("status").textContent="Rejoining…"; setTimeout(connect,800)};
 }

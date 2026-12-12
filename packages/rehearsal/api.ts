@@ -11,7 +11,7 @@ export async function api(req: IncomingMessage, res: ServerResponse, origin: str
   if (req.method !== "POST") return send(405, { error: "POST JSON arguments." });
   const name = req.url?.slice("/api/river/".length);
   if (!name || !operations.some(t=>t.name===name)) return send(404, { error: "Unknown operation." });
-  if (req.headers["content-type"]?.split(";")[0] !== "application/json") {
+  if (req.headers["content-type"]?.split(";")[0]?.trim().toLowerCase() !== "application/json") {
     return send(415, { error: "Expected application/json." });
   }
   try {

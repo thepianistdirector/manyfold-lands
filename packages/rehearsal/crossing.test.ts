@@ -109,11 +109,15 @@ it.each(["repair","port"])("a detached %s council agrees with the town for every
     for (const decision of ["extend","reserve"]) {
       const args = { fork, decision, trips:0 };
       let town = [scenario,...moves,decision].reduce(step,council());
+      const expected = scenario === "repair"
+        ? (decision === "extend" ? "port" : "footpath")
+        : (decision === "extend" ? "bridge" : "ford");
       const n = decision === "extend" ? 1 : 2;
       for (let trips=0; trips<=n; trips++) {
         const result = invoke("council.replay",{...args,trips});
         const leg = town.crossing!.succession!;
-        expect(result).toEqual({decision,trips,route:leg.route,stone:leg.stone,
+        expect(leg.route).toBe(expected);
+        expect(result).toEqual({decision,trips,route:expected,stone:leg.stone,
           remaining:6-leg.stone,allocated:4,loose:2,required:n});
         reconcile(town);
         if (trips<n) town=step(town,"carry");

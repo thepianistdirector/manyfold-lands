@@ -1,4 +1,4 @@
-import { branch, compare, pack, progress, readFork, replayCouncil, trip } from "../sim/src/archive.js";
+import { branch, compare, exact, pack, progress, readFork, replayCouncil, trip } from "../sim/src/archive.js";
 import { advise, review } from "../sim/src/counsel.js";
 
 const engine = document.currentScript.textContent;
@@ -101,24 +101,14 @@ function show(fork) {
   status.textContent = "Private replay. No move here goes to the shared town.";
 }
 
-if (byId("public-fork")) {
-  byId("branch").remove();
-  byId("prompt").textContent="Try the other charter, or continue the trips in this copy. Changes stay here until you download a new copy.";
-  const book = JSON.parse(byId("public-fork").textContent);
-  show(readFork(book.fork));
-  if (book.later) inherit(book.later.decision,book.later.trips);
-} else byId("branch").onclick = () => {
-  const archive = state.archive;
-  show(branch(archive, compare(archive).alternate));
-};
 byId("import").onchange = async event => {
   const file = event.target.files[0];
   if (!file) return;
   try {
     if (file.size > 4096) throw Error();
-    const start = current;
+    const start = current, priorCouncil = later;
     const data = await file.text();
-    if (current !== start) throw Error();
+    if (current !== start || later !== priorCouncil) throw Error();
     show(readFork(JSON.parse(data)));
   } catch {
     status.textContent = "Cannot open that fork. The current replay is unchanged.";
@@ -160,4 +150,27 @@ byId("book").onclick = () => {
     '<script>', engine, close, '</html>'
   ];
   save("riverside.html",book.join(""),"text/html");
+};
+
+if (byId("public-fork")) {
+  byId("branch").remove();
+  byId("prompt").textContent="Try the other charter, or continue the trips in this copy. Changes stay here until you download a new copy.";
+  try {
+    const book = JSON.parse(byId("public-fork").textContent);
+    const hasCouncil = Object.hasOwn(book,"later");
+    exact(book, hasCouncil ? ["fork","later"] : ["fork"]);
+    const fork = readFork(book.fork);
+    if (hasCouncil) {
+      exact(book.later, ["decision","trips"]);
+      // Check the complete shipment before replacing anything on screen.
+      replayCouncil(fork, book.later.decision, book.later.trips);
+    }
+    show(fork);
+    if (hasCouncil) inherit(book.later.decision,book.later.trips);
+  } catch {
+    status.textContent = "Cannot read this copy. Open a valid fork.json to continue.";
+  }
+} else byId("branch").onclick = () => {
+  const archive = state.archive;
+  show(branch(archive, compare(archive).alternate));
 };
