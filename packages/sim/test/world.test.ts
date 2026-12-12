@@ -155,3 +155,21 @@ it("keeps the default seed through a save when JavaScript omits the argument", (
   const world = createRiversideWorld(undefined as unknown as number);
   expect(JSON.parse(JSON.stringify(world))).toMatchObject({ seed: 1 });
 });
+
+it("still counts carried rope if a JavaScript display tries to shorten the resource list", () => {
+  const load = transfer(start(), {
+    from: { depot: "bridgehead" }, to: ada, material: "rope", amount: 2
+  });
+  expect(load.ok).toBe(true);
+  const shortened = Reflect.set(RESOURCE_TYPES, "length", 3);
+  try {
+    const overfull = transfer(load.world, move(yard, ada, 6));
+    expect(overfull).toEqual({ ok: false, reason: "full", world: load.world });
+    const fits = transfer(load.world, move(yard, ada, 4));
+    expect(fits.ok).toBe(true);
+    expect(fits.world.players[ada.player]?.stock).toMatchObject({ rope: 2, timber: 4 });
+    expect(totals(fits.world)).toEqual([28, 28, 6, 2]);
+  } finally {
+    if (shortened) Reflect.set(RESOURCE_TYPES, 3, "rope");
+  }
+});
