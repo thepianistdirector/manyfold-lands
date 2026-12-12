@@ -240,9 +240,12 @@ function controls() {
     el("actions").append(control);
   }
 }
-function update(s) {
-  const nextRole = s.crossing ? "Heirs" : s.priority ? "Council" : s.spans===6 ? "Successor" : role;
-  const redraw=!state || nextRole!==role;
+function buildingRole() {
+  return ["Builder","Courier","Fabricator"].includes(role) ? role : "Courier";
+}
+function update(s, initial) {
+  const nextRole = s.crossing ? "Heirs" : s.priority ? "Council" : s.spans===6 ? "Successor" : buildingRole();
+  const redraw=initial || !state || nextRole!==role;
   state=s;
   el("branch").hidden=!s.archive;
   role=nextRole;
@@ -276,12 +279,13 @@ function update(s) {
   landscape(s.spans,s.partial,Object.values(s.cart).reduce((a,b)=>a+b,0));
 }
 function connect(){
+  let initial=true;
   socket=new WebSocket((location.protocol==="https:"?"wss://":"ws://")+location.host+"/");
   socket.onmessage=e=>{
     pending=false;
     const s=JSON.parse(e.data);
     if(s.error) el("notice").textContent=s.error;
-    else update(s);
+    else { update(s,initial); initial=false; }
   };
   socket.onclose=()=>{el("status").textContent="Rejoining…"; setTimeout(connect,800)};
 }

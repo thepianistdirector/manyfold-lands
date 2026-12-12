@@ -36,3 +36,13 @@ it("replans from a human move and preserves that move on undo", () => {
   expect(corrected.arrival).toEqual({ inland: 2, coast: 0 });
   expect(corrected.explanation).toMatch(/ford/);
 });
+
+it("explains only outstanding routes after the priority bank is supplied", () => {
+  const partial = trip(branch(saved.archive, "repair"), "inland");
+  const plan = advise(partial, "inland");
+  expect(plan.steps).toEqual(["coast","coast"]);
+  expect(() => review(partial, {...plan, cause:"tax"})).toThrow(/footpath carries 3/);
+  const { explanation } = review(partial, plan);
+  expect(explanation).toContain("footpath carries 3");
+  expect(explanation).not.toContain("bridge");
+});

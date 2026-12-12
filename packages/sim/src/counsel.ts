@@ -41,8 +41,10 @@ export function review(input: unknown, proposal: unknown) {
     throw new Error("This plan is stale. Replan from the current trips.");
   }
   const priority = destination(proposal.priority);
-  const {name,capacity} = route(before.scenario, priority);
-  const explanation = "The " + name + " carries " + capacity + " per trip.";
+  const explanation = banks.filter(to => progress(before, to).left > 0).map(to => {
+    const { name, capacity } = route(before.scenario, to);
+    return "The " + name + " carries " + capacity + " per trip.";
+  }).join(" ");
   if (proposal.cause !== "capacity") throw new Error("No tax exists in this scenario. " + explanation);
   if (!Array.isArray(proposal.steps) || proposal.steps.length > 3) throw new Error("Invalid plan length.");
   const steps = Array.from(proposal.steps, destination);
