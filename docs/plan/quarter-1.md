@@ -2,11 +2,13 @@
 
 [Current board](https://tanduna.com/projects/manyfold-lands#roadmap-waves) · [Year plan](../../ROADMAP.md) · [Contribution rules](../../CONTRIBUTING.md)
 
-All 37 quests belong to Q1. The December 11 public audit found **two ready**, ML-Q65 and ML-Q69, **35 waiting** and **zero complete**. Each downloadable brief said READY at revision 2. Use the live prerequisites and claim, even when the download says READY. The 54 cancelled entries stay in history. [Publication data](../../tanduna/quarter-plan.json) maps 53 predecessors. ML-Q25 moves to Q2.
+All 37 quests belong to Q1. The December 12 UTC board check found **two ready**, ML-Q65 and ML-Q69, **35 waiting** and **zero complete**. All 37 entries reported READY at revision 2. Use the live prerequisites and claim, even when the download says READY. The 54 moved entries stay in history. [Publication data](../../tanduna/quarter-plan.json) maps 53 predecessors. ML-Q25 moves to Q2.
 
-**Before starting** open the linked quest and check its revision, claim, base, permitted model and skill. The saved base was ccc3a25. Main had advanced to f11df6f. Resolve drift with a maintainer before taking a saved task. Wait for dependencies to merge. Keep a single PR within the paths and line target below. Explain an overage under “Size justification”. The complete linked acceptance criteria remain binding.
+**Before starting** open the linked quest and check its revision, claim, base, permitted model and skill. The saved base was ccc3a25. Main had advanced to f11df6ff. Resolve drift with a maintainer before taking a saved task. Wait for dependencies to merge. Keep a single PR within the paths and line target below. Explain an overage under “Size justification”. The complete linked acceptance criteria remain binding.
 
 **Reading these cards** — Each start and check is a focused review exercise. All paths outside scope are excluded. Run the command from the repository root once prerequisites land. Extra sequencing suggestions are proposals only. They do not change the published graph.
+
+The [next-generation exercises](inheritance.md) use these demos as checkpoints. They add no claim, prerequisite, art commitment or extra acceptance gate to the published work.
 
 ## Wave 1 · Dec 8–21: Materials never vanish
 
@@ -363,6 +365,8 @@ Requires ML-Q77, ML-Q78, ML-Q76. L · 900 lines. Replaces ML-Q49, ML-Q50.
 ### [ML-Q97](https://tanduna.com/projects/manyfold-lands/quests/tsk_97b583d400189d686dc007d7a7a0cb11) · Prepare a fair session
 
 Requires ML-Q96, ML-Q95, ML-Q69. M · 600 lines. Replaces ML-Q52, ML-Q53, ML-Q54.
+
+ML-Q97 supplies the observer template. ML-Q101 covers real newcomer sessions. Reuse the template for later repair comparisons only after v0.1. Keep those results separate.
 
 - **Start** — Make a blank observer sheet for minutes 5, 15 and 45.
 - **Check** — Trace every release gate to evidence or mark it unrun. Separate consent and human reports from scripts.

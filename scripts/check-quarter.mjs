@@ -41,3 +41,24 @@ for (const path of ["README.md", "ROADMAP.md"]) {
   assert.doesNotMatch(read(path), /52 quests/);
 }
 console.log("Six waves, 37 linked briefs, 53 replacements and four quarterly outcomes checked.");
+
+const plan = read("ROADMAP.md");
+const handoff = read("docs/plan/inheritance.md");
+const intro = read("README.md");
+assert(roadmap.horizons.some(h => h.label === "10 years" && /2036/.test(h.summary)));
+for (const horizon of roadmap.horizons) assert(plan.includes(horizon.summary), horizon.label);
+for (const quarter of roadmap.quarters) {
+  for (const goal of quarter.goals) assert(plan.includes(goal), goal);
+}
+for (const wave of waves) {
+  const demo = guide.split("**Demo** — ")[waves.indexOf(wave)+1].split("\n")[0];
+  assert(plan.includes(demo), demo);
+}
+for (const phrase of ["2036", "council", "fork.json", "MCP", "proposal.review", "human"]) {
+  assert(handoff.includes(phrase), phrase);
+}
+assert.equal(handoff.split("**Exclude**").length-1,4);
+assert.equal(handoff.split("**Verify**").length-1,4);
+for (const surface of [plan, intro, guide]) assert(surface.includes("inheritance.md"));
+assert(intro.includes("pnpm --filter @manyfold-lands/rehearsal council"));
+console.log("Six shared demos, handoff exercises and proposed roadmap goals agree.");

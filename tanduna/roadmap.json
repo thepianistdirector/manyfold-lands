@@ -1,9 +1,18 @@
 {
-  "vision": "Give a group of friends one river and one load to share. Let the next people across the bridge see who made the crossing possible and decide what the town does with the timber left behind. The goal is a free, community-hosted 2D browser game for 16–32 neighbours under AGPL-3.0.",
+  "vision": "Four timber can keep the bridge open or build a port. The next crew inherits a longer journey on one bank. They can keep a promise or change the route for a third generation. Build a free, community-hosted 2D browser game where 16–32 neighbours shape a region and anyone can try another history in a private copy.",
   "horizons": [
     {
+      "label": "10 years",
+      "summary": "By late 2036, aim for thousands of strangers to inherit the same civilisation across successive seasons. Let a new group play both sides of a centuries-old decision, trace who bore its cost and leave a different institution for the next generation.",
+      "goals": [
+        "Follow a single consignment through workshops, a trade law, a flood and a change of government across independently hosted regions.",
+        "Have contributors exchange playable chapters, maps, professions and institutions with versioned rules and explicit permissions.",
+        "Move a chapter to an independent host after its founders leave. Reproduce both histories offline with matching public balances and no private state."
+      ]
+    },
+    {
       "label": "5 years",
-      "summary": "By late 2031, aim for thousands of independently run worlds. A player and contributor foundation would steward an open library and an opt-in archive. Test portability by moving a class project to another host without personal data.",
+      "summary": "By late 2031, aim for thousands of independently run worlds. A player and contributor foundation would steward an open library and an opt-in archive. Test portability by moving a class project to another host without personal data. Require a successor council to continue a season after its founding host leaves.",
       "goals": [
         "Thousands of community-hosted worlds run on the open engine, each owned by the group that plays in it.",
         "A foundation of players and contributors governs the project; no company can switch it off or make it pay-to-win.",
@@ -14,7 +23,7 @@
     },
     {
       "label": "3 years",
-      "summary": "By late 2029, aim for hundreds of community worlds. Test a 100-player region on a low-cost host before advertising capacity. Have two elected councils reopen a trade route after an interruption and reconcile both inventories.",
+      "summary": "By late 2029, aim for hundreds of community worlds. Test a 100-player region on a low-cost host before advertising capacity. Have two elected councils reopen a trade route after an interruption and reconcile both inventories. Trace how two towns with different trades and laws handle the same shortage.",
       "goals": [
         "Hundreds of worlds hosted by their own communities, each for up to 100 players on a low-cost server.",
         "Trade roads between neighbouring worlds where every caravan and trade settles exactly once.",
@@ -50,7 +59,8 @@
         "A newcomer finds a useful action in under five minutes, guided by one clear hint.",
         "A 32-player simulated soak, a hosting guide and a playtest kit are ready for the first real sessions.",
         "The first facilitated sessions with real newcomers run at the end of the quarter, reported separately from simulated tests.",
-        "Record first useful actions under five minutes, avoid unrecoverable stalls and ask about replay in at least two facilitated sessions of three or more newcomers. Compare all 32 simulated clients with the server after drops in a separate run."
+        "Record first useful actions under five minutes, avoid unrecoverable stalls and ask about replay in at least two facilitated sessions of three or more newcomers. Compare all 32 simulated clients with the server after drops in a separate run.",
+        "Rehearse a mistaken adviser suggestion separately. Reject it, preview a correction, undo it and keep the manual delivery intact."
       ]
     },
     {
@@ -64,7 +74,8 @@
         "Simple town rules that players can read, propose and vote on.",
         "Cooperative defense against announced floods and raids, with damage that can always be repaired.",
         "Run follow-up sessions with real groups after each big change and publish an honest report on each.",
-        "Compare two visits across a save upgrade. Verify consent for jobs, a readable vote, deterministic repair after a warning and a public history free of private identifiers."
+        "Compare two visits across a save upgrade. Verify consent for jobs, a readable vote, deterministic repair after a warning and a public history free of private identifiers.",
+        "Compare two saves after the same flood. Test whether a fresh crew can explain the extra trip before reading the chronicle. Match public results in a module, CLI, HTTP API and MCP."
       ]
     },
     {
@@ -77,7 +88,8 @@
         "Versioned content packs for maps and recipes; a broken pack is refused with a clear message and saves stay intact.",
         "A safe trade rehearsal between two worlds where every transfer settles exactly once or is visibly returned.",
         "Moderation tools that let hosts keep their worlds friendly.",
-        "Have a second host reach a working region in under 15 minutes. Reject a bad pack without changing a save and reconcile both ends after a retried caravan."
+        "Have a second host reach a working region in under 15 minutes. Reject a bad pack without changing a save and reconcile both ends after a retried caravan.",
+        "Switch advisers midway through a public fork. Disconnect, keep playing, refuse a stale proposal and resume the same order on another host."
       ]
     },
     {
@@ -91,7 +103,8 @@
         "A chronicle exporter that turns a finished town into a shareable web page with no private data.",
         "A public benchmark of players per server, latency, bandwidth and hosting cost on stated hardware.",
         "An honest season retrospective covering retention, moderation load and enjoyment.",
-        "Check a complete keyboard route with players who rely on it. Audit an offline export for private data and report p50 and p95 tick times, bandwidth, hardware, duration, restore time and cost per active player."
+        "Check a complete keyboard route with players who rely on it. Audit an offline export for private data and report p50 and p95 tick times, bandwidth, hardware, duration, restore time and cost per active player.",
+        "Target 16–32 concurrent players per region. Have an independent contributor author a playable chapter. Let a new group replay either choice offline and verify that the shared save never changes."
       ]
     }
   ]

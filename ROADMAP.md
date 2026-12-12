@@ -13,7 +13,11 @@ The first quarter contains all six waves and [37 quests](docs/plan/quarter-1.md)
 - **Wave 5 · Feb 2–15** — Send a friend a link. Find a job, ask for rope and complete a handoff with keyboard, touch and sound off.
 - **Wave 6 · Feb 16–Mar 1** — Restore a hosted rehearsal, compare simulated clients and observe two consenting newcomer groups separately.
 
+Use the [handoff exercises](docs/plan/inheritance.md) to explore what follows the crossing. They are separate from the six published waves. The experiments do not satisfy a release gate.
+
 ## Quarterly targets
+
+By November 2027, aim to turn a first delivery into a multi-week town season. A new group should inherit the crossing, understand a repair decision and export its own history.
 
 ### Q1 · Dec 2026–Feb 2027 · v0.1 · Open the crossing with friends
 
@@ -27,6 +31,7 @@ By March 1, aim for a 45-minute crossing in a browser. Two friends can cover thr
 - A 32-player simulated soak, a hosting guide and a playtest kit are ready for the first real sessions.
 - The first facilitated sessions with real newcomers run at the end of the quarter, reported separately from simulated tests.
 - Record first useful actions under five minutes, avoid unrecoverable stalls and ask about replay in at least two facilitated sessions of three or more newcomers. Compare all 32 simulated clients with the server after drops in a separate run.
+- Rehearse a mistaken adviser suggestion separately. Reject it, preview a correction, undo it and keep the manual delivery intact.
 
 ### Q2 · Mar–May 2027 · v0.2 · Inherit a town worth repairing
 
@@ -38,6 +43,7 @@ Return days later to decide whether the sawmill supplies a granary, market or wa
 - Cooperative defense against announced floods and raids, with damage that can always be repaired.
 - Run follow-up sessions with real groups after each big change and publish an honest report on each.
 - Compare two visits across a save upgrade. Verify consent for jobs, a readable vote, deterministic repair after a warning and a public history free of private identifiers.
+- Compare two saves after the same flood. Test whether a fresh crew can explain the extra trip before reading the chronicle. Match public results in a module, CLI, HTTP API and MCP.
 
 ### Q3 · Jun–Aug 2027 · v0.3 · Take your valley to a new host
 
@@ -48,6 +54,7 @@ Give an independent host the Region & Content Kit. Time a clean one-command setu
 - A safe trade rehearsal between two worlds where every transfer settles exactly once or is visibly returned.
 - Moderation tools that let hosts keep their worlds friendly.
 - Have a second host reach a working region in under 15 minutes. Reject a bad pack without changing a save and reconcile both ends after a retried caravan.
+- Switch advisers midway through a public fork. Disconnect, keep playing, refuse a stale proposal and resume the same order on another host.
 
 ### Q4 · Sep–Nov 2027 · v1.0 · Leave a history the next group can use
 
@@ -59,12 +66,19 @@ Invite communities to run multi-week seasons. A newcomer following the keyboard 
 - A public benchmark of players per server, latency, bandwidth and hosting cost on stated hardware.
 - An honest season retrospective covering retention, moderation load and enjoyment.
 - Check a complete keyboard route with players who rely on it. Audit an offline export for private data and report p50 and p95 tick times, bandwidth, hardware, duration, restore time and cost per active player.
+- Target 16–32 concurrent players per region. Have an independent contributor author a playable chapter. Let a new group replay either choice offline and verify that the shared save never changes.
 
 ## Beyond the first year
 
-By late 2029, aim for hundreds of community worlds. Test a 100-player region on a low-cost host before advertising capacity. Have two elected councils reopen a trade route after an interruption and reconcile both inventories. Share season rules, maps and classroom scenarios in an open library.
+By late 2029, aim for hundreds of community worlds. Test a 100-player region on a low-cost host before advertising capacity. Have two elected councils reopen a trade route after an interruption and reconcile both inventories. Trace how two towns with different trades and laws handle the same shortage. Share season rules, maps and classroom scenarios in an open library.
 
-By late 2031, aim for thousands of independently run worlds. A player and contributor foundation would steward an open library and an opt-in archive. Test portability by moving a class project to another host without personal data.
+By late 2031, aim for thousands of independently run worlds. A player and contributor foundation would steward an open library and an opt-in archive. Test portability by moving a class project to another host without personal data. Require a successor council to continue a season after its founding host leaves.
+
+By late 2036, aim for thousands of strangers to inherit the same civilisation across successive seasons. Let a new group play both sides of a centuries-old decision, trace who bore its cost and leave a different institution for the next generation.
+
+- Follow a single consignment through workshops, a trade law, a flood and a change of government across independently hosted regions.
+- Have contributors exchange playable chapters, maps, professions and institutions with versioned rules and explicit permissions.
+- Move a chapter to an independent host after its founders leave. Reproduce both histories offline with matching public balances and no private state.
 
 ## When to hold a release
 
