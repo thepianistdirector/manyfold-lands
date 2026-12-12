@@ -1,4 +1,4 @@
-import { branch, compare, pack, progress, readFork, trip } from "../sim/src/archive.js";
+import { branch, compare, pack, progress, readFork, replayCouncil, trip } from "../sim/src/archive.js";
 import { advise, review } from "../sim/src/counsel.js";
 
 const engine = document.currentScript.textContent;
@@ -57,7 +57,23 @@ accept.onclick=()=>{
 };
 byId("recover").onclick=()=>{ if (undo) show(undo); };
 
+let later;
+function inherit(decision, trips) {
+  later = replayCouncil(current, decision, trips);
+  const label = decision === "extend" ? "Route funded" : "Pledge kept";
+  byId("haul").textContent = label+" · "+later.route+" · "+later.stone+" of 6 stone · "+
+    trips+" of "+later.required+(later.required===1?" trip":" trips");
+  byId("carry").disabled = !later.remaining;
+}
+byId("extend").onclick = () => inherit("extend",0);
+byId("reserve").onclick = () => inherit("reserve",0);
+byId("carry").onclick = () => inherit(later.decision,later.trips+1);
+
 function show(fork) {
+  later = undefined;
+  byId("haul").textContent = "";
+  byId("carry").disabled = true;
+  byId("later").hidden = progress(fork,"inland").left > 0 || progress(fork,"coast").left > 0;
   undo=undefined;
   byId("recover").disabled=true;
   invalidate();
@@ -88,7 +104,9 @@ function show(fork) {
 if (byId("public-fork")) {
   byId("branch").remove();
   byId("prompt").textContent="Try the other charter, or continue the trips in this copy. Changes stay here until you download a new copy.";
-  show(readFork(JSON.parse(byId("public-fork").textContent)));
+  const book = JSON.parse(byId("public-fork").textContent);
+  show(readFork(book.fork));
+  if (book.later) inherit(book.later.decision,book.later.trips);
 } else byId("branch").onclick = () => {
   const archive = state.archive;
   show(branch(archive, compare(archive).alternate));
@@ -124,7 +142,10 @@ function save(filename,content,type) {
 
 byId("book").onclick = () => {
   // Only the strictly typed, rebuilt replay crosses the data boundary.
-  const data = JSON.stringify(readFork(current)).replaceAll("<", "\\u003c");
+  const data = JSON.stringify({
+    fork: readFork(current),
+    later: later && { decision: later.decision, trips: later.trips }
+  }).replaceAll("<", "\\u003c");
   const close = "<" + "/script>";
   const book = [
     '<!doctype html><html lang="en"><meta charset="utf-8">',

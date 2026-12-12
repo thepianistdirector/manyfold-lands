@@ -168,6 +168,12 @@ try {
   await click(heirs, "Apply to my replay");
   await heirs.getByText(/footpath · 6 of 6 timber/).waitFor();
   console.log("Simulated correction: tax rejected, edit previewed, undo preserved prior trip, stale edit refused.");
+  await click(heirs,"Replay the pledge");
+  await click(heirs,"Move stone in my replay");
+  await heirs.getByText(/footpath · 3 of 6 stone/).waitFor();
+  await click(heirs,"Replay the investment");
+  await click(heirs,"Move stone in my replay");
+  await heirs.getByText(/port · 6 of 6 stone/).waitFor();
   assert.deepEqual(readFileSync(save),before);
   assert.deepEqual(network,[]);
   await expectMove(move);

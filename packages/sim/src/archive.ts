@@ -1,4 +1,4 @@
-import { route, type Charter, type Crossing, type Destination } from "./crossing.js";
+import { route, successionRoute, type Charter, type Crossing, type Destination } from "./crossing.js";
 
 export interface Archive {
   readonly schema: "crossing/1";
@@ -112,4 +112,19 @@ export function pack(input: unknown, selection: unknown): Record<string, string>
     }
   }
   return files;
+}
+
+// Derive the entire later shipment from a completed public fork and two human choices.
+// The six stone here are a separate fixed order. No inventory is read from a host.
+export function replayCouncil(input: unknown, decision: unknown, trips: unknown) {
+  const fork = readFork(input);
+  if (progress(fork,"inland").left || progress(fork,"coast").left) throw Error("Supply both banks first.");
+  if (decision !== "extend" && decision !== "reserve") throw Error("Choose the pledge or the missing route.");
+  const path = successionRoute(fork.scenario, decision);
+  const required = Math.ceil(6 / path.capacity);
+  if (typeof trips !== "number" || !Number.isInteger(trips) || trips < 0 || trips > required) {
+    throw Error("Check the number of trips for that route.");
+  }
+  const stone = Math.min(6, trips * path.capacity);
+  return { decision, trips, route:path.name, stone, remaining:6-stone, allocated:4, loose:2, required };
 }

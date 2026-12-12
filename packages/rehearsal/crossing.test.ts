@@ -1,3 +1,4 @@
+import { invoke } from "./operations.js";
 import { expect, it } from "vitest";
 import { begin, play, restore, type Shift } from "./river.js";
 import { council } from "./council.js";
@@ -96,5 +97,32 @@ it.each(["port", "repair"])("a later crew can challenge the %s charter at an act
     expect(s.world.depots.westYard.stock.stone).toBe(4);
     expect(s.crossing?.delivered.stone).toBe(6);
     expect(second.crossing?.delivered.timber).toBe(6);
+  }
+});
+
+it.each(["repair","port"])("a detached %s council agrees with the town for every order and later choice", scenario => {
+  const archive = { schema:"crossing/1", recorded:"port" };
+  const slow = scenario === "port" ? "inland" : "coast";
+  const fast = slow === "coast" ? "inland" : "coast";
+  for (const moves of [[fast,slow,slow],[slow,fast,slow],[slow,slow,fast]]) {
+    const fork = { archive, scenario, moves };
+    for (const decision of ["extend","reserve"]) {
+      const args = { fork, decision, trips:0 };
+      let town = [scenario,...moves,decision].reduce(step,council());
+      const n = decision === "extend" ? 1 : 2;
+      for (let trips=0; trips<=n; trips++) {
+        const result = invoke("council.replay",{...args,trips});
+        const leg = town.crossing!.succession!;
+        expect(result).toEqual({decision,trips,route:leg.route,stone:leg.stone,
+          remaining:6-leg.stone,allocated:4,loose:2,required:n});
+        reconcile(town);
+        if (trips<n) town=step(town,"carry");
+      }
+      for (const trips of [-1,0.5,n+1,"1"]) expect(() => invoke("council.replay",{...args,trips})).toThrow();
+      for (const bad of [{...fork,moves:[slow]}, {...fork,players:[]}]) {
+        expect(() => invoke("council.replay",{...args,fork:bad})).toThrow();
+      }
+      expect(() => invoke("council.replay",{...args,decision:"tax"})).toThrow();
+    }
   }
 });

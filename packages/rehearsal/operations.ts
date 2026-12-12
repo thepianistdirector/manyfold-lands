@@ -1,5 +1,5 @@
 // All transports pass caller-supplied public data. No world handle or filesystem.
-import { branch, compare, exact, inspect, pack, trip } from "../sim/src/archive.js";
+import { branch, compare, exact, inspect, pack, replayCouncil, trip } from "../sim/src/archive.js";
 import { advise, review } from "../sim/src/counsel.js";
 
 type Props = Record<string, object>;
@@ -33,6 +33,9 @@ const catalog = [
     a => advise(a.fork, a.priority)),
   op("proposal.review", "Check a plan against the supplied fork. Return a preview, never apply it.", { fork, proposal },
     a => review(a.fork, a.proposal)),
+  op("council.replay", "Continue a completed fork with a pledge or route investment and a six-stone order.",
+    { fork, decision:choice("reserve","extend"), trips:{ type:"integer", minimum:0, maximum:2 } },
+    a => replayCouncil(a.fork,a.decision,a.trips)),
   op("archive.export", "Return selected file contents as strings. Writes no files.", { fork, selection },
     a => pack(a.fork, a.selection))
 ];
