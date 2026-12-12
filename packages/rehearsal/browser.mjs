@@ -10,14 +10,15 @@ import { join } from "node:path";
 const save = join(mkdtempSync(join(tmpdir(), "first-cart-")), "shift.json");
 const port = process.env.TEST_PORT ?? "3192";
 const url = "http://127.0.0.1:" + port;
-async function start() {
+async function start(file = save) {
   const child = spawn(process.execPath, ["dist/rehearsal/server.js"], {
-    env: { ...process.env, SHIFT_FILE: save, PORT: port, PREVIEW_ORIGIN: url },
+    env: { SHIFT_FILE: file, PORT: port },
     stdio: ["ignore", "pipe", "inherit"]
   });
-  await Promise.race([once(child.stdout, "data"), once(child, "exit").then(() => {
+  const [line] = await Promise.race([once(child.stdout, "data"), once(child, "exit").then(() => {
     throw Error("Test server exited before listening");
   })]);
+  assert.match(String(line), /listening on 127\.0\.0\.1\s*$/);
   return child;
 }
 async function stop(child) {
@@ -31,6 +32,10 @@ const browser = await chromium.launch({ executablePath: process.env.CHROMIUM ?? 
 let host;
 try {
   host = await start();
+  const local = await browser.newPage();
+  await local.goto("http://localhost:" + port);
+  assert.equal(local.url(), url + "/");
+  await local.close();
   const tabs = [];
   const startTime = performance.now();
   const first = new Map();
@@ -46,6 +51,13 @@ try {
     tabs.push(tab);
   }
   const [builder, courier, maker] = tabs;
+  // A separate seat exceeds the frame limit. Healthy seats must still play and save.
+  await builder.evaluate(() => new Promise((resolve, reject) => {
+    const other = new WebSocket("ws://" + location.host + "/");
+    other.onmessage = () => other.send("x".repeat(1025));
+    other.onclose = () => resolve();
+    other.onerror = () => reject(Error("Could not open extra seat"));
+  }));
   let move = 0;
   async function act(p, name) {
     await click(p, name);
@@ -142,6 +154,16 @@ try {
   await expectMove(move);
   console.log("Private fork: one bridge trip vs two by ford. Round trip, corrupt import and unchanged live save verified.");
   if (process.env.FORK_CAPTURE) await heirs.screenshot({ path:process.env.FORK_CAPTURE, fullPage:true });
+  // An earlier save at the same address must not strand the current role.
+  await stop(host);
+  await builder.getByText("Rejoining…").waitFor();
+  host = await start(save + ".fresh");
+  await expectMove(0);
+  await builder.getByRole("button", {name:"Load 4 timber", exact:true}).waitFor();
+  await click(builder, "Builder");
+  await click(builder, "Fit available pieces");
+  await expectMove(1);
+  console.log("Rejoined a fresh cart with working construction jobs.");
 } finally {
   if (host) await stop(host);
   await browser.close();
