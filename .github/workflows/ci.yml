@@ -43,6 +43,9 @@ jobs:
               print(f"Valid JSON: {path}")
           PY
 
+      - name: Check review model keys and provider assignments
+        run: python3 scripts/check-review-models.py
+
       - name: Validate Tanduna quest catalog
         run: |
           node scripts/validate-quests.mjs --self-test
