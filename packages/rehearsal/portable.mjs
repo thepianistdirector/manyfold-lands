@@ -41,8 +41,28 @@ try {
   reader.on("pageerror", e=>{throw e;});
   const requests=[];
   reader.on("request",r=>requests.push(r.url()));
+  const fork = {archive:{schema:"crossing/1",recorded:"port"},scenario:"repair",moves:["coast"]};
+  async function recoverCopy(damaged) {
+    const seat = await ctx.newPage();
+    seat.setDefaultTimeout(4000);
+    seat.on("request",r=>requests.push(r.url()));
+    seat.on("pageerror",e=>{throw e;});
+    await seat.setContent(damaged);
+    await seat.getByText(/Cannot read this copy/).waitFor();
+    await seat.locator("#import").setInputFiles({
+      name:"fork.json",mimeType:"application/json",buffer:Buffer.from(JSON.stringify(fork))
+    });
+    await seat.getByText(/footpath · 3 of 6 timber/).waitFor();
+    const [saved] = await Promise.all([seat.waitForEvent("download"),click(seat,"Resume file · JSON")]);
+    assert.deepEqual(JSON.parse(readFileSync(await saved.path(),"utf8")),fork);
+    await seat.close();
+  }
+  const replaceRecord=data=>html.replace(/(id="public-fork">)[^<]+/,(_,prefix)=>prefix+data);
+  await recoverCopy(replaceRecord("{"));
   await reader.setContent(html);
   await reader.getByText(/footpath · 3 of 6 timber/).waitFor();
+  await click(reader,"Restart alternate charter");
+  await reader.getByText(/footpath · 0 of 6 timber/).waitFor();
   await click(reader,"Restart recorded charter");
   await click(reader,"Replay inland trip");
   await reader.getByText(/ford · 3 of 6 stone/).waitFor();

@@ -4,20 +4,22 @@ import assert from "node:assert/strict";
 import { spawn } from "node:child_process";
 import { once } from "node:events";
 import { mkdtempSync, readFileSync } from "node:fs";
+import { copyFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 
 const save = join(mkdtempSync(join(tmpdir(), "first-cart-")), "shift.json");
 const port = process.env.TEST_PORT ?? "3192";
 const url = "http://127.0.0.1:" + port;
-async function start() {
+async function start(file = save) {
   const child = spawn(process.execPath, ["dist/rehearsal/server.js"], {
-    env: { ...process.env, SHIFT_FILE: save, PORT: port, PREVIEW_ORIGIN: url },
+    env: { SHIFT_FILE: file, PORT: port },
     stdio: ["ignore", "pipe", "inherit"]
   });
-  await Promise.race([once(child.stdout, "data"), once(child, "exit").then(() => {
+  const [line] = await Promise.race([once(child.stdout, "data"), once(child, "exit").then(() => {
     throw Error("Test server exited before listening");
   })]);
+  assert.match(String(line), /listening on 127\.0\.0\.1\s*$/);
   return child;
 }
 async function stop(child) {
@@ -31,6 +33,10 @@ const browser = await chromium.launch({ executablePath: process.env.CHROMIUM ?? 
 let host;
 try {
   host = await start();
+  const local = await browser.newPage();
+  await local.goto("http://localhost:" + port);
+  assert.equal(local.url(), url + "/");
+  await local.close();
   const tabs = [];
   const startTime = performance.now();
   const first = new Map();
@@ -46,6 +52,13 @@ try {
     tabs.push(tab);
   }
   const [builder, courier, maker] = tabs;
+  // A separate seat exceeds the frame limit. Healthy seats must still play and save.
+  await builder.evaluate(() => new Promise((resolve, reject) => {
+    const other = new WebSocket("ws://" + location.host + "/");
+    other.onmessage = () => other.send("x".repeat(1025));
+    other.onclose = () => resolve();
+    other.onerror = () => reject(Error("Could not open extra seat"));
+  }));
   let move = 0;
   async function act(p, name) {
     await click(p, name);
@@ -97,6 +110,8 @@ try {
   await builder.setViewportSize({width:390,height:844});
   assert(await builder.evaluate(() => document.documentElement.scrollWidth <= innerWidth));
   console.log("Simulated clients:",move,"saved moves, 6 spans, 10 timber, 16 stone, granary choice after reload.");
+  const councilMove = move;
+  copyFileSync(save, save + ".repair");
   await act(builder, "Build the port");
   await stop(host);
   host = await start();
@@ -138,7 +153,7 @@ try {
   await heirs.getByText(/Cannot open that fork/).waitFor();
   await heirs.getByText("bridge · 6 of 6 stone · 1 trip").waitFor();
   await click(heirs, "Test a mistaken tax claim");
-  await heirs.getByText(/No tax exists/).waitFor();
+  await heirs.getByText(/No tax exists.*footpath carries 3/).waitFor();
   assert(await heirs.locator("#accept").isDisabled());
   await heirs.locator("#edit summary").click();
   const editor = heirs.locator("#proposal");
@@ -178,6 +193,30 @@ try {
   await third.getByText("Shipment complete").waitFor();
   assert.equal((await counts(third))[1],4);
   console.log("After a second handoff, a fresh simulated crew crossed the reopened bridge in one trip.");
+  assert.match(await third.locator("#need").innerText(), /Next order · 6 stone inland/);
+  await stop(host);
+  host = await start(save + ".repair");
+  move = councilMove;
+  await expectMove(move);
+  await act(builder,"Reinforce the bridge");
+  await act(builder,"Haul stone inland");
+  await act(builder,"Send timber to the coast");
+  await act(builder,"Send timber to the coast");
+  await act(builder,"Fund the missing route");
+  assert.match(await third.locator("#need").innerText(), /Next order · 6 stone to the coast/);
+  await act(third,"Carry the next load");
+  await heirs.getByText(/6 of 6 stone moved by port in 1 trip/).waitFor();
+  console.log("Both first charters named the next destination and delivered six stone.");
+  // An earlier save at the same address must not strand the current role.
+  await stop(host);
+  await builder.getByText("Rejoining…").waitFor();
+  host = await start(save + ".fresh");
+  await expectMove(0);
+  await builder.getByRole("button", {name:"Load 4 timber", exact:true}).waitFor();
+  await click(builder, "Builder");
+  await click(builder, "Fit available pieces");
+  await expectMove(1);
+  console.log("Rejoined a fresh cart with working construction jobs.");
 } finally {
   if (host) await stop(host);
   await browser.close();

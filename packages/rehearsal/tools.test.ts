@@ -7,10 +7,26 @@ const archive = { schema:"crossing/1", recorded:"port" };
 const fork = { archive, scenario:"repair", moves:[] };
 const request = (method:string, params:object = {}) => ({ jsonrpc:"2.0", id:7, method, params });
 
+const hello = { protocolVersion:"2025-06-18", capabilities:{}, clientInfo:{name:"reader",version:"1"} };
+
+it("refuses malformed handshakes without consuming the opportunity to initialise", () => {
+  const respond = rpc();
+  for (const params of [undefined, {}, null, [], { ...hello, capabilities:null }, { ...hello, capabilities:[] },
+      { ...hello, protocolVersion:1 }, { ...hello, protocolVersion:"" }, { ...hello, clientInfo:{name:"x"} }]) {
+    expect(respond({ ...request("initialize"), params })).toMatchObject({error:{code:-32602}});
+  }
+  expect(respond({...request("initialize",hello), id:1.5})).toHaveProperty("error");
+  expect(respond(request("initialize",hello))).toHaveProperty("result");
+  respond({jsonrpc:"2.0",method:"notifications/initialized",params:[]});
+  expect(respond(request("tools/list"))).toHaveProperty("error");
+  respond({jsonrpc:"2.0",method:"notifications/initialized"});
+  expect(respond(request("tools/list"))).toHaveProperty("result");
+});
+
 it("uses the same operation for direct calls and MCP without exposing a town mutation", () => {
   const respond = rpc();
   expect(respond(request("tools/list"))).toHaveProperty("error");
-  expect(respond(request("initialize",{protocolVersion:"2025-06-18"}))).toMatchObject({
+  expect(respond(request("initialize",hello))).toMatchObject({
     result:{protocolVersion:"2025-06-18",capabilities:{tools:{}}}
   });
   expect(respond({jsonrpc:"2.0",method:"notifications/initialized"})).toBeUndefined();
@@ -53,7 +69,7 @@ it("serves public arguments only and fails closed on a foreign origin or hidden 
     if (!addr || typeof addr==="string") throw new Error("Missing test port");
     const url="http://127.0.0.1:"+addr.port+"/api/river";
     const call = (args: object, origin="http://127.0.0.1") => fetch(url+"/archive.inspect", {
-      method:"POST", headers:{ origin, "Content-Type":"application/json" }, body:JSON.stringify(args)
+      method:"POST", headers:{ origin, "Content-Type":"Application/JSON; charset=utf-8" }, body:JSON.stringify(args)
     });
     expect(await (await fetch(url)).json()).toEqual(operations);
     expect(await (await call({archive})).json()).toEqual(archive);
