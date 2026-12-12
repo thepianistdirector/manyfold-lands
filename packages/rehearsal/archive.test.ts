@@ -39,3 +39,14 @@ it("rejects foreign versions, hidden fields, impossible trips and forged balance
   expect(() => pack(f, ["save"])).toThrow();
   expect(() => pack(f, [])).toThrow();
 });
+
+it("returns only the schema it checked, even for a changing property", () => {
+  let reads = 0;
+  const input = {
+    get schema() { return ++reads === 1 ? "crossing/1" : "crossing/2"; },
+    recorded: "port"
+  };
+  expect(inspect(input)).toEqual({ schema: "crossing/1", recorded: "port" });
+  expect(reads).toBe(1);
+  expect(() => inspect(input)).toThrow("Unsupported crossing rules.");
+});

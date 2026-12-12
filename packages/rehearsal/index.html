@@ -262,7 +262,6 @@ function update(s, initial) {
   el("branch").hidden=!s.archive;
   role=nextRole;
   if(redraw) controls();
-  el("notice").textContent="";
   const items=Object.entries(s.need).filter(([,n])=>n);
   const shortage=items.filter(([k,v])=>v>s.bank[k]).map(([k,v])=>(v-s.bank[k])+" "+k);
   reminder=" "+(shortage.length?"Bring "+shortage.join(" and ")+" to the bank.":"The Builder can finish this span now.");
