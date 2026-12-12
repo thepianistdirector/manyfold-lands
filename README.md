@@ -4,7 +4,7 @@
 
 **Try the [local browser draft](#play-the-draft)** · [PR #34](https://github.com/thepianistdirector/manyfold-lands/pull/34) includes the [first cart](https://github.com/thepianistdirector/manyfold-lands/pull/26), two councils and a private, playable history. Open several tabs on one computer or switch jobs yourself. A local host saves the shared cart. Anyone at the table can act. The draft has no accounts, personal reconnects or public game service.
 
-**Today on main** · Try the [paper session](docs/work/W1-T1/acceptance.md) or [run the checks](#how-to-run). There is no playable browser client, running game server or release here yet. The TypeScript workspace checks settlement defaults, a capacity rule and role prompts.
+**On main at `f11df6ff`** · Try the [paper session](docs/work/W1-T1/acceptance.md) or [run the checks](#how-to-run). The playable browser rehearsal runs on the separate draft above. The TypeScript workspace checks settlement defaults, a capacity rule and role prompts.
 
 **Start contributing** · Try to overfill a six-item load in [ML-Q65](https://tanduna.com/projects/manyfold-lands/quests/tsk_70a6623316e74bec6f70db1496db0ad2), or explain a missing role in [ML-Q69](https://tanduna.com/projects/manyfold-lands/quests/tsk_a42bffe8f67bcd0067173975536fb85e). Check the claim and [contribution rules](CONTRIBUTING.md) first.
 
@@ -28,13 +28,13 @@ The [design](docs/design/riverside-first-session.md) fixes the recipes and costs
 
 ## Play the draft
 
-In a fresh folder with Git, Node.js 22 or newer and pnpm 12.15.0, run the following. This checks out a specific experimental commit. The [tested revision and walkthrough](https://github.com/thepianistdirector/manyfold-lands/blob/1b13c0fa9cb8c10c20f45236eaa286a4535a7aa2/packages/rehearsal/README.md) include a separate browser check.
+In a fresh folder with Git, Node.js 22 or newer and pnpm 12.15.0, run the following. This checks out a specific experimental commit. The [tested revision and walkthrough](https://github.com/thepianistdirector/manyfold-lands/blob/f83b8402300db8bdd713099786432c296711fc3c/packages/rehearsal/README.md) include a separate browser check.
 
 ```sh
 git init first-cart
 cd first-cart
 git remote add origin https://github.com/thepianistdirector/manyfold-lands.git
-git fetch --depth=1 origin 1b13c0fa9cb8c10c20f45236eaa286a4535a7aa2
+git fetch --depth=1 origin f83b8402300db8bdd713099786432c296711fc3c
 git checkout --detach FETCH_HEAD
 pnpm install --frozen-lockfile
 pnpm --filter @manyfold-lands/rehearsal start

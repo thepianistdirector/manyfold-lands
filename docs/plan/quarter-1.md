@@ -2,7 +2,7 @@
 
 [Current board](https://tanduna.com/projects/manyfold-lands#roadmap-waves) · [Year plan](../../ROADMAP.md) · [Contribution rules](../../CONTRIBUTING.md)
 
-All 37 quests belong to Q1. The December 12 UTC board check found **two ready**, ML-Q65 and ML-Q69, **35 waiting** and **zero complete**. All 37 entries reported READY. ML-Q74, ML-Q78, ML-Q88 and ML-Q97 were at revision 3 and the others at revision 2. Use the live prerequisites and claim, even when the download says READY. The 54 moved entries stay in history. [Publication data](../../tanduna/quarter-plan.json) maps 53 predecessors. ML-Q25 moves to Q2.
+All 37 quests belong to Q1. The December 12 UTC board check found **two available**, ML-Q65 and ML-Q69, **35 waiting** and **zero complete**. All 37 entries reported READY. Availability also depends on prerequisites and existing claims. The 54 moved entries stay in history. [Publication data](../../tanduna/quarter-plan.json) maps 53 predecessors. ML-Q25 moves to Q2.
 
 **Before starting** open the linked quest and check its revision, claim, base, permitted model and skill. The saved base was ccc3a25. Main had advanced to f11df6ff. Resolve drift with a maintainer before taking a saved task. Wait for dependencies to merge. Keep a single PR within the paths and line target below. Explain an overage under “Size justification”. The complete linked acceptance criteria remain binding.
 

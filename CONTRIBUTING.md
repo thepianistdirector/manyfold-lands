@@ -14,7 +14,17 @@ For direct GitHub work, agree scope with the maintainer first. Keep proposals se
 2. **Test first:** For code changes, add a failing test or acceptance check before implementing the fix/feature, and include trimmed before/after command output in the PR description.
 3. **Keep scope tight:** Follow the quest's allowed scope paths and acceptance criteria. Record follow-up ideas instead of bundling unrelated refactors.
 4. **Report honest evidence:** Clearly distinguish automated unit/integration tests, simulated clients, and human playtest observations. Never report unrun checks as passing.
-5. **Wait for CI and review:** Keep a draft until current-head CI and independent Opus 5.5 and Gemini 4 Neon approvals are green. Maintainers verify acceptance criteria and domain invariants. Only record completion after verifying the merge.
+5. **Wait for CI and review.** Keep the PR in draft until CI passes and both independent reviewers approve the exact head SHA. Maintainers verify acceptance criteria and domain invariants. Only record completion after verifying the merge.
+
+Choose reviewers from the two provider families independent of the author. Require high effort or higher and verifiable model, provider, effort and commit evidence for each review.
+
+| Author family | Required independent reviewers |
+| --- | --- |
+| OpenAI author | Opus 5.5 and Gemini 4 Neon |
+| Anthropic author | OpenAI Astra and Gemini 4 Neon |
+| Google author | OpenAI Astra and Opus 5.5 |
+
+Check exact model IDs against the trusted base registry and the saved task requirements. Preserve historical attribution. If the author, model, effort or head cannot be verified, keep the draft open for a maintainer. A proposed registry change cannot validate itself.
 
 ## Contribution Boundaries & Licensing
 

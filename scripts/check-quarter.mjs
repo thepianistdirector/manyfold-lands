@@ -70,10 +70,23 @@ for (const horizon of roadmap.horizons) assert(plan.includes(horizon.summary), h
 for (const quarter of roadmap.quarters) {
   for (const goal of quarter.goals) assert(plan.includes(goal), goal);
 }
-for (const wave of waves) {
-  const demo = guide.split("**Demo** — ")[waves.indexOf(wave)+1].split("\n")[0];
-  assert(plan.includes(demo), demo);
+const demos = guide.split("\n## ").slice(1).map(section => {
+  const matches = section.split("\n").filter(line => line.startsWith("**Demo** — "));
+  assert.equal(matches.length, 1);
+  return matches[0].slice("**Demo** — ".length);
+});
+function checkDemos(source) {
+  const rows = source.split("\n").filter(line => line.startsWith("- **Wave "));
+  assert.equal(demos.length, waves.length);
+  assert.deepEqual(rows, waves.map((wave, i) => {
+    const label = wave.name.split(":")[0];
+    return `- **${label}** — ${demos[i]}`;
+  }));
 }
+checkDemos(plan);
+// Both sentences still exist, but each belongs to the other wave.
+const swapped = plan.replace(demos[0], "@first@").replace(demos[1], demos[0]).replace("@first@", demos[1]);
+assert.throws(() => checkDemos(swapped), assert.AssertionError);
 for (const phrase of ["2036", "council", "fork.json", "MCP", "proposal.review", "human"]) {
   assert(handoff.includes(phrase), phrase);
 }
