@@ -8,9 +8,9 @@
 
 **Start contributing** · Try to overfill a six-item load in [ML-Q65](https://tanduna.com/projects/manyfold-lands/quests/tsk_70a6623316e74bec6f70db1496db0ad2), or explain a missing role in [ML-Q69](https://tanduna.com/projects/manyfold-lands/quests/tsk_a42bffe8f67bcd0067173975536fb85e). Check the claim and [contribution rules](CONTRIBUTING.md) first.
 
-![Concept painting of workers carrying timber to a half-built bridge over a river](docs/assets/tanduna/cover.jpg)
+![First cart running in Chromium with two spans built, an empty cart and one rope left in the Workshop](docs/assets/first-cart.png)
 
-*[Concept art](docs/assets/tanduna/IMAGES.md) for Riverside Crossing. All four illustrations predate the game screen.*
+*Runtime screenshot from the draft after six moves by three simulated browser tabs. See the [original concept art](docs/assets/tanduna/IMAGES.md) for the longer-term visual direction.*
 
 ## Try the first ten minutes on paper
 
