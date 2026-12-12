@@ -52,3 +52,11 @@ For a short start, run `pnpm --filter @manyfold-lands/rehearsal council`. It rep
 A flood is coming. Deliver four timber to reinforce the bridge or build a port. This sets the town’s maintenance priority for the next generation. Close the tab, restart the same command and let a new crew decide who gets supplies first. The inland crew needs six stone and the coastal crew needs six timber. The bridge and port carry six per journey. The ford and footpath carry three. The neglected bank always needs a second trip.
 
 Only the shared cart and public depots supply these orders. Four timber stay in public works and the shipments remain accounted for at their destinations. This is a discrete handoff, with no simulated years or personal identities. Try a different file via SHIFT_FILE to compare the other charter.
+
+## Replay the other charter
+
+Use the private replay below the town. Select **Try the other charter** after the four-timber delivery, then replay an inland trip. Switch back and try the same trip. A repaired bridge carries six stone in one trip. At the ford it takes two. The port gives the opposite advantage to the coast.
+
+Save a Markdown chronicle, a comparison of both routes or an editable fork.json separately. Read a fork back into another tab, even before a host picks its charter. A bad import leaves the previous replay intact. The browser runs the simulation locally with no write operation on the live game. It receives only the public charter and the rule version for this exercise. The town view above still needs the shared server.
+
+A fork is a scenario, not a signed account of an event. Anyone can edit the recorded charter. It has a fixed six-unit order per bank, no inventory references, no actor fields and no import into the shared world. The route rules come from the same simulation module as the live handoff.

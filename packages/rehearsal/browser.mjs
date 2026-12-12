@@ -132,6 +132,60 @@ try {
   assert.deepEqual(await counts(heirs), [0,10,0,0,0,0,0,0,0,0,0,0,0,0,0,0]);
   console.log("Fresh simulated crew after restart: port, two ford trips, one coastal trip.");
   if (process.env.HEIRS_CAPTURE) await heirs.screenshot({ path: process.env.HEIRS_CAPTURE, fullPage:true });
+  const before = readFileSync(save);
+  const network = [];
+  heirs.on("request", r => network.push(r.url()));
+  await click(heirs, "Try the other charter");
+  await click(heirs, "Replay inland trip");
+  await heirs.getByText("bridge · 6 of 6 stone · 1 trip").waitFor();
+  const download = heirs.waitForEvent("download");
+  await click(heirs, "Resume file · JSON");
+  const file = await download;
+  const content = readFileSync(await file.path());
+  assert.deepEqual(JSON.parse(content), {
+    archive: { schema:"crossing/1", recorded:"port" }, scenario:"repair", moves:["inland"]
+  });
+  await click(heirs, "Undo local trip");
+  await click(heirs, "Restart recorded charter");
+  await click(heirs, "Replay inland trip");
+  await heirs.getByText("ford · 3 of 6 stone · 1 trip").waitFor();
+  const input = heirs.locator("#import");
+  // A slower read, including a failed one, must never override a later selection.
+  for (const order of ["first", "last", "error"]) {
+    const result = await heirs.evaluate(async ({file,order}) => {
+      function select() {
+        let resolve, reject;
+        const data = new Promise((yes,no) => { resolve=yes; reject=no; });
+        const done = document.getElementById("import").onchange({
+          target:{files:[{size:100,text:()=>data}]}
+        });
+        return {resolve, reject, done};
+      }
+      const a = select(), b = select();
+      const old = JSON.stringify({...file, scenario:"port"});
+      if (order === "first") { a.resolve(old); await a.done; }
+      b.resolve(JSON.stringify(file));
+      await b.done;
+      if (order === "last") a.resolve(old);
+      if (order === "error") a.reject(Error("Read interrupted"));
+      await a.done;
+      return [document.getElementById("inland").textContent,
+        document.getElementById("history-note").textContent];
+    }, {file:JSON.parse(content),order});
+    assert.equal(result[0],"bridge · 6 of 6 stone · 1 trip");
+    assert.match(result[1],/^Private replay/);
+  }
+  console.log("Latest fork selected in both read orders and after an older read failed.");
+  await input.setInputFiles({ name:"fork.json", mimeType:"application/json", buffer:content });
+  await heirs.getByText("bridge · 6 of 6 stone · 1 trip").waitFor();
+  await input.setInputFiles({ name:"corrupt.json", mimeType:"application/json", buffer:Buffer.from("{") });
+  await heirs.getByText(/Cannot open that fork/).waitFor();
+  await heirs.getByText("bridge · 6 of 6 stone · 1 trip").waitFor();
+  assert.deepEqual(readFileSync(save),before);
+  assert.deepEqual(network,[]);
+  await expectMove(move);
+  console.log("Private fork: one bridge trip vs two by ford. Round trip, corrupt import and unchanged live save verified.");
+  if (process.env.FORK_CAPTURE) await heirs.screenshot({ path:process.env.FORK_CAPTURE, fullPage:true });
   // An earlier save at the same address must not strand the current role.
   await stop(host);
   await builder.getByText("Rejoining…").waitFor();
