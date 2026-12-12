@@ -45,7 +45,11 @@ export function play(s: Shift, action: string): Shift | string {
   let { world, need, spans } = s;
   const { workshop, bridgehead } = world.depots;
   const cart = { player: "cart" };
-  const next = (last: string): Shift => ({ ...s, world, spans, need, log: [...s.log, action], last });
+  // In this turn-based rehearsal one accepted move is exactly one tick and one event.
+  const next = (last: string): Shift => ({
+    ...s, world: { ...world, tick: world.tick + 1, eventCounter: world.eventCounter + 1 },
+    spans, need, log: [...s.log, action], last
+  });
   if (spans === 6) {
     if (!s.priority && Object.hasOwn(jobs.Successor, action)) {
       return { ...next("The next crew favours a " + action + "."), priority: action };
@@ -53,7 +57,8 @@ export function play(s: Shift, action: string): Shift | string {
     if (!s.priority) return "The crossing is open. Choose a priority before funding a charter.";
     const result = cross(world, s.crossing, action, s.priority);
     if (typeof result === "string") return result;
-    return { ...next(result.message), world: result.world, crossing: result.crossing };
+    world = result.world;
+    return { ...next(result.message), crossing: result.crossing };
   }
   if (action === "fit") {
     const stock = { ...bridgehead.stock };
