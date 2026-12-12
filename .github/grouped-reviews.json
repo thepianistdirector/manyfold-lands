@@ -1,0 +1,38 @@
+{
+  "repository": "thepianistdirector/manyfold-lands",
+  "pulls": {
+    "24": {
+      "reviewed": "3841fd55b9565185b2f4749950234e7d9f3c72e2",
+      "base": "f11df6ff65f28805bc66e0a3a8ca7b5e9064f11f",
+      "digest": "9d89b05a35fcd20ca721d03e60d3d8b1639c73d9bd590f211b798d2a41ccb8a5",
+      "opus": "APPROVE",
+      "astra": "FINDINGS",
+      "round": 3,
+      "candidate": "69d3fc4d8031ff4db9fbcf9e401b1fb62082982c"
+    },
+    "25": {
+      "reviewed": "3443d9586b7ec9e70ee25e3e4213ddfc3352fe46",
+      "base": "f11df6ff65f28805bc66e0a3a8ca7b5e9064f11f",
+      "digest": "27c28030db4c6a7d5addad5cd4ef7fea56f8492f0673f69b819b861806d6f779",
+      "opus": "APPROVE",
+      "astra": "CLEAR",
+      "round": 3,
+      "candidate": "3443d9586b7ec9e70ee25e3e4213ddfc3352fe46"
+    }
+  },
+  "sources": {
+    "1": {
+      "opus": "8fe65b5818e4261094f08566ad4a27d7433bde60bd1dba9003dcd054106912f1",
+      "astra": "0bbda4b967b949ed6fa57ceead04b10458455d4a7fb8c366ca54573caad73e50"
+    },
+    "2": {
+      "opus": "aabd1163287a5377f8ac135aa53d89c5ca3ab655403d80a8dfde1988d6cdf234",
+      "astra": "504c4428d492a2e5120a4543b8ff3c3d0346761252a9ffff830d17f53803653a"
+    },
+    "3": {
+      "opus": "7e0f44ecee5d1de15e6682b3c637968700dcb9e4edc5987f73494f17b3a865f9",
+      "astra": "f31653ebc275b2bf8fe715052821e63ddefe19a5950617f5e4157e318c819060"
+    }
+  },
+  "quotaEvidence": "318b494cddb735abd7b139f60b50ae4f143233beec88ee5442ec89c7924f4ab1"
+}
