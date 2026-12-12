@@ -39,7 +39,23 @@ Three simulated Chromium tabs use real WebSockets. Compare every tab after each 
 
 ## Boundaries
 
-This is one trusted local rehearsal. The server serialises moves by revision and replaces a small action log before broadcasting. It refuses stale actions instead of returning the original receipt. Versioning is by filename only. An unreadable log stops startup. The log is local to the package by default. Never run two hosts on the same save.
+This is one trusted local rehearsal. The server serialises moves by revision and replaces a small action log before broadcasting. It refuses stale actions instead of returning the original receipt. A versioned journal records the seed, moves, tick and event counter. An unreadable journal stops startup. The log is local to the package by default. Never run two hosts on the same save.
+
+## Recover the previous move
+
+Stop the host. Keep the original and its .previous file together. If the primary is damaged, use a **new** filename. From the repository root after building, run the following for the default cart save.
+
+```sh
+cd packages/rehearsal
+node dist/rehearsal/recover.js shift-v1.json recovered.json
+SHIFT_FILE=recovered.json pnpm start
+```
+
+Check the reported move and the cart on a fresh tab before repeating a delivery. Recovery uses the last pre-move state. It can lose the latest accepted action and refuses to overwrite an existing target. For the council shortcut substitute council-v1.json as the source. Reserve .tmp, .previous and .previous.tmp alongside each filename for the host.
+
+One accepted move advances the turn clock and sequence once. Replay checks the counters and a SHA-256 digest of the journal and reconstructed state. This detects accidental changes. It provides no authentication or guarantee against disk failure. Legacy move arrays lack a checksum and are upgraded on the next successful move. Never send host files to the replay importer or adviser.
+
+## Shared jobs
 
 Jobs are stations that anyone can use. Closing the tab leaves the communal cart in place. There is no identity rejoin or timed reclaim. To keep this finite exercise recoverable, the Workshop stops producing each output once enough exists for all six spans. These are rehearsal choices. The production quests still require their own acceptance evidence.
 

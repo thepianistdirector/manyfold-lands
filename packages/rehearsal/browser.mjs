@@ -3,7 +3,7 @@ import { chromium } from "playwright-core";
 import assert from "node:assert/strict";
 import { spawn } from "node:child_process";
 import { once } from "node:events";
-import { mkdtempSync, readFileSync } from "node:fs";
+import { mkdtempSync, readFileSync, mkdirSync, renameSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 
@@ -72,7 +72,15 @@ try {
   host = await start();
   await expectMove(4);
   assert.deepEqual(await counts(courier), loaded);
+  const original = readFileSync(save);
+  mkdirSync(save + ".tmp");
+  await click(courier, "Deliver cart");
+  await courier.getByText("Cannot save this turn. The load is unchanged.").waitFor();
+  assert.deepEqual(readFileSync(save),original);
+  for (const tab of tabs) assert.deepEqual(await counts(tab), loaded);
+  renameSync(save + ".tmp",save + ".blocked");
   await act(courier, "Deliver cart");
+  console.log("Failed save kept the full cart on all tabs. One retry delivered it.");
   await act(builder, "Fit available pieces");
   await builder.getByText("2 of 6 spans built").waitFor();
   assert.deepEqual(await counts(maker), [24,24,0,0,3,0,0,1,0,0,0,0,0,0,0,0]);
@@ -92,7 +100,10 @@ try {
   await act(maker, "Save for a granary");
   await builder.reload();
   await builder.getByText(/next crew chose a granary/).waitFor();
-  assert.equal(JSON.parse(readFileSync(save)).length,move);
+  const journal = JSON.parse(readFileSync(save));
+  assert.equal(journal.schemaVersion,1);
+  assert.equal(journal.eventCounter,move);
+  assert.equal(journal.moves.length,move);
   assert.deepEqual(await counts(builder),[8,16,0,0,2,0,0,0,0,0,0,0,0,0,0,0]);
   await builder.setViewportSize({width:390,height:844});
   assert(await builder.evaluate(() => document.documentElement.scrollWidth <= innerWidth));

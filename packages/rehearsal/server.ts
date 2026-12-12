@@ -2,15 +2,19 @@ import { api } from "./api.js";
 import { publicRecord } from "../sim/src/archive.js";
 import { council } from "./council.js";
 import { createServer } from "node:http";
-import { existsSync, readFileSync, renameSync, writeFileSync } from "node:fs";
+import { existsSync, readFileSync } from "node:fs";
 import { WebSocketServer, WebSocket } from "ws";
-import { begin, jobs, play, restore } from "./river.js";
+import { decode, save } from "./journal.js";
+import { begin, jobs, play } from "./river.js";
 
 const port = Number(process.env.PORT ?? 3000);
 const origin = process.env.PREVIEW_ORIGIN ?? "http://127.0.0.1:" + port;
 const late = process.argv.includes("--council");
 const file = process.env.SHIFT_FILE ?? (late ? "council-v1.json" : "shift-v1.json");
-let shift = existsSync(file) ? restore(readFileSync(file, "utf8")) : late ? council() : begin();
+if (!existsSync(file) && existsSync(file + ".previous")) {
+  throw Error("Missing primary save. Recover to a new file before continuing.");
+}
+let shift = existsSync(file) ? decode(readFileSync(file, "utf8")) : late ? council() : begin();
 const page = readFileSync("dist/town.html");
 const server = createServer((req, res) => {
   if (req.url === "/api/river" || req.url?.startsWith("/api/river/")) return void api(req, res, origin);
@@ -40,8 +44,7 @@ room.on("connection", socket => {
     const result = play(shift, msg.action);
     if (typeof result === "string") return refuse(result);
     try {
-      writeFileSync(file + ".tmp", JSON.stringify(result.log), { flush: true });
-      renameSync(file + ".tmp", file);
+      save(file, shift, result);
     } catch { return refuse("Cannot save this turn. The load is unchanged."); }
     shift = result;
     const frame = view();
