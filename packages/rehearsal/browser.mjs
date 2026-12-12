@@ -119,6 +119,43 @@ try {
   await click(builder, "Fit available pieces");
   await expectMove(1);
   console.log("Rejoined a fresh cart with working construction jobs.");
+  // Same move number, different cart. Hold the first real frame on one seat.
+  const fs = await import("node:fs");
+  await stop(host);
+  await courier.getByText("Rejoining…").waitFor();
+  fs.writeFileSync(save + ".wood", '["timber"]');
+  host = await start(save + ".wood");
+  await expectMove(1);
+  await click(courier, "Courier");
+  assert.deepEqual((await counts(courier)).slice(-4), [4,0,0,0]);
+  await courier.evaluate(() => {
+    window.sends = 0;
+    window.WebSocket = class extends WebSocket {
+      set onmessage(receive) {
+        super.onmessage = event => {
+          if (!window.releaseFrame) window.releaseFrame = () => receive(event);
+          else receive(event);
+        };
+      }
+      send(data) { window.sends++; super.send(data); }
+    };
+  });
+  await stop(host);
+  await courier.getByText("Rejoining…").waitFor();
+  fs.writeFileSync(save + ".stone", '["stone"]');
+  host = await start(save + ".stone");
+  await courier.waitForFunction(() => !!window.releaseFrame);
+  const stale = courier.locator("#actions button").filter({hasText:"Deliver cart"});
+  await stale.evaluate(button => button.click());
+  assert.equal(await courier.evaluate(() => window.sends), 0);
+  assert.equal(readFileSync(save + ".stone", "utf8"), '["stone"]');
+  await courier.evaluate(() => window.releaseFrame());
+  await expectMove(1);
+  assert.deepEqual((await counts(courier)).slice(-4), [0,4,0,0]);
+  await click(courier, "Deliver cart");
+  await expectMove(2);
+  assert.deepEqual((await counts(courier)).slice(-8), [0,8,4,2,0,0,0,0]);
+  console.log("Delayed reconnect suppressed an unseen delivery. Fresh stone delivered once.");
 } finally {
   if (host) await stop(host);
   await browser.close();
