@@ -45,6 +45,10 @@ footer{border-top:1px solid #caba96;margin-top:20px;padding:14px 0;font-size:14p
 #playback{padding:14px;background:#e9ecd4;border-radius:10px}
 #routes{display:flex;gap:14px;flex-wrap:wrap}
 #routes section{flex:1;min-width:200px}
+#adviser{margin-top:18px;border-top:1px solid #b6a980;padding-top:14px}
+#proposal{display:block;width:100%;max-width:640px;height:9em;font:14px/1.4 monospace}
+#priority{font:inherit;padding:8px;background:#fffaf0}
+#preview{font-weight:600}
 </style>
 <main>
 <header><div><small>Riverside Crossing · Local rehearsal</small><h1>Manyfold Lands</h1></div><span id="status" role="status">Connecting…</span></header>
@@ -85,6 +89,20 @@ footer{border-top:1px solid #caba96;margin-top:20px;padding:14px 0;font-size:14p
 <section><p id="coast"></p><button id="send-coast">Replay coastal trip</button></section>
 </div>
 <button id="back">Undo local trip</button>
+<section id="adviser">
+<h3>Ask the route adviser</h3>
+<p>Compare every remaining trip order on this device. Choose who needs supplies first. Already delivered loads stay put.</p>
+<label>Priority <select id="priority"><option value="inland">Inland crew</option><option value="coast">Coastal crew</option></select></label>
+<button id="suggest">Plan locally</button>
+<button id="wrong">Test a mistaken tax claim</button>
+<details id="edit"><summary>Edit or paste a plan from another agent</summary>
+<label for="proposal">Plan JSON · only public replay data</label>
+<textarea id="proposal" maxlength="4096" spellcheck="false"></textarea>
+<button id="check">Check this edit</button></details>
+<p id="preview" role="status">Nothing changes until you accept a plan.</p>
+<button id="accept" disabled>Apply to my replay</button>
+<button id="recover" disabled>Undo plan</button>
+</section>
 <p>Save only what you want to share. A fork contains the two charter choices, rules version and replay trips.</p>
 <button id="save-chronicle">Chronicle · Markdown</button>
 <button id="save-fork">Resume file · JSON</button>

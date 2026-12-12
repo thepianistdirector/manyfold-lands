@@ -1,10 +1,65 @@
 import { branch, compare, pack, progress, readFork, trip } from "/archive.js";
+import { advise, review } from "/counsel.js";
 
 const byId = id => document.getElementById(id);
 const status = byId("history-note");
+
 let current;
+let undo;
+const preview = byId("preview");
+const proposal = byId("proposal");
+const accept = byId("accept");
+function invalidate() {
+  accept.disabled=true;
+  preview.textContent="Check this edit or request a fresh plan.";
+}
+proposal.oninput=invalidate;
+byId("priority").onchange=invalidate;
+
+function check() {
+  invalidate();
+  try {
+    const plan = JSON.parse(proposal.value);
+    const diff = review(current, plan);
+    if (diff.priority !== byId("priority").value) throw Error("That plan has a different priority.");
+    const arrival = n => n ? "trip "+n : "already supplied";
+    preview.textContent = diff.explanation+" Keep "+diff.before.moves.length+(diff.before.moves.length===1?" earlier trip. Add ":" earlier trips. Add ")+
+      plan.steps.join(" → ")+". Inland arrival · "+arrival(diff.arrival.inland)+
+      ". Coastal arrival · "+arrival(diff.arrival.coast)+".";
+    accept.disabled=false;
+    return diff;
+  } catch(e) {
+    preview.textContent=e instanceof SyntaxError ? "Check the plan JSON." : e.message;
+  }
+}
+function suggest(wrong) {
+  try {
+    const plan=advise(current,byId("priority").value);
+    if (wrong) plan.cause="tax";
+    proposal.value=JSON.stringify(plan,null,2);
+    check();
+  } catch(e) {
+    invalidate();
+    preview.textContent=e.message;
+  }
+}
+byId("suggest").onclick=()=>suggest(false);
+byId("wrong").onclick=()=>suggest(true);
+byId("check").onclick=check;
+accept.onclick=()=>{
+  const diff=check();
+  if (!diff) return;
+  show(diff.after);
+  undo=diff.before;
+  byId("recover").disabled=false;
+  preview.textContent="Applied to this replay only. Undo restores your earlier trips.";
+};
+byId("recover").onclick=()=>{ if (undo) show(undo); };
 
 function show(fork) {
+  undo=undefined;
+  byId("recover").disabled=true;
+  invalidate();
   const delta = compare(fork.archive);
   const name = charter => charter === "port" ? "port" : "repaired bridge";
   byId("origin").textContent = "Record in this file · " + name(delta.recorded);

@@ -60,3 +60,11 @@ Use the private replay below the town. Select **Try the other charter** after th
 Save a Markdown chronicle, a comparison of both routes or an editable fork.json separately. Read a fork back into another tab, even before a host picks its charter. A bad import leaves the previous replay intact. The browser runs the simulation locally with no write operation on the live game. It receives only the public charter and the rule version for this exercise. The town view above still needs the shared server.
 
 A fork is a scenario, not a signed account of an event. Anyone can edit the recorded charter. It has a fixed six-unit order per bank, no inventory references, no actor fields and no import into the shared world. The route rules come from the same simulation module as the live handoff.
+
+## Challenge a local recommendation
+
+In a private replay, select the crew that should finish first. **Plan locally** searches every legal order for the remaining trips, minimising the wait for that crew and then the combined wait. This is deterministic planning over the public rules. It uses no language model, network inference, subscriptions or credentials.
+
+Try **Test a mistaken tax claim**. The adviser refuses the supplied explanation and cites the actual route limit. Expand the editor, replace "tax" with "capacity" and check again. Inspect the new trip order and its effect on both banks. Applying it changes only your replay. Undo restores the trips you made by hand. Move once after generating a plan and try the old proposal again. A stale base is rejected. Replan to keep your latest move.
+
+You can paste another agent’s plan for review. Only the five versioned fields shown by the editor are accepted. The reviewer recomputes each trip and rejects unsupported explanations, incomplete orders and plans that delay your chosen crew. Six supplies per destination and the two charters are fixed assumptions.
