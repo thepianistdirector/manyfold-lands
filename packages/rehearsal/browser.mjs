@@ -1,0 +1,168 @@
+// Three simulated seats, one disposable world. Requires an installed Chromium.
+import { chromium } from "playwright-core";
+import assert from "node:assert/strict";
+import { spawn } from "node:child_process";
+import { once } from "node:events";
+import { mkdtempSync, readFileSync } from "node:fs";
+import { tmpdir } from "node:os";
+import { join } from "node:path";
+
+const save = join(mkdtempSync(join(tmpdir(), "first-cart-")), "shift.json");
+const port = process.env.TEST_PORT ?? "3192";
+const url = "http://127.0.0.1:" + port;
+async function start(file = save) {
+  const child = spawn(process.execPath, ["dist/rehearsal/server.js"], {
+    env: { SHIFT_FILE: file, PORT: port },
+    stdio: ["ignore", "pipe", "inherit"]
+  });
+  const [line] = await Promise.race([once(child.stdout, "data"), once(child, "exit").then(() => {
+    throw Error("Test server exited before listening");
+  })]);
+  assert.match(String(line), /listening on 127\.0\.0\.1\s*$/);
+  return child;
+}
+async function stop(child) {
+  if (child.exitCode === null && child.signalCode === null) {
+    const end = once(child, "exit");
+    child.kill();
+    await end;
+  }
+}
+const browser = await chromium.launch({ executablePath: process.env.CHROMIUM ?? "/usr/bin/chromium" });
+let host;
+try {
+  host = await start();
+  const local = await browser.newPage();
+  await local.goto("http://localhost:" + port);
+  assert.equal(local.url(), url + "/");
+  await local.close();
+  const tabs = [];
+  const startTime = performance.now();
+  const first = new Map();
+  const click = (tab, name) => tab.getByRole("button", { name, exact:true }).click();
+  const expectMove = n => Promise.all(tabs.map(p => p.getByText("Saved · Move " + n, { exact:true }).waitFor()));
+  const counts = p => p.locator("#stores td").evaluateAll(cells => cells.map(c => Number(c.textContent)));
+  for (const name of ["Builder", "Courier", "Fabricator"]) {
+    const tab = await browser.newPage({ viewport: { width: 1120, height: 820 } });
+    tab.on("pageerror", e => { throw e; });
+    tab.setDefaultTimeout(5000);
+    await tab.goto(url);
+    await click(tab, name);
+    tabs.push(tab);
+  }
+  const [builder, courier, maker] = tabs;
+  // A separate seat exceeds the frame limit. Healthy seats must still play and save.
+  await builder.evaluate(() => new Promise((resolve, reject) => {
+    const other = new WebSocket("ws://" + location.host + "/");
+    other.onmessage = () => other.send("x".repeat(1025));
+    other.onclose = () => resolve();
+    other.onerror = () => reject(Error("Could not open extra seat"));
+  }));
+  let move = 0;
+  async function act(p, name) {
+    await click(p, name);
+    await expectMove(++move);
+    if(!first.has(p)) first.set(p, Math.round(performance.now()-startTime));
+    const stock = await counts(p);
+    for (const tab of tabs) assert.deepEqual(await counts(tab), stock);
+  }
+  await act(builder, "Fit available pieces");
+  await builder.evaluate(() => socket.send(JSON.stringify({ role:"Builder", action:"fit", revision:0 })));
+  await builder.getByText("The load changed. Check the new counts.").waitFor();
+  await click(courier, "Load 1 rope");
+  await courier.getByText("Need 1 rope at the Workshop.").waitFor();
+  await act(maker, "Weave 2 rope");
+  // A peer's broadcast must not clear the explanation before the Courier sees it.
+  const notice = courier.locator("#notice");
+  assert.equal(await notice.textContent(), "Need 1 rope at the Workshop.");
+  assert.equal(await maker.locator("#notice").textContent(), "");
+  await act(courier, "Load 2 planks");
+  assert.equal(await notice.textContent(), "");
+  console.log("A local refusal survived a peer update and cleared on the next local action.");
+  await act(courier, "Load 1 rope");
+  const loaded = await counts(courier);
+  assert.deepEqual(loaded.slice(-4), [0,0,2,1]);
+  await click(courier, "Load 4 timber");
+  await courier.getByText("No room. Deliver the cart first.").waitFor();
+  assert.deepEqual(await counts(courier), loaded);
+  await stop(host);
+  await courier.getByText("Rejoining…").waitFor();
+  host = await start();
+  await expectMove(4);
+  assert.deepEqual(await counts(courier), loaded);
+  await act(courier, "Deliver cart");
+  await act(builder, "Fit available pieces");
+  await builder.getByText("2 of 6 spans built").waitFor();
+  assert.deepEqual(await counts(maker), [24,24,0,0,3,0,0,1,0,0,0,0,0,0,0,0]);
+  console.log("Simulated clients: 3 tabs, stale replay rejected, 2 stock refusals, loaded restart, 2 spans, 1 spare rope.");
+  console.log("Scripted first actions in ms from tab setup, Builder / Courier / Fabricator:",tabs.map(t => first.get(t)));
+  if (process.env.CAPTURE) await courier.screenshot({ path: process.env.CAPTURE, fullPage:true });
+  const repeat = async (n, ...names) => {
+    for (let i=0;i<n;i++) for (const label of names) await act(courier, label);
+  };
+  await repeat(4,"Load 4 timber","Deliver cart");
+  for (let i=0;i<7;i++) await act(maker,"Mill 2 planks");
+  for (let i=0;i<3;i++) await act(maker,"Weave 2 rope");
+  await repeat(2,"Load 4 stone","Deliver cart");
+  await repeat(7,"Load 2 planks","Load 1 rope","Deliver cart");
+  for (let i=0;i<4;i++) await act(builder,"Fit available pieces");
+  await maker.getByText("Crossing open · 6 of 6").waitFor();
+  await act(maker, "Save for a granary");
+  await builder.reload();
+  await builder.getByText(/next crew chose a granary/).waitFor();
+  assert.equal(JSON.parse(readFileSync(save)).length,move);
+  assert.deepEqual(await counts(builder),[8,16,0,0,2,0,0,0,0,0,0,0,0,0,0,0]);
+  await builder.setViewportSize({width:390,height:844});
+  assert(await builder.evaluate(() => document.documentElement.scrollWidth <= innerWidth));
+  console.log("Simulated clients:",move,"saved moves, 6 spans, 10 timber, 16 stone, granary choice after reload.");
+  // An earlier save at the same address must not strand the current role.
+  await stop(host);
+  await builder.getByText("Rejoining…").waitFor();
+  host = await start(save + ".fresh");
+  await expectMove(0);
+  await builder.getByRole("button", {name:"Load 4 timber", exact:true}).waitFor();
+  await click(builder, "Builder");
+  await click(builder, "Fit available pieces");
+  await expectMove(1);
+  console.log("Rejoined a fresh cart with working construction jobs.");
+  // Same move number, different cart. Hold the first real frame on one seat.
+  const fs = await import("node:fs");
+  await stop(host);
+  await courier.getByText("Rejoining…").waitFor();
+  fs.writeFileSync(save + ".wood", '["timber"]');
+  host = await start(save + ".wood");
+  await expectMove(1);
+  await click(courier, "Courier");
+  assert.deepEqual((await counts(courier)).slice(-4), [4,0,0,0]);
+  await courier.evaluate(() => {
+    window.sends = 0;
+    window.WebSocket = class extends WebSocket {
+      set onmessage(receive) {
+        super.onmessage = event => {
+          if (!window.releaseFrame) window.releaseFrame = () => receive(event);
+          else receive(event);
+        };
+      }
+      send(data) { window.sends++; super.send(data); }
+    };
+  });
+  await stop(host);
+  await courier.getByText("Rejoining…").waitFor();
+  fs.writeFileSync(save + ".stone", '["stone"]');
+  host = await start(save + ".stone");
+  await courier.waitForFunction(() => !!window.releaseFrame);
+  const stale = courier.locator("#actions button").filter({hasText:"Deliver cart"});
+  await stale.evaluate(button => button.click());
+  assert.equal(await courier.evaluate(() => window.sends), 0);
+  assert.equal(readFileSync(save + ".stone", "utf8"), '["stone"]');
+  await courier.evaluate(() => window.releaseFrame());
+  await expectMove(1);
+  assert.deepEqual((await counts(courier)).slice(-4), [0,4,0,0]);
+  await click(courier, "Deliver cart");
+  await expectMove(2);
+  assert.deepEqual((await counts(courier)).slice(-8), [0,8,4,2,0,0,0,0]);
+  console.log("Delayed reconnect suppressed an unseen delivery. Fresh stone delivered once.");
+} finally {
+  if (host) await stop(host);
+  await browser.close();
+}
