@@ -20,14 +20,15 @@ Verified repository state for **Manyfold Lands**. Only merged or directly verifi
 
 - **2026-12-09 — Quarter 1 re-planned on Tanduna (`tpub_79e1dfa74109fbe53a361c964850a6f9`):** The 54 published quests were replaced by one plan of 37 bigger quests (`ML-Q65`–`ML-Q101`) in the same six waves (5/4/6/7/8/7; 4 size S, 22 size M, 11 size L). 19 quests merge two or three earlier ones, 11 carry one over with corrected dependencies, and 7 are new: original riverside art, map pings, touch play, sound cues, host controls, an observer view and the first facilitated sessions with real newcomers. All 54 earlier quests (`ML-Q01`, `ML-Q02`, `ML-Q13`–`ML-Q64`) are closed on Tanduna as moved to the new plan; bridge damage and repair (`ML-Q25`) moves to the second quarter. The textual plan review passed with no blocking findings and four advisories. `tanduna/quarter-plan.json` and `docs/plan/quarter-1.md` now match the published plan, and the re-plan blocker is closed.
 
-## Paused (owner scope rule, 2026-12-08 ~14:30Z)
+## Historical pause · December 8, 2026
 
-Lucas limited this phase to the roadmap plus one foundation task (T3). Further building waits for his go-ahead.
+Lucas limited this phase to the roadmap plus one foundation task (T3). The December 11 direction resumed development.
 
 - **T4 (W2-T1 resource kernel), [#17](https://github.com/thepianistdirector/manyfold-lands/pull/17), closed unmerged.** Its branch `task/T4-resource-transaction-kernel` stays on GitHub. Astra's round-1 findings, listed in the PR, must be fixed before it can merge: safe-integer bounds, receipts for rejected commands, own-property lookups, snapshot `config` validation, and a stricter atomicity test.
 - **T5 (W2-T2 bridge kit) and T6 (W3-T1 WebSocket server):** drafted on local branches only, never opened as PRs.
 
-## Next Up (when resumed)
+## December 11 audit
 
-1. Contributors pick a quest on the [Tanduna roadmap](https://tanduna.com/projects/manyfold-lands/roadmap). The quests with no prerequisites come first: `ML-Q65` (materials never vanish) and `ML-Q69` (newcomer and facilitator design pack). The full list is in [`docs/plan/quarter-1.md`](docs/plan/quarter-1.md).
-2. Fix the #17 findings and land W2-T1, then build T5–T7 toward the Q1 v0.1 riverside session.
+At `f11df6ff` the three packages passed six automated tests. No browser entry point or WebSocket server existed. The paper logs remain the only session evidence on that revision. The public board listed two ready quests, 35 waiting, none claimed and none complete. The saved baseline was `ccc3a25`. The four files changed since then concern planning only.
+
+Follow [the six current waves](docs/plan/quarter-1.md) beginning with ML-Q65 and ML-Q69. The older 52-quest story and the twelve-entry catalog are historical. No draft counts as a landed milestone.

@@ -1,6 +1,6 @@
 # Project images
 
-These four images are **illustrations of where the project is going, not screenshots**. No playable build exists yet. They were made on 2026-12-08 with the Codex CLI's built-in `image_gen` tool (the tool reports no model name), then resized to exactly 1664 × 936 (16:9). They contain no text, real people, logos or brands, and they share one visual language: a soft hand-painted 2D diorama in warm late-afternoon light.
+These four images are **illustrations of where the project is going, not screenshots**. The [First cart screenshot](../first-cart.png) comes from a later, unmerged play rehearsal. They were made on 2026-12-08 with the Codex CLI's built-in `image_gen` tool (the tool reports no model name), then resized to exactly 1664 × 936 (16:9). They contain no text, real people, logos or brands, and they share one visual language: a soft hand-painted 2D diorama in warm late-afternoon light.
 
 Every prompt began with this shared style block:
 
@@ -8,7 +8,7 @@ Every prompt began with this shared style block:
 
 | File | Use | Alt text |
 |---|---|---|
-| `cover.jpg` | Project cover (Tanduna position 0, README header) | Painted riverside valley at sunset where small workers carry logs and push a handcart onto a half-built six-span wooden bridge on stone piers, beside tents and a water-powered sawmill. |
+| `cover.jpg` | Project cover (Tanduna position 0) | Painted riverside valley at sunset where small workers carry logs and push a handcart onto a half-built six-span wooden bridge on stone piers, beside tents and a water-powered sawmill. |
 | `roles.jpg` | The three roles | One riverside scene showing the three roles: a Builder fitting a plank onto a bridge pier, a Courier pulling a timber-loaded handcart, and a Fabricator planing wood at a workshop bench next to coiled rope. |
 | `interface-mock.jpg` | Interface concept | Concept of the game in a browser window: the half-built bridge with one glowing segment ready to place, and a bottom bar with hammer, handcart and saw buttons plus timber, stone, plank and rope counters shown as dots. |
 | `town-future.jpg` | Where the year leads | The same valley a year later: the bridge is finished and busy with traders, and the camp has grown into a market town with a granary, workshops, a watchtower and a low palisade along the bank. |

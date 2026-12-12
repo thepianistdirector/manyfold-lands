@@ -1,9 +1,18 @@
 {
-  "vision": "Manyfold Lands gives ordinary people back the joy of building something lasting together. Open a link, with nothing to install or buy, join a few dozen neighbours on a river valley, take a useful job in your first five minutes, and help raise bridges, workshops and a town that remembers who built them. Nobody wins by beating anyone else: the group wins when the town grows and holds. Every world can be hosted by the community that plays in it, under GNU AGPL-3.0, so no company can switch it off, sell its players' work or turn it pay-to-win. Over time the same open engine lets any group, whether friends, a club, a class or a civic workshop, run its own world, write its own maps and rules, trade with neighbouring worlds safely, and keep a readable history of how they organised and built together.",
+  "vision": "Four timber can keep the bridge open or build a port. The next crew inherits a longer journey on one bank. They can keep a promise or change the route for a third generation. Build a free, community-hosted 2D browser game where 16–32 neighbours shape a region and anyone can try another history in a private copy.",
   "horizons": [
     {
+      "label": "10 years",
+      "summary": "By late 2036, aim for thousands of strangers to inherit the same civilisation across successive seasons. Let a new group play both sides of a centuries-old decision, trace who bore its cost and leave a different institution for the next generation.",
+      "goals": [
+        "Follow a single consignment through workshops, a trade law, a flood and a change of government across independently hosted regions.",
+        "Have contributors exchange playable chapters, maps, professions and institutions with versioned rules and explicit permissions.",
+        "Move a chapter to an independent host after its founders leave. Reproduce both histories offline with matching public balances and no private state."
+      ]
+    },
+    {
       "label": "5 years",
-      "summary": "By late 2031 Manyfold Lands is the open, community-governed engine and library people reach for when they want to build a shared world together, in a game, a classroom or a civic workshop. Thousands of worlds run on it, and their chronicles form a public archive of how real groups organised, traded, argued and built, free of personal data. A foundation of players and contributors steers it.",
+      "summary": "By late 2031, aim for thousands of independently run worlds. A player and contributor foundation would steward an open library and an opt-in archive. Test portability by moving a class project to another host without personal data. Require a successor council to continue a season after its founding host leaves.",
       "goals": [
         "Thousands of community-hosted worlds run on the open engine, each owned by the group that plays in it.",
         "A foundation of players and contributors governs the project; no company can switch it off or make it pay-to-win.",
@@ -14,7 +23,7 @@
     },
     {
       "label": "3 years",
-      "summary": "By late 2029 Manyfold Lands is a network of hundreds of player-hosted worlds. Each holds up to 100 people and costs about the price of a coffee per month to run. Trade roads join neighbouring worlds so a town of woodcutters can supply a town of shipbuilders two servers away, and every trade settles exactly once. Seasons last months, towns elect councils and keep public works going across generations of players.",
+      "summary": "By late 2029, aim for hundreds of community worlds. Test a 100-player region on a low-cost host before advertising capacity. Have two elected councils reopen a trade route after an interruption and reconcile both inventories. Trace how two towns with different trades and laws handle the same shortage.",
       "goals": [
         "Hundreds of worlds hosted by their own communities, each for up to 100 players on a low-cost server.",
         "Trade roads between neighbouring worlds where every caravan and trade settles exactly once.",
@@ -25,7 +34,7 @@
     },
     {
       "label": "12 months",
-      "summary": "By the end of November 2027, anyone can open a link, join 16 to 32 neighbours on a living river valley, pick a useful job in under five minutes, build real infrastructure, defend the town together against clearly announced threats, and read the history of who built every landmark. Any small community can host and mod its own persistent world, and open seasons run across several community-hosted worlds.",
+      "summary": "By November 2027, aim to turn a first delivery into a multi-week town season. A new group should inherit the crossing, understand a repair decision and export its own history.",
       "goals": [
         "A group of friends builds the riverside bridge together in a browser in about 45 minutes, with nothing lost when a connection drops.",
         "A persistent town grows between sessions, with voluntary town jobs, readable town rules and cooperative defense.",
@@ -40,54 +49,62 @@
     {
       "label": "Q1 · Dec 2026–Feb 2027",
       "status": "now",
-      "theme": "The first playable bridge: build it together in a browser tab",
-      "summary": "Six two-week waves take the project from a paper design to a playable session. The rules engine keeps every material accounted for; several players pool materials into the six-part bridge; one server holds the shared world for up to 32 players and survives drops and restarts; the river appears in a browser tab where players haul, craft and build; newcomers get one clear next step, keyboard play and invite links; and the first real sessions are prepared with a soak test, a hosting guide and an honest playtest kit.",
+      "theme": "Open the crossing with friends",
+      "summary": "By March 1, aim for a 45-minute crossing in a browser. Two friends can cover three roles. The first load changes which pier they can finish, and a lost connection leaves it recoverable.",
       "goals": [
-        "Tests prove no material is ever duplicated or lost, through retries, drops and reloads.",
+        "Reconcile every transfer, recipe and contribution after retries, drops and reloads.",
         "Several players build the six bridge segments together, and every refused action explains why.",
         "One server holds the world for up to 32 players; a dropped player rejoins with nothing lost.",
         "Players haul, craft and build in a browser tab with mouse or keyboard alone.",
         "A newcomer finds a useful action in under five minutes, guided by one clear hint.",
         "A 32-player simulated soak, a hosting guide and a playtest kit are ready for the first real sessions.",
-        "The first facilitated sessions with real newcomers run at the end of the quarter, reported separately from simulated tests."
+        "The first facilitated sessions with real newcomers run at the end of the quarter, reported separately from simulated tests.",
+        "Record first useful actions under five minutes, avoid unrecoverable stalls and ask about replay in at least two facilitated sessions of three or more newcomers. Compare all 32 simulated clients with the server after drops in a separate run.",
+        "Rehearse a mistaken adviser suggestion separately. Reject it, preview a correction, undo it and keep the manual delivery intact."
       ]
     },
     {
       "label": "Q2 · Mar–May 2027",
       "status": "next",
-      "theme": "A living town that keeps growing between sessions",
-      "summary": "After the bridge opens, the riverside becomes a town that persists and grows while people are away: a sawmill, a granary, a market and watchtowers. Players post and take voluntary town jobs, vote on simple rules anyone can read, and defend the town together against clearly announced floods and raids that reward every role. Every landmark shows who built and defended it, and the history survives save upgrades with no private data.",
+      "theme": "Inherit a town worth repairing",
+      "summary": "Return days later to decide whether the sawmill supplies a granary, market or watchtower first. Let a new crew vote on reserves, follow a flood warning and repair the bridge without losing the original builders’ names.",
       "goals": [
         "The world persists for days and the town grows with new workshops, storage and watchtowers.",
         "A voluntary town job board where nobody's work can be taken without consent.",
         "Simple town rules that players can read, propose and vote on.",
         "Cooperative defense against announced floods and raids, with damage that can always be repaired.",
-        "Run follow-up sessions with real groups after each big change and publish an honest report on each."
+        "Run follow-up sessions with real groups after each big change and publish an honest report on each.",
+        "Compare two visits across a save upgrade. Verify consent for jobs, a readable vote, deterministic repair after a warning and a public history free of private identifiers.",
+        "Compare two saves after the same flood. Test whether a fresh crew can explain the extra trip before reading the chronicle. Match public results in a module, CLI, HTTP API and MCP."
       ]
     },
     {
       "label": "Q3 · Jun–Aug 2027",
       "status": "later",
-      "theme": "Worlds that communities own and run themselves",
-      "summary": "Any small community can run its own permanent world on a cheap server in under 15 minutes by following one published guide, with automatic backups and restore. Hosts can swap in their own maps and recipes as versioned content packs without breaking saves, and two neighbouring worlds can test trading safely, with every trade settling exactly once.",
+      "theme": "Take your valley to a new host",
+      "summary": "Give an independent host the Region & Content Kit. Time a clean one-command setup, restore yesterday’s save and swap in a map. Interrupt a test caravan before opening trade to other regions.",
       "goals": [
         "One-command Region & Content Kit with backups and restore, tested by an independent second host.",
         "Versioned content packs for maps and recipes; a broken pack is refused with a clear message and saves stay intact.",
         "A safe trade rehearsal between two worlds where every transfer settles exactly once or is visibly returned.",
-        "Moderation tools that let hosts keep their worlds friendly."
+        "Moderation tools that let hosts keep their worlds friendly.",
+        "Have a second host reach a working region in under 15 minutes. Reject a bad pack without changing a save and reconcile both ends after a retried caravan.",
+        "Switch advisers midway through a public fork. Disconnect, keep playing, refuse a stale proposal and resume the same order on another host."
       ]
     },
     {
       "label": "Q4 · Sep–Nov 2027",
       "status": "later",
-      "theme": "Open seasons, full accessibility and honest numbers",
-      "summary": "Players can join a multi-week season from a muddy riverbank to a defended town, playable with the keyboard alone and readable without colour. At the end, a town publishes its illustrated history as a web page. Open seasons run across several community-hosted worlds, and the project publishes real measurements of how many players a server holds and what it costs to run.",
+      "theme": "Leave a history the next group can use",
+      "summary": "Invite communities to run multi-week seasons. A newcomer following the keyboard route should be able to trace a timber delivery through a flood repair to an illustrated World Chronicle.",
       "goals": [
         "The first open multi-week community season across several community-hosted worlds.",
         "Keyboard-only play and readable colours checked with players who rely on them.",
         "A chronicle exporter that turns a finished town into a shareable web page with no private data.",
         "A public benchmark of players per server, latency, bandwidth and hosting cost on stated hardware.",
-        "An honest season retrospective covering retention, moderation load and enjoyment."
+        "An honest season retrospective covering retention, moderation load and enjoyment.",
+        "Check a complete keyboard route with players who rely on it. Audit an offline export for private data and report p50 and p95 tick times, bandwidth, hardware, duration, restore time and cost per active player.",
+        "Target 16–32 concurrent players per region. Have an independent contributor author a playable chapter. Let a new group replay either choice offline and verify that the shared save never changes."
       ]
     }
   ]
