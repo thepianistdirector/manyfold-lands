@@ -53,7 +53,7 @@ SHIFT_FILE=recovered.json pnpm start
 
 Check the reported move and the cart on a fresh tab before repeating a delivery. Recovery uses the last pre-move state. It can lose the latest accepted action and refuses to overwrite an existing target. For the council shortcut substitute council-v1.json as the source. Reserve .tmp, .previous and .previous.tmp alongside each filename for the host.
 
-One accepted move advances the turn clock and sequence once. Replay checks the counters and a SHA-256 digest of the journal and reconstructed state. This detects accidental changes. It provides no authentication or guarantee against disk failure. A legacy move array is accepted only as a primary without a .previous file. The next successful move upgrades it. Backups always require a verified journal. Never send host files to the replay importer or adviser.
+One accepted move advances the turn clock and sequence once. Replay checks the counters and a SHA-256 digest of the journal and reconstructed state. This detects accidental changes. It provides no authentication or guarantee against disk failure. A legacy move array can start as a primary without a backup. The next successful move upgrades it. If that upgrade stops between renames, keep all three files together. The host resumes the checked backup only when the legacy moves match it and the checked .tmp adds exactly one legal move. The staged move stays uncommitted. Verify the cart before retrying. For other mismatches, recover the checked backup to a fresh file. Backups always require a verified journal. Never send host files to the replay importer or adviser.
 
 ## Shared jobs
 

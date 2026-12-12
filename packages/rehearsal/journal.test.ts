@@ -56,3 +56,34 @@ it("rejects a legacy reset after the host has created a backup", () => {
   expect(() => readPrimary(file)).toThrow();
   expect(readFileSync(file + ".previous")).toEqual(backup);
 });
+
+it("resumes only the committed mixed cart if the first journal rename is interrupted", () => {
+  const file = join(mkdtempSync(join(tmpdir(), "river-")), "shift");
+  const next = restore(JSON.stringify([...load, "unload"]));
+  // The backup reached its final name, but the new primary is still staged.
+  writeFileSync(file, JSON.stringify(load));
+  writeFileSync(file + ".previous", encode(full));
+  writeFileSync(file + ".tmp", encode(next));
+  expect(readPrimary(file)).toEqual(full);
+  expect(readFileSync(file, "utf8")).toBe(JSON.stringify(load));
+  save(file, readPrimary(file), next);
+  expect(readPrimary(file)).toEqual(next);
+  expect(decode(readFileSync(file + ".previous", "utf8"))).toEqual(full);
+});
+
+it("rejects incomplete or unrelated evidence of a first journal upgrade", () => {
+  const file = join(mkdtempSync(join(tmpdir(), "river-")), "shift");
+  writeFileSync(file, JSON.stringify(load));
+  writeFileSync(file + ".previous", encode(full));
+  expect(() => readPrimary(file)).toThrow();
+  for (const data of ["{", "[]", encode(full), encode(restore('["weave","fit","planks","rope","unload"]'))]) {
+    writeFileSync(file + ".tmp", data);
+    expect(() => readPrimary(file)).toThrow();
+  }
+  writeFileSync(file + ".tmp", encode(restore(JSON.stringify([...load, "unload"]))));
+  writeFileSync(file, "[]");
+  expect(() => readPrimary(file)).toThrow();
+  writeFileSync(file, JSON.stringify(load));
+  writeFileSync(file + ".previous", JSON.stringify(load));
+  expect(() => readPrimary(file)).toThrow();
+});
