@@ -1,7 +1,7 @@
 export const ROLES = ["builder", "courier", "fabricator"] as const;
 export type Role = (typeof ROLES)[number];
 
-export const RESOURCE_TYPES = ["timber", "stone", "planks", "rope"] as const;
+export const RESOURCE_TYPES = Object.freeze(["timber", "stone", "planks", "rope"] as const);
 export type ResourceType = (typeof RESOURCE_TYPES)[number];
 
 export interface SettlementConfig {
@@ -14,8 +14,8 @@ export interface SettlementConfig {
 }
 
 export function createDefaultSettlementConfig(seed = 1): SettlementConfig {
-  if (!Number.isInteger(seed) || seed < 0) {
-    throw new RangeError("Settlement seed must be a non-negative integer");
+  if (!Number.isSafeInteger(seed) || seed < 0) {
+    throw new RangeError("Settlement seed must be a non-negative safe integer");
   }
   return {
     regionId: "riverside-crossing-01",
@@ -26,3 +26,5 @@ export function createDefaultSettlementConfig(seed = 1): SettlementConfig {
     bridgeSegmentsRequired: 6
   };
 }
+
+export * from "./world.js";
