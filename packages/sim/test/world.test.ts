@@ -114,3 +114,39 @@ it("resumes a loaded player from a JSON fixture without a second pickup", () => 
   expect(delivered.depots.workshop.stock.timber).toBe(8);
   expect(totals(delivered)).toEqual(totals(start()));
 });
+
+it("keeps twenty in the yard after taking four timber and refusing three more", () => {
+  const first = transfer(start(), move(yard, ada, 4));
+  const again = transfer(first.world, move(yard, ada, 3));
+  expect(again).toMatchObject({ ok: false, reason: "full" });
+  expect(again.world).toBe(first.world);
+  expect(again.world.depots.westYard.stock.timber).toBe(20);
+  expect(again.world.players[ada.player]?.stock.timber).toBe(4);
+  expect(totals(again.world)).toEqual([28, 28, 6, 2]);
+});
+
+it("rejects malformed commands and non-string, mixed or inherited endpoints without debit or credit", () => {
+  const world = transfer(start(), move(yard, ada, 2)).world;
+  const before = structuredClone(world);
+  const valid = move(yard, ada, 1);
+  for (const cmd of [
+    { ...valid, to: { depot: ["westYard"] } },
+    { ...valid, from: ada, to: { player: [ada.player] } },
+    { ...valid, from: { ...yard, ...ada } }, { ...valid, to: { ...ada, extra: 1 } },
+    { ...valid, to: Object.create(ada) }, { ...valid, from: null }, { ...valid, to: 1 },
+    { ...valid, to: { get player() { throw Error("not data"); } } },
+    null, [], {}, { ...valid, extra: 1 }, Object.create(valid)
+  ]) {
+    const result = transfer(world, cmd as typeof valid);
+    expect(totals(result.world)).toEqual(totals(before));
+    expect(result.ok).toBe(false);
+    expect(result.world).toBe(world);
+    expect(result.world).toEqual(before);
+  }
+});
+
+it("refuses two identifiers for the same resolved container", () => {
+  const w = start();
+  const alias = { ...w, depots: { ...w.depots, workshop: w.depots.westYard } };
+  expect(transfer(alias, move(yard, shop, 1))).toEqual({ok:false, reason:"same_holder", world:alias});
+});

@@ -4,12 +4,16 @@ import { WebSocketServer, WebSocket } from "ws";
 import { begin, jobs, play, restore } from "./river.js";
 
 const port = Number(process.env.PORT ?? 3000);
+const host = process.env.REHEARSAL_HOST ?? "127.0.0.1";
 const origin = process.env.PREVIEW_ORIGIN ?? "http://127.0.0.1:" + port;
 const file = process.env.SHIFT_FILE ?? "shift-v1.json";
 let shift = existsSync(file) ? restore(readFileSync(file, "utf8")) : begin();
 const page = readFileSync("index.html");
 const server = createServer((req, res) => {
   if (req.url !== "/") return res.writeHead(404).end();
+  if (!process.env.PREVIEW_ORIGIN && req.headers.host === "localhost:" + port) {
+    return res.writeHead(302, { Location: origin + "/" }).end();
+  }
   res.writeHead(200, { "Content-Type": "text/html; charset=utf-8", "Cache-Control": "no-store" });
   res.end(page);
 });
@@ -22,6 +26,8 @@ function view() {
     shop: world.depots.workshop.stock, bank: world.depots.bridgehead.stock });
 }
 room.on("connection", socket => {
+  // A bad frame belongs to one seat. Keep the host and the other seats alive.
+  socket.on("error", () => socket.terminate());
   const refuse = (error: string) => socket.send(JSON.stringify({ error }));
   socket.send(view());
   socket.on("message", data => {
@@ -42,4 +48,8 @@ room.on("connection", socket => {
     for (const peer of room.clients) if (peer.readyState === WebSocket.OPEN) peer.send(frame);
   });
 });
-server.listen(port, process.env.PREVIEW_ORIGIN ? "0.0.0.0" : "127.0.0.1", () => console.log("First cart rehearsal at " + origin));
+server.listen(port, host, () => {
+  const address = server.address();
+  console.log("First cart rehearsal at " + origin + " · listening on " +
+    (typeof address === "object" ? address?.address : address));
+});

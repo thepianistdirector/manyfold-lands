@@ -11,7 +11,7 @@ pnpm install --frozen-lockfile
 pnpm --filter @manyfold-lands/rehearsal start
 ```
 
-Open <http://127.0.0.1:3000/> in each tab on this computer. Keep the host running. Only use this with people you trust. Everyone can switch jobs and use the same cart.
+Open <http://127.0.0.1:3000/> in each tab on this computer. Keep the host running. The host listens on 127.0.0.1 by default. PREVIEW_ORIGIN sets the allowed origin only. REHEARSAL_HOST separately controls the listening address. Keep tests on loopback. Only use this with people you trust. Everyone can switch jobs and use the same cart.
 
 1. **Builder** — Fit the starter pieces. The second span lacks two planks and one rope.
 2. **Fabricator** — Weave once. You have spent one timber to make two rope.
