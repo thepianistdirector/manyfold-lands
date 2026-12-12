@@ -11,6 +11,7 @@ if (mode === "--mcp") {
   for await (const line of createInterface({ input: process.stdin, crlfDelay: Infinity })) {
     try {
       if (Buffer.byteLength(line) > limit) throw Error();
+      if (!line.trim()) continue;
       const reply = respond(JSON.parse(line));
       if (reply) write(reply);
     } catch {
