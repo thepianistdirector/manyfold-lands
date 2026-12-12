@@ -17,8 +17,20 @@ export function encode(shift: Shift) {
 }
 
 export function readPrimary(path: string): Shift {
-  // Only a pre-upgrade primary can legitimately lack a version and digest.
-  return decode(readFileSync(path, "utf8"), !existsSync(path + ".previous"));
+  const data = readFileSync(path, "utf8");
+  if (!data.trimStart().startsWith("[")) return decode(data);
+  if (!existsSync(path + ".previous")) return decode(data, true);
+
+  // The first upgrade may stop between renames. Only resume the checked
+  // pre-move state if all three files describe that exact interruption.
+  const before = decode(readFileSync(path + ".previous", "utf8"));
+  const staged = decode(readFileSync(path + ".tmp", "utf8"));
+  const committed = JSON.stringify(before.log);
+  if (JSON.stringify(JSON.parse(data)) !== committed ||
+      JSON.stringify(staged.log.slice(0, -1)) !== committed || !staged.log.length) {
+    throw Error("Inconsistent legacy upgrade. Check the previous journal.");
+  }
+  return before;
 }
 
 export function decode(data: string, allowLegacy = false): Shift {

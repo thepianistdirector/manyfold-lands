@@ -84,3 +84,19 @@ it("serves public arguments only and fails closed on a foreign origin or hidden 
     await once(host,"close");
   }
 });
+
+it("keeps validation and discovery intact when a caller tries to edit a schema", () => {
+  const schema = operations.find(op => op.name === "archive.inspect")!.inputSchema;
+  const args = {archive, unexpected:true};
+  expect(() => invoke("archive.inspect", args)).toThrow();
+  const changed = Reflect.set(schema.required, 1, "unexpected");
+  try {
+    expect(() => invoke("archive.inspect", args)).toThrow();
+    expect(invoke("archive.inspect", {archive})).toEqual(archive);
+    expect(schema.required).toEqual(["archive"]);
+    expect(Reflect.set(schema.properties, "unexpected", {})).toBe(false);
+    expect(Reflect.set(operations, 0, null)).toBe(false);
+  } finally {
+    if (changed) schema.required.pop();
+  }
+});

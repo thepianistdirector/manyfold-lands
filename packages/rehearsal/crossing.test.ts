@@ -1,3 +1,4 @@
+import { route, successionRoute } from "../sim/src/crossing.js";
 import { invoke } from "./operations.js";
 import { expect, it } from "vitest";
 import { begin, play, restore, type Shift } from "./river.js";
@@ -129,4 +130,12 @@ it.each(["repair","port"])("a detached %s council agrees with the town for every
       expect(() => invoke("council.replay",{...args,decision:"tax"})).toThrow();
     }
   }
+});
+
+it("keeps the coastal supply order distinct from the next crew's stone", () => {
+  expect(route("repair", "coast").material).toBe("timber");
+  expect(successionRoute("repair", "reserve")).toEqual({ name:"footpath", capacity:3, material:"stone" });
+  expect(successionRoute("repair", "extend")).toEqual({ name:"port", capacity:6, material:"stone" });
+  expect(successionRoute("port", "reserve")).toEqual({ name:"ford", capacity:3, material:"stone" });
+  expect(successionRoute("port", "extend")).toEqual({ name:"bridge", capacity:6, material:"stone" });
 });

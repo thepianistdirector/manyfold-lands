@@ -40,10 +40,18 @@ const catalog = [
     a => pack(a.fork, a.selection))
 ];
 
-export const operations = catalog.map(({name,description,inputSchema}) => ({
+// The schema is shared by discovery and validation, including nested arrays.
+function freezeSchema<T extends object>(value: T): T {
+  for (const child of Object.values(value)) {
+    if (child && typeof child === "object" && !Object.isFrozen(child)) freezeSchema(child);
+  }
+  return Object.freeze(value);
+}
+
+export const operations = freezeSchema(catalog.map(({name,description,inputSchema}) => ({
   name, description, inputSchema,
   annotations: { readOnlyHint: true, destructiveHint: false, idempotentHint: true, openWorldHint: false }
-}));
+})));
 
 export function invoke(name: string, args: unknown): object {
   const item = catalog.find(entry => entry.name === name);

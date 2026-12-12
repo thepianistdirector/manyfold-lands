@@ -31,7 +31,8 @@ export function route(charter: Charter, to: Destination) {
 export function successionRoute(charter: Charter, decision: "extend" | "reserve") {
   const target = charter === "port" ? "inland" : "coast";
   const alternative = charter === "port" ? "repair" : "port";
-  return route(decision === "extend" ? alternative : charter, target);
+  // The third crew carries stone even when the coast originally ordered timber.
+  return { ...route(decision === "extend" ? alternative : charter, target), material: "stone" } as const;
 }
 
 // Only the three depots and this rehearsal's shared cart pledge stock.
