@@ -11,17 +11,9 @@ const origin = process.env.PREVIEW_ORIGIN ?? "http://127.0.0.1:" + port;
 const late = process.argv.includes("--council");
 const file = process.env.SHIFT_FILE ?? (late ? "council-v1.json" : "shift-v1.json");
 let shift = existsSync(file) ? restore(readFileSync(file, "utf8")) : late ? council() : begin();
-const page = readFileSync("index.html");
-const scripts = new Map([
-  ["/history.js", readFileSync("history.js")],
-  ["/archive.js", readFileSync("dist/sim/src/archive.js")],
-  ["/counsel.js", readFileSync("dist/sim/src/counsel.js")],
-  ["/crossing.js", readFileSync("dist/sim/src/crossing.js")]
-]);
+const page = readFileSync("dist/town.html");
 const server = createServer((req, res) => {
   if (req.url === "/api/river" || req.url?.startsWith("/api/river/")) return void api(req, res, origin);
-  const script = scripts.get(req.url ?? "");
-  if (script) return res.writeHead(200, { "Content-Type": "text/javascript", "Cache-Control": "no-store" }).end(script);
   if (req.url !== "/") return res.writeHead(404).end();
   res.writeHead(200, { "Content-Type": "text/html; charset=utf-8", "Cache-Control": "no-store" });
   res.end(page);
