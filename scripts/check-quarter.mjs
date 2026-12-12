@@ -18,17 +18,37 @@ function visit(id, path = []) {
   for (const dep of ids.get(id).dependsOn) visit(dep, [...path, id]);
   seen.add(id);
 }
-for (let n = 65; n <= 101; n++) {
-  const id = `ML-Q${n}`;
-  visit(id);
-  const q = ids.get(id);
-  const link = `[${id}](https://tanduna.com/projects/manyfold-lands/quests/${q.taskId})`;
-  assert.equal(guide.split(link).length, 2, id);
-  const card = guide.split(link)[1].split("\n###")[0];
-  assert(card.includes(`Requires ${q.dependsOn.join(", ") || "none"}.`), id);
-  for (const field of ["Start", "Check", "Scope", "Exclude", "Verify"]) {
-    assert(card.includes(`**${field}**`), id);
+function checkCards(source) {
+  const sections = source.split("\n## ").slice(1);
+  assert.equal(sections.length, waves.length);
+  for (const [i, wave] of waves.entries()) {
+    const section = sections[i];
+    assert.equal(section.split("\n")[0], wave.name);
+    const cards = section.split("\n### ").slice(1);
+    assert.equal(cards.length, wave.quests.length);
+    for (const q of wave.quests) {
+      const id = q.questId;
+      const link = `[${id}](https://tanduna.com/projects/manyfold-lands/quests/${q.taskId})`;
+      const matches = cards.filter(card => card.startsWith(link + " "));
+      assert.equal(matches.length, 1, id);
+      const [card] = matches;
+      const deps = q.dependsOn.join(", ") || "none";
+      const predecessors = q.replaces.join(", ") || "no previous quest";
+      const metadata = `Requires ${deps}. ${q.size} · ${q.lineTarget} lines. Replaces ${predecessors}.`;
+      assert.equal(card.split("\n").find(line => line.startsWith("Requires ")), metadata, id);
+      for (const field of ["Start", "Check", "Scope", "Exclude", "Verify"]) {
+        assert(card.includes(`**${field}**`), id);
+      }
+    }
   }
+}
+
+for (let n = 65; n <= 101; n++) visit(`ML-Q${n}`);
+checkCards(guide);
+// Mutate only the in-memory example. Each individual mismatch must fail.
+for (const [from, to] of [["900 lines", "300 lines"], ["L · 900", "S · 900"],
+  ["ML-Q13, ML-Q14", "ML-Q14, ML-Q13"], ["Wave 1 ·", "Wave 2 ·"]]) {
+  assert.throws(() => checkCards(guide.replace(from, to)), assert.AssertionError);
 }
 const replacements = quests.flatMap(q => q.replaces);
 assert.deepEqual(replacements.sort(), Array.from({length:64}, (_, i) => i+1)

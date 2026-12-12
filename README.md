@@ -28,11 +28,14 @@ The [design](docs/design/riverside-first-session.md) fixes the recipes and costs
 
 ## Play the draft
 
-In a fresh folder with Git, Node.js 22 or newer and pnpm 12.15.0, run the following. This checks out the experimental branch. The [tested revision and walkthrough](https://github.com/thepianistdirector/manyfold-lands/blob/b6b95b9c4eb146368bb9e3a6192285f4b7522b75/packages/rehearsal/README.md) include a separate browser check.
+In a fresh folder with Git, Node.js 22 or newer and pnpm 12.15.0, run the following. This checks out a specific experimental commit. The [tested revision and walkthrough](https://github.com/thepianistdirector/manyfold-lands/blob/1b13c0fa9cb8c10c20f45236eaa286a4535a7aa2/packages/rehearsal/README.md) include a separate browser check.
 
 ```sh
-git clone --single-branch --branch playtest/alternate-council https://github.com/thepianistdirector/manyfold-lands.git first-cart
+git init first-cart
 cd first-cart
+git remote add origin https://github.com/thepianistdirector/manyfold-lands.git
+git fetch --depth=1 origin 1b13c0fa9cb8c10c20f45236eaa286a4535a7aa2
+git checkout --detach FETCH_HEAD
 pnpm install --frozen-lockfile
 pnpm --filter @manyfold-lands/rehearsal start
 ```
