@@ -42,6 +42,7 @@ class Fixture:
         self.run = dict(id=20, workflow_id=10, path=WORKFLOW, head_sha=TARGET, event="issue_comment",
                         status="completed", conclusion="failure", run_attempt=1)
         self.tip = TARGET
+        self.default = TARGET
         self.records = []
         self.owner = OWNER
         self.archive = {}
@@ -55,7 +56,7 @@ class Fixture:
             return self.statuses[0]
         if path == "": return self.repo
         if path == "/user": return self.owner
-        if path == "commits/main": return dict(sha=TARGET)
+        if path == "commits/main": return dict(sha=self.default)
         if path in ("branches/main","branches/playtest%2Fa"): return dict(commit=dict(sha=self.tip))
         if path == f"pulls/{self.n}":
             self.reads += 1
@@ -109,6 +110,12 @@ class Fixture:
         if fixed:
             fixes = [dict(id="F"+str(i), finding="Dropped stock", test="pnpm test", correction="Preserve stock",
                           before="FAIL missing stock", after="PASS stock restored") for i in range(1,4)]
+            for index, fix in enumerate(fixes):
+                fix["proof"] = dict(
+                    before=dict(test=fix["test"], head=sha(3), exit_code=1, result="FAIL",
+                                evidence=digest(111 + index * 2)),
+                    after=dict(test=fix["test"], head=HEAD, exit_code=0, result="PASS",
+                               evidence=digest(112 + index * 2)))
             self.row(None, kind="builder_correction", verdict="BUILDER_FIXED", rounds=steps,
                      reviewed_parent=sha(3), fixes=fixes, checks="pnpm test", check_run_id=99, **summary)
         else:
@@ -327,3 +334,164 @@ class OwnerRecords(unittest.TestCase):
             x.records[0][key] = value
             x.render()
             self.assertEqual(x.evaluate(), "failure", key)
+
+
+class FinalCorrections(unittest.TestCase):
+    @staticmethod
+    def approved():
+        x = Fixture()
+        x.row()
+        x.row(NEON)
+        x.render()
+        return x
+
+    def test_deleted_revocation_stays_revoked_on_next_run(self):
+        x = self.approved()
+        x.row(verdict="REVOKED")
+        x.render()
+        self.assertEqual(x.evaluate(), "failure")
+        x.posts.clear()
+        x.comments.pop()
+        x.event["workflow_run"] = dict(head_sha=HEAD, event="pull_request")
+        self.assertEqual(x.evaluate(dict(ENV, GITHUB_EVENT_NAME="workflow_run")), "failure")
+
+    def test_marker_removal_or_deletion_blocks_replay(self):
+        for action in ("edited", "deleted"):
+            with self.subTest(action=action):
+                x = self.approved()
+                x.row(verdict="CHANGES", effort=None)
+                x.render()
+                comment = x.comments.pop()
+                if action == "edited":
+                    x.event["changes"] = {"body": {"from": comment["body"]}}
+                    comment = dict(comment, body="Updated text", updated_at="2026-01-02T00:00:00Z")
+                    x.comments.append(comment)
+                x.event.update(action=action, comment=comment)
+                self.assertEqual(x.evaluate(), "failure")
+                x.posts.clear()
+                x.event = Fixture().event
+                self.assertEqual(x.evaluate(), "failure")
+                x.posts.clear()
+                x.row()
+                x.row(NEON)
+                x.render()
+                x.comments.pop(2)
+                self.assertEqual(x.evaluate(), "success")
+
+    def test_removed_objection_cannot_restore_archive(self):
+        x = Fixture(25)
+        x.grouped(False)
+        x.row(verdict="CHANGES")
+        x.render()
+        self.assertEqual(x.evaluate(), "failure")
+        x.posts.clear()
+        x.comments.pop()
+        self.assertEqual(x.evaluate(), "failure")
+
+    def test_fresh_votes_replace_stale_body_and_target(self):
+        for old in [dict(pr_body_sha256=digest(40)), dict(target_sha=sha(30)), dict(base_sha=sha(11))]:
+            with self.subTest(old=old):
+                x = Fixture()
+                x.row(**old)
+                x.row(NEON, **old)
+                x.row()
+                x.row(NEON)
+                x.render()
+                self.assertEqual(x.evaluate(), "success")
+                x.run["conclusion"] = "success"
+                self.assertEqual(rc.preflight(x, 12, PLAN), HEAD)
+
+    def test_stale_votes_do_not_trap_preflight_or_restore_withdrawal(self):
+        x = Fixture()
+        x.row(target_sha=sha(99))
+        x.render()
+        self.assertEqual(x.evaluate(), "failure")
+        self.assertEqual(rc.preflight(x, 12, PLAN), HEAD)
+        x.posts.clear()
+        x.row()
+        x.row(NEON)
+        x.row(verdict="CHANGES", target_sha=sha(99))
+        x.render()
+        self.assertEqual(x.evaluate(), "failure")
+
+    def test_prose_or_passing_before_cannot_prove_regression(self):
+        for before, after in [("seen", "changed"), ("PASS old", "PASS new"),
+                              ("FAIL missing stock", "PASS missing stock"), ("FAIL", "PASS")]:
+            with self.subTest(before=before):
+                x = Fixture(24)
+                x.grouped(True)
+                x.records[-1]["fixes"][0].update(before=before, after=after)
+                x.render()
+                self.assertEqual(x.evaluate(), "failure")
+
+    def test_bound_failure_then_pass_required_for_each_finding(self):
+        for key, change in [("before", {"head": HEAD}), ("after", {"head": sha(3)}),
+                            ("before", {"result": "PASS"}), ("before", {"exit_code": 0}),
+                            ("after", {"exit_code": 1}), ("after", {"test": "other"}),
+                            ("after", {"evidence": digest(111)}), ("before", {"evidence": "short"}),
+                            ("after", None)]:
+            with self.subTest(key=key, change=change):
+                x = Fixture(24)
+                x.grouped(True)
+                proof = x.records[-1]["fixes"][0]["proof"]
+                if change is None:
+                    del proof[key]
+                else:
+                    proof[key].update(change)
+                x.render()
+                self.assertEqual(x.evaluate(), "failure")
+
+    def test_push_signal_rechecks_main_and_stacked_targets(self):
+        for branch in ("main", "playtest/a"):
+            with self.subTest(branch=branch):
+                x = self.approved()
+                x.pr["base"]["ref"] = branch
+                self.assertEqual(x.evaluate(), "success")
+                x.posts.clear()
+                x.tip = sha(40)
+                if branch == "main":
+                    x.default = x.tip
+                env = dict(ENV, GITHUB_EVENT_NAME="workflow_run", GITHUB_SHA=x.default)
+                x.event["workflow_run"] = dict(event="push", head_branch=branch, head_sha=x.tip)
+                self.assertEqual(x.evaluate(env), "failure")
+                x.posts.clear()
+                x.event["workflow_run"]["head_branch"] = "unrelated"
+                self.assertIsNone(x.evaluate(env))
+
+    def test_target_notification_is_unprivileged(self):
+        text = (ROOT / ".github/workflows/review-metadata.yml").read_text()
+        self.assertIn("  push:", text)
+        self.assertIn("permissions: {}", text)
+        self.assertNotIn("checkout", text)
+        self.assertNotIn("statuses: write", text)
+        consumer = (ROOT / WORKFLOW).read_text()
+        self.assertIn("github.event.workflow_run.event == 'push'", consumer)
+        self.assertNotIn("pull_request_target", consumer)
+
+    def test_multiple_open_heads_rechecked_once_per_target_push(self):
+        x = Fixture()
+        other = dict(x.pr, number=13, head=dict(sha=sha(30), repo=x.repo))
+        x.open.extend([other, dict(other, number=14, base=dict(x.pr["base"], ref="elsewhere"))])
+        x.event["workflow_run"] = dict(event="push", head_branch="main", head_sha=TARGET)
+
+        def get(path, data=None):
+            if path == "pulls/13":
+                return other
+            if path.startswith("issues/13/comments?") or path.startswith("commits/" + sha(30) + "/statuses?"):
+                return []
+            return x(path, data)
+
+        rc.consume(get, x.event, dict(ENV, GITHUB_EVENT_NAME="workflow_run"))
+        self.assertEqual([path for path, _ in x.posts], ["statuses/" + HEAD, "statuses/" + sha(30)])
+        self.assertTrue(all(row["state"] == "failure" for _, row in x.posts))
+
+    def test_unavailable_status_history_cannot_restore_approval(self):
+        x = self.approved()
+
+        def unavailable(path, data=None):
+            if "/statuses?" in path:
+                raise Blocked("Unavailable history")
+            return x(path, data)
+
+        rc.consume(unavailable, x.event, ENV)
+        self.assertEqual(x.posts[0][1]["state"], "failure")
