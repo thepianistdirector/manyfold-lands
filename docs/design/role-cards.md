@@ -10,9 +10,9 @@ Cut along the headings. These are prompts for the [paper session](../players/how
 
 ## Courier
 
-- Take 6 timber from West Yard to the Workshop.
+- Take 2 planks and 1 rope from the Workshop to the Bridgehead after the Fabricator weaves.
 - Check the next span before filling your cart again.
-- Deliver missing planks and rope to the Bridgehead so the Builder can use them.
+- When the Workshop needs timber, bring up to 6 from West Yard.
 
 ## Fabricator
 
