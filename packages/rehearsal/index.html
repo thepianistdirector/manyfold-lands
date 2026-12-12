@@ -50,6 +50,10 @@ footer{border-top:1px solid #caba96;margin-top:20px;padding:14px 0;font-size:14p
 #proposal{display:block;width:100%;max-width:640px;height:9em;font:14px/1.4 monospace}
 #priority{font:inherit;padding:8px;background:#fffaf0}
 #preview{font-weight:600}
+#segments{display:flex;gap:4px;margin:12px 0}
+#segments span{background:#22675b;flex:1;height:12px;border-radius:3px}
+#segments .closed{background:repeating-linear-gradient(135deg,#e9ecd4 0 4px,#8b4d30 4px 7px)}
+#playback button{max-width:100%}
 </style>
 <main>
 <header><div><small>Riverside Crossing · Local rehearsal</small><h1>Manyfold Lands</h1></div><span id="status" role="status">Connecting…</span></header>
@@ -78,13 +82,14 @@ footer{border-top:1px solid #caba96;margin-top:20px;padding:14px 0;font-size:14p
 <section id="history">
 <small>Private replay · on this device</small>
 <h2>What if the town chose differently?</h2>
-<p>After the charter, try the other route here. Each crew still needs six items. Starting a route resets only this replay.</p>
+<p id="prompt">After the charter, try the other route here. Each crew still needs six items. Starting a route resets only this replay.</p>
 <button id="branch" hidden>Try the other charter</button>
 <label>Open fork.json <input type="file" id="import" accept=".json"></label>
 <p id="history-note" role="status"></p>
 <div id="playback" hidden>
 <small id="origin"></small><h3 id="scenario"></h3>
 <button id="recorded">Restart recorded charter</button><button id="alternate">Restart alternate charter</button>
+<div id="segments" aria-hidden="true"></div>
 <div id="routes" aria-live="polite">
 <section><p id="inland"></p><button id="send-inland">Replay inland trip</button></section>
 <section><p id="coast"></p><button id="send-coast">Replay coastal trip</button></section>
@@ -105,6 +110,7 @@ footer{border-top:1px solid #caba96;margin-top:20px;padding:14px 0;font-size:14p
 <button id="recover" disabled>Undo plan</button>
 </section>
 <p>Save only what you want to share. A fork contains the two charter choices, rules version and replay trips.</p>
+<button id="book">Playable copy · HTML</button>
 <button id="save-chronicle">Chronicle · Markdown</button>
 <button id="save-fork">Resume file · JSON</button>
 <button id="save-routes">Compare routes · JSON</button>

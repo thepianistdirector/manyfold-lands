@@ -1,6 +1,7 @@
-import { branch, compare, pack, progress, readFork, trip } from "/archive.js";
-import { advise, review } from "/counsel.js";
+import { branch, compare, pack, progress, readFork, trip } from "../sim/src/archive.js";
+import { advise, review } from "../sim/src/counsel.js";
 
+const engine = document.currentScript.textContent;
 const byId = id => document.getElementById(id);
 const status = byId("history-note");
 
@@ -64,6 +65,11 @@ function show(fork) {
   const name = charter => charter === "port" ? "port" : "repaired bridge";
   byId("origin").textContent = "Record in this file · " + name(delta.recorded);
   byId("scenario").textContent = "Playing · " + name(fork.scenario);
+  byId("segments").replaceChildren(...Array.from({length:6},(_,i)=>{
+    const span=document.createElement("span");
+    if(fork.scenario==="port" && (i===2||i===3)) span.className="closed";
+    return span;
+  }));
   for (const to of ["inland", "coast"]) {
     const p = progress(fork, to);
     byId(to).textContent = p.name + " · " + p.delivered + " of 6 " + p.material + " · " + p.trips + (p.trips === 1 ? " trip" : " trips");
@@ -79,10 +85,6 @@ function show(fork) {
   status.textContent = "Private replay. No move here goes to the shared town.";
 }
 
-byId("branch").onclick = () => {
-  const archive = state.archive;
-  show(branch(archive, compare(archive).alternate));
-};
 let latestImport = 0;
 byId("import").onchange = async event => {
   const file = event.target.files[0];
@@ -104,10 +106,46 @@ byId("import").onchange = async event => {
 for (const choice of ["chronicle","routes","fork"]) {
   byId("save-" + choice).onclick = () => {
     const [[filename, content]] = Object.entries(pack(current, [choice]));
-    const link = document.createElement("a");
-    link.download = filename;
-    link.href = URL.createObjectURL(new Blob([content], { type:"text/plain;charset=utf-8" }));
-    link.click();
-    setTimeout(() => URL.revokeObjectURL(link.href), 1000);
+    save(filename,content,"text/plain");
   };
 }
+
+function save(filename,content,type) {
+    const link = document.createElement("a");
+    link.download = filename;
+    link.href = URL.createObjectURL(new Blob([content], { type:type+";charset=utf-8" }));
+    link.click();
+    setTimeout(() => URL.revokeObjectURL(link.href), 1000);
+}
+
+byId("book").onclick = () => {
+  // Only the strictly typed, rebuilt replay crosses the data boundary.
+  const data = JSON.stringify(readFork(current)).replaceAll("<", "\\u003c");
+  const close = "<" + "/script>";
+  const book = [
+    '<!doctype html><html lang="en"><meta charset="utf-8">',
+    '<meta name="viewport" content="width=device-width,initial-scale=1">',
+    '<meta http-equiv="Content-Security-Policy" content="default-src \'none\'; style-src \'unsafe-inline\'; script-src \'unsafe-inline\'; connect-src \'none\'; base-uri \'none\'; form-action \'none\'">',
+    '<title>Riverside · Playable chronicle</title>', REPLAY_STYLE,
+    '<main><small>Manyfold Lands · Offline chronicle</small><h1>Who gets the last cart?</h1>',
+    '<p>The river rose. One crew had four timber to fund the bridge or the port. You inherit the route. Can you supply both banks in three trips?</p>',
+    REPLAY_SHELL,
+    '<footer>Editable scenario · Rules v1 · AGPL-3.0 · github.com/thepianistdirector/manyfold-lands</footer></main>',
+    '<script type="application/json" id="public-fork">', data, close,
+    '<script>', engine, close, '</html>'
+  ];
+  save("riverside.html",book.join(""),"text/html");
+};
+
+if (byId("public-fork")) {
+  byId("branch").remove();
+  byId("prompt").textContent="Try the other charter, or continue the trips in this copy. Changes stay here until you download a new copy.";
+  try {
+    show(readFork(JSON.parse(byId("public-fork").textContent)));
+  } catch {
+    status.textContent = "Cannot read this copy. Open a valid fork.json to continue.";
+  }
+} else byId("branch").onclick = () => {
+  const archive = state.archive;
+  show(branch(archive, compare(archive).alternate));
+};

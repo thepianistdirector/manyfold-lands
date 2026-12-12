@@ -70,3 +70,9 @@ Try **Test a mistaken tax claim**. The adviser refuses the supplied explanation 
 You can paste another agent’s plan for review. Only the five versioned fields shown by the editor are accepted. The reviewer recomputes each trip and rejects unsupported explanations, incomplete orders and plans that delay your chosen crew. Six supplies per destination and the two charters are fixed assumptions.
 
 For a disconnected command, a callable module, a local HTTP API or a read-only MCP session, see [River operations](OPERATIONS.md).
+
+## Pass a playable copy to the next crew
+
+Choose **Playable copy · HTML** in your private replay. The resulting single file includes the local rules, adviser and the selected fork. It leaves out the shared server, player data and proposal editor contents. The recipient can try either charter, undo advice and download a new copy without an account or MCP. The export is editable and unsigned. Only open interactive files from a trusted source. Use the JSON option for data-only exchanges.
+
+Run `pnpm --filter @manyfold-lands/rehearsal portable` from the root. It starts a disposable host on port 3193, downloads the file, stops the host and loads the exact HTML bytes into an offline Chromium context. It checks the imported trip, both charter controls, adviser recovery, phone width and network silence. This does not test OS file associations or local file policies. The bundle step uses esbuild (MIT).

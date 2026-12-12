@@ -4,12 +4,19 @@
   "type": "module",
   "scripts": {
     "typecheck": "tsc -p tsconfig.json",
-    "build": "tsc -p tsconfig.json --noEmit false --outDir dist",
+    "build": "tsc -p tsconfig.json --noEmit false --outDir dist && node bundle.mjs",
     "test": "vitest run",
-    "council": "tsc -p tsconfig.json --noEmit false --outDir dist && node dist/rehearsal/server.js --council",
-    "start": "tsc -p tsconfig.json --noEmit false --outDir dist && node dist/rehearsal/server.js",
-    "browser": "tsc -p tsconfig.json --noEmit false --outDir dist && node browser.mjs"
+    "council": "pnpm build && node dist/rehearsal/server.js --council",
+    "start": "pnpm build && node dist/rehearsal/server.js",
+    "browser": "pnpm build && node browser.mjs",
+    "portable": "pnpm build && node portable.mjs"
   },
-  "dependencies": { "ws": "8.23.2" },
-  "devDependencies": { "@types/ws": "^8.18.1", "playwright-core": "1.66.0" }
+  "dependencies": {
+    "ws": "8.23.2"
+  },
+  "devDependencies": {
+    "@types/ws": "^8.18.1",
+    "esbuild": "0.28.2",
+    "playwright-core": "1.66.0"
+  }
 }
