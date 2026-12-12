@@ -33,7 +33,7 @@ function depot(timber: number, stone: number, planks: number, rope: number): Con
 export function createRiversideWorld(seed: number): RiversideWorld {
   const config = createDefaultSettlementConfig(seed);
   return {
-    seed, tick: 0, eventCounter: 0, config: { playerCap: config.maxPlayers },
+    seed: config.seed, tick: 0, eventCounter: 0, config: { playerCap: config.maxPlayers },
     depots: {
       westYard: depot(24, 24, 0, 0),
       workshop: depot(4, 0, 2, 0),
