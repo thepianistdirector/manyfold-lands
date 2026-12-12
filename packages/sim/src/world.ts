@@ -57,10 +57,29 @@ export interface Transfer {
   readonly amount: number;
 }
 
-type Refusal = "unknown_holder" | "same_holder" | "disconnected" | "unknown_material"
+type Refusal = "invalid_transfer" | "unknown_holder" | "same_holder" | "disconnected" | "unknown_material"
   | "invalid_amount" | "insufficient_stock" | "full";
 export type TransferResult = { ok: true; world: RiversideWorld }
   | { ok: false; reason: Refusal; world: RiversideWorld };
+
+// Untyped callers must supply data fields. Resolve and write through the same
+// stable string key, never a value that JavaScript can coerce into a key.
+function dataField(value: object, key: string) {
+  const field = Object.getOwnPropertyDescriptor(value, key);
+  return field !== undefined && Object.hasOwn(field, "value");
+}
+
+function endpoint(value: Holder): Holder | undefined {
+  if (!value || typeof value !== "object" || Array.isArray(value) || Reflect.ownKeys(value).length !== 1) return;
+  if ("player" in value && dataField(value, "player")) {
+    const player = value.player;
+    if (typeof player === "string") return { player };
+  }
+  if ("depot" in value && dataField(value, "depot")) {
+    const depot = value.depot;
+    if (typeof depot === "string") return { depot };
+  }
+}
 
 function find(world: RiversideWorld, holder: Holder): Container | Player | undefined {
   if ("player" in holder) {
@@ -80,15 +99,21 @@ function put(world: RiversideWorld, holder: Holder, stock: Stock): RiversideWorl
 }
 
 // One authorised move. The command layer must deduplicate retries before calling this primitive.
-export function transfer(world: RiversideWorld, { from, to, material, amount }: Transfer): TransferResult {
+export function transfer(world: RiversideWorld, command: Transfer): TransferResult {
   const refuse = (reason: Refusal): TransferResult => ({ ok: false, reason, world });
+  if (!command || typeof command !== "object" || Array.isArray(command) ||
+      Reflect.ownKeys(command).length !== 4 ||
+      !["from", "to", "material", "amount"].every(k => dataField(command, k))) return refuse("invalid_transfer");
+  const { material, amount } = command;
+  const from = endpoint(command.from);
+  const to = endpoint(command.to);
+  if (!from || !to) return refuse("unknown_holder");
   if (!Number.isSafeInteger(amount) || amount <= 0) return refuse("invalid_amount");
   if (!RESOURCE_TYPES.includes(material)) return refuse("unknown_material");
   const source = find(world, from);
   const target = find(world, to);
   if (!source || !target) return refuse("unknown_holder");
-  if ("player" in from && "player" in to && from.player === to.player ||
-      "depot" in from && "depot" in to && from.depot === to.depot) return refuse("same_holder");
+  if (source === target) return refuse("same_holder");
   if (("connected" in source && !source.connected) ||
       ("connected" in target && !target.connected)) return refuse("disconnected");
   if (source.stock[material] < amount) return refuse("insufficient_stock");
