@@ -15,6 +15,7 @@ const page = readFileSync("index.html");
 const scripts = new Map([
   ["/history.js", readFileSync("history.js")],
   ["/archive.js", readFileSync("dist/sim/src/archive.js")],
+  ["/counsel.js", readFileSync("dist/sim/src/counsel.js")],
   ["/crossing.js", readFileSync("dist/sim/src/crossing.js")]
 ]);
 const server = createServer((req, res) => {
