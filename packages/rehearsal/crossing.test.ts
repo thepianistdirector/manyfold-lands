@@ -1,0 +1,71 @@
+import { expect, it } from "vitest";
+import { begin, play, restore, type Shift } from "./river.js";
+import { council } from "./council.js";
+
+function step(s: Shift, action: string) {
+  const result = play(s, action);
+  if (typeof result === "string") throw Error(result);
+  return result;
+}
+
+function reconcile(s: Shift) {
+  for (const key of ["stone", "timber", "planks", "rope"] as const) {
+    const loose = [...Object.values(s.world.depots), ...Object.values(s.world.players)]
+      .reduce((n, c) => n + c.stock[key], 0);
+    const charter = s.crossing && key === "timber" ? 4 : 0;
+    const freight = s.crossing?.delivered[key] ?? 0;
+    // Independent of the route rules. Recount all recipe inputs and outputs from the log.
+    const mills = s.log.filter(x => x === "mill").length;
+    const rope = s.log.filter(x => x === "weave").length;
+    const expected = { timber: 28 - 2 * mills - rope, stone: 28, planks: 6 + 2 * mills, rope: 2 + 2 * rope };
+    expect(loose + s.fitted[key] + charter + freight).toBe(expected[key]);
+  }
+}
+
+it.each(["repair", "port"])("inherits the %s delivery, including a restart at the ford", choice => {
+  const before = council();
+  expect(before.spans).toBe(6);
+  expect(before.priority).toBe("granary");
+  expect(play(before, "inland")).toMatch(/charter/i);
+  let s = step(before, choice);
+  expect(s.crossing?.charter).toBe(choice);
+  reconcile(s);
+  expect(play(s, "repair")).toMatch(/funded/i);
+  s = step(s, "inland");
+  expect(s.crossing?.delivered.stone).toBe(choice === "repair" ? 6 : 3);
+  const saved = JSON.stringify(s.log);
+  expect(restore(saved)).toEqual(s);
+  s = restore(saved);
+  if (choice === "port") s = step(s, "inland");
+  expect(play(s, "inland")).toMatch(/complete/i);
+  s = step(s, "coast");
+  if (choice === "repair") s = step(s, "coast");
+  expect(s.crossing?.trips).toEqual(choice === "port" ? { inland: 2, coast: 1 } : { inland: 1, coast: 2 });
+  expect(s.crossing?.delivered).toEqual({ stone: 6, timber: 6, rope: 0, planks: 0 });
+  reconcile(s);
+  expect(restore(JSON.stringify(s.log))).toEqual(s);
+  expect(before).toEqual(council());
+});
+
+it("protects unpledged supplies and never debits a partial charter", () => {
+  expect(typeof play(begin(), "port")).toBe("string");
+  const s = council();
+  const empty = { timber: 0, stone: 0, planks: 0, rope: 0 };
+  const short = { ...s, world: { ...s.world, depots: { ...s.world.depots,
+    westYard: { stock: { ...empty, timber: 2 }, capacity: 6 },
+    workshop: { stock: { ...empty, timber: 1 }, capacity: 6 }
+  } } };
+  const copy = structuredClone(short);
+  expect(play(short, "port")).toMatch(/timber/i);
+  expect(short).toEqual(copy);
+});
+
+it("leaves private player loads out of the charter and both freight routes", () => {
+  const s = council();
+  const privateLoad = { ...s.world.players.cart!, id: "other", handle: "Hidden",
+    stock: { timber: 6, stone: 0, planks: 0, rope: 0 } };
+  const start = { ...s, world: { ...s.world, players: { ...s.world.players, other: privateLoad } } };
+  const result = ["port", "coast", "inland", "inland"].reduce(step, start);
+  expect(result.world.players.other).toBe(privateLoad);
+  expect(JSON.stringify(result.crossing)).not.toContain("Hidden");
+});
