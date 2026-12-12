@@ -73,7 +73,13 @@ try {
   await click(courier, "Load 1 rope");
   await courier.getByText("Need 1 rope at the Workshop.").waitFor();
   await act(maker, "Weave 2 rope");
+  // A peer's broadcast must not clear the explanation before the Courier sees it.
+  const notice = courier.locator("#notice");
+  assert.equal(await notice.textContent(), "Need 1 rope at the Workshop.");
+  assert.equal(await maker.locator("#notice").textContent(), "");
   await act(courier, "Load 2 planks");
+  assert.equal(await notice.textContent(), "");
+  console.log("A local refusal survived a peer update and cleared on the next local action.");
   await act(courier, "Load 1 rope");
   const loaded = await counts(courier);
   assert.deepEqual(loaded.slice(-4), [0,0,2,1]);

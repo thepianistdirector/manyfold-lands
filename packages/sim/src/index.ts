@@ -1,7 +1,7 @@
 export const ROLES = ["builder", "courier", "fabricator"] as const;
 export type Role = (typeof ROLES)[number];
 
-export const RESOURCE_TYPES = ["timber", "stone", "planks", "rope"] as const;
+export const RESOURCE_TYPES = Object.freeze(["timber", "stone", "planks", "rope"] as const);
 export type ResourceType = (typeof RESOURCE_TYPES)[number];
 
 export interface SettlementConfig {
