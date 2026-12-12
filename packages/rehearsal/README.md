@@ -53,6 +53,12 @@ A flood is coming. Deliver four timber to reinforce the bridge or build a port. 
 
 Only the shared cart and public depots supply these orders. Four timber stay in public works and the shipments remain accounted for at their destinations. This is a discrete handoff, with no simulated years or personal identities. Try a different file via SHIFT_FILE to compare the other charter.
 
+## Give the next crew a choice
+
+Once both banks have their six supplies, the second council can use **Keep the original pledge** to set four coastal timber aside for the granary or sawmill. **Fund the missing route** puts the same four timber into reopening the bridge or building the port instead. The coast keeps two loose timber in either case. A pledge reserves stock. It does not simulate a working building.
+
+Restart on the same file. The third crew must move six more stone to the bank that used to have the slower route. Press **Carry the next load**. With both routes funded, one trip finishes the order. Keeping the pledge takes two trips. On the scripted opening the yard now has four stone left. The private replay and portable files cover the first flood only. They never change this second decision.
+
 ## Replay the other charter
 
 Use the private replay below the town. Select **Try the other charter** after the four-timber delivery, then replay an inland trip. Switch back and try the same trip. A repaired bridge carries six stone in one trip. At the ford it takes two. The port gives the opposite advantage to the coast.

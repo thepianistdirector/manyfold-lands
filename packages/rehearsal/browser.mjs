@@ -162,6 +162,22 @@ try {
   await expectMove(move);
   console.log("Private fork: one bridge trip vs two by ford. Round trip, corrupt import and unchanged live save verified.");
   if (process.env.FORK_CAPTURE) await heirs.screenshot({ path:process.env.FORK_CAPTURE, fullPage:true });
+  await act(heirs,"Fund the missing route");
+  await stop(host);
+  host=await start();
+  const third=await browser.newPage();
+  third.setDefaultTimeout(5000);
+  await third.goto(url);
+  tabs.push(third);
+  await expectMove(move);
+  await third.getByText("Third generation · bridge").waitFor();
+  await act(third,"Carry the next load");
+  await heirs.getByText(/6 of 6 stone moved by bridge in 1 trip/).waitFor();
+  await third.getByRole("button",{name:"Carriers",exact:true}).click();
+  assert.equal(await third.getByRole("button",{name:"Carry the next load"}).isDisabled(),true);
+  await third.getByText("Shipment complete").waitFor();
+  assert.equal((await counts(third))[1],4);
+  console.log("After a second handoff, a fresh simulated crew crossed the reopened bridge in one trip.");
 } finally {
   if (host) await stop(host);
   await browser.close();

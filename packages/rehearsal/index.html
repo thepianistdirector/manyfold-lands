@@ -81,7 +81,7 @@ footer{border-top:1px solid #caba96;margin-top:20px;padding:14px 0;font-size:14p
 <section id="history">
 <small>Private replay · on this device</small>
 <h2>What if the town chose differently?</h2>
-<p id="prompt">After the charter, try the other route here. Each crew still needs six items. Starting a route resets only this replay.</p>
+<p id="prompt">Replay the first flood and its two orders. Later council decisions stay in the town. Each crew still needs six items. Starting a route resets only this replay.</p>
 <button id="branch" hidden>Try the other charter</button>
 <label>Open fork.json <input type="file" id="import" accept=".json"></label>
 <p id="history-note" role="status"></p>
@@ -173,7 +173,7 @@ function landscape(done, started, load) {
   house(94,76,"#bc633a");house(112,214,"#c88042"); house(548,121,"#c8873e");
   for (let i=0;i<6;i++) {
     const x=221+i*36,y=153-i*2;
-    if (state.crossing?.charter==="port" && (i===2 || i===3)) continue;
+    if (state.crossing?.charter==="port" && state.crossing.succession?.allocation!=="bridge" && (i===2 || i===3)) continue;
     if(i<done || (started && i===done)) {
       box(x,y-12,36,34,"#664033");
       for(let j=0;j<(i<done?6:3);j++) box(x+6*j,y-16,5,32,j%2?"#e5ac61":"#ffcf86");
@@ -183,7 +183,7 @@ function landscape(done, started, load) {
       ctx.font="bold 14px system-ui";ctx.textAlign="center";ctx.fillStyle=i===done?"#413723":"white";ctx.fillText(i+1,x+17,y+5);
     }
   }
-  if (state.crossing?.charter === "port") {
+  if (state.crossing?.charter === "port" || state.crossing?.succession?.allocation==="port") {
     for (let i=0;i<12;i++) oval(192+i*18,207+Math.sin(i)*5,8,4,"#e6cf9b");
     for(let i=0;i<12;i++) box(150+i*6,238,5,20,"#8b4d30");
     shape("#603d28",[205,232,260,232,248,245,216,245]);
@@ -211,7 +211,9 @@ const cues={
   Fabricator:"At the Workshop, spend 1 timber for 2 rope or 2 timber for 2 planks. Leave timber for the next job.",
   Successor:"What should the next crew save timber for? Leave a recommendation. No supplies will be spent.",
   Council:"The next flood will cut the road. Deliver 4 timber to keep the bridge open or give coastal crews a port. Only one project can be funded.",
-  Heirs:"A new crew needs 6 stone inland and 6 timber at the coast. Choose which delivery goes first."
+  Heirs:"A new crew needs 6 stone inland and 6 timber at the coast. Choose which delivery goes first.",
+  Stewards:"Decide where to put four timber.",
+  Carriers:"Deliver six stone to the bank that had the slower route."
 };
 function button(label, fn) {
   const b=document.createElement("button");
@@ -222,7 +224,7 @@ function controls() {
   nav.replaceChildren();
   for(const key of Object.keys(state.jobs)) {
     if (state.spans===6 ? key!==role : !["Builder","Courier","Fabricator"].includes(key)) continue;
-    const b=button(key,()=>{role=key; el("notice").textContent=""; controls(); nav.querySelector('[aria-pressed=true]').focus()});
+    const b=button(key,()=>{if(role===key) return; role=key; el("notice").textContent=""; controls(); nav.querySelector('[aria-pressed=true]').focus()});
     b.setAttribute("aria-pressed",String(key===role));nav.append(b);
   }
   el("cue").textContent = (state.priority ? "The next crew chose a "+state.priority+". " : "") +
@@ -241,7 +243,9 @@ function controls() {
   }
 }
 function update(s) {
-  const nextRole = s.crossing ? "Heirs" : s.priority ? "Council" : s.spans===6 ? "Successor" : role;
+  const arrived=s.crossing?.delivered;
+  const nextRole = s.crossing?.succession ? "Carriers" :
+    arrived?.timber===6 && arrived.stone===6 ? "Stewards" : s.crossing ? "Heirs" : s.priority ? "Council" : s.spans===6 ? "Successor" : role;
   const redraw=!state || nextRole!==role;
   state=s;
   el("branch").hidden=!s.archive;
@@ -257,14 +261,26 @@ function update(s) {
   el("progress").textContent=s.spans===6?"Crossing open · 6 of 6":s.spans+" of 6 spans built";
   el("need").textContent=s.spans===6?"Leave a plan for the next crew.":"Still to fit · "+items.map(([k,n])=>n+" "+k).join(" · ");
   if (s.priority) el("need").textContent="One public charter · 4 timber";
-  if (s.crossing) {
+  if (s.crossing?.succession) {
+    const leg=s.crossing.succession;
+    document.querySelector("aside h2").textContent=leg.stone===6 ? "Shipment complete" : "The third crew";
+    el("progress").textContent="Third generation · "+leg.route;
+    el("need").textContent="4 timber for the "+leg.allocation+" · 2 timber left at the coast · 6 stone inland";
+    el("cue").textContent=cues.Carriers+" "+leg.stone+" of 6 stone moved by "+leg.route+" in "+leg.trips+
+      (leg.trips===1?" trip.":" trips.");
+    el("actions").firstElementChild.disabled=leg.stone===6;
+  } else if (s.crossing) {
     const {charter, delivered:d, trips:t} = s.crossing;
     el("progress").textContent=charter==="port" ? "A generation later · Port charter" : "A generation later · Bridge charter";
     el("need").textContent=(charter==="port" ? "Ford" : "Bridge")+" · "+d.stone+" of 6 stone  /  "+
       (charter==="port" ? "Port" : "Footpath")+" · "+d.timber+" of 6 timber";
-    for(const b of el("actions").children) b.disabled=(b.dataset.action==="inland" ? d.stone : d.timber)===6;
+    if(role==="Heirs") for(const b of el("actions").children) b.disabled=(b.dataset.action==="inland" ? d.stone : d.timber)===6;
     const complete=d.stone+d.timber===12;
-    el("cue").textContent=(complete?"Both crews supplied. ":cues.Heirs+" ")+
+    const project=charter==="port" ? "reopen the bridge" : "build a port";
+    const choice="Use 4 of the 6 delivered timber for the "+s.priority+" or "+project+
+      ". Funding the route saves the third crew a trip. ";
+    if(complete) document.querySelector("aside h2").textContent="Your turn to decide";
+    el("cue").textContent=(complete?choice:cues.Heirs+" ")+
       t.inland+" inland trip"+(t.inland===1?"":"s")+" · "+t.coast+" coastal trip"+(t.coast===1?"":"s");
   }
   el("stores").replaceChildren();
