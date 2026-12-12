@@ -44,3 +44,11 @@ This is one trusted local rehearsal. The server serialises moves by revision and
 Jobs are stations that anyone can use. Closing the tab leaves the communal cart in place. There is no identity rejoin or timed reclaim. To keep this finite exercise recoverable, the Workshop stops producing each output once enough exists for all six spans. These are rehearsal choices. The production quests still require their own acceptance evidence.
 
 Dependencies added for this experiment are ws (MIT), @types/ws (MIT) and playwright-core (Apache-2.0). Artwork is drawn on Canvas in this package.
+
+## Who gets the last public works cart?
+
+For a short start, run `pnpm --filter @manyfold-lands/rehearsal council`. It replays the same 54 moves through the simulation, then uses its own council-v1.json for subsequent saves. The full start also reaches this choice. The granary or sawmill recommendation still costs nothing.
+
+A flood is coming. Deliver four timber to reinforce the bridge or build a port. This sets the town’s maintenance priority for the next generation. Close the tab, restart the same command and let a new crew decide who gets supplies first. The inland crew needs six stone and the coastal crew needs six timber. The bridge and port carry six per journey. The ford and footpath carry three. The neglected bank always needs a second trip.
+
+Only the shared cart and public depots supply these orders. Four timber stay in public works and the shipments remain accounted for at their destinations. This is a discrete handoff, with no simulated years or personal identities. Try a different file via SHIFT_FILE to compare the other charter.

@@ -1,3 +1,4 @@
+import { cross, type Crossing } from "../sim/src/crossing.js";
 import { createRiversideWorld, transfer, RESOURCE_TYPES, type RiversideWorld, type Stock } from "../sim/src/index.js";
 
 export const jobs = {
@@ -5,7 +6,9 @@ export const jobs = {
   Courier: { planks: "Load 2 planks", rope: "Load 1 rope", stone: "Load 4 stone",
     timber: "Load 4 timber", unload: "Deliver cart" },
   Fabricator: { weave: "Weave 2 rope", mill: "Mill 2 planks" },
-  Successor: { granary: "Save for a granary", sawmill: "Save for a sawmill" }
+  Successor: { granary: "Save for a granary", sawmill: "Save for a sawmill" },
+  Council: { repair: "Reinforce the bridge", port: "Build the port" },
+  Heirs: { inland: "Haul stone inland", coast: "Send timber to the coast" }
 };
 
 export interface Shift {
@@ -17,6 +20,7 @@ export interface Shift {
   last: string;
   priority?: string;
   partial?: boolean;
+  crossing?: Crossing;
 }
 
 const empty = { timber: 0, stone: 0, planks: 0, rope: 0 };
@@ -44,7 +48,10 @@ export function play(s: Shift, action: string): Shift | string {
     if (!s.priority && Object.hasOwn(jobs.Successor, action)) {
       return { ...next("The next crew favours a " + action + "."), priority: action };
     }
-    return "The crossing is open. Leave the remaining supplies for the next crew.";
+    if (!s.priority) return "The crossing is open. Choose a priority before funding a charter.";
+    const result = cross(world, s.crossing, action);
+    if (typeof result === "string") return result;
+    return { ...next(result.message), world: result.world, crossing: result.crossing };
   }
   if (action === "fit") {
     const stock = { ...bridgehead.stock };

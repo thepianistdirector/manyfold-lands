@@ -97,6 +97,23 @@ try {
   await builder.setViewportSize({width:390,height:844});
   assert(await builder.evaluate(() => document.documentElement.scrollWidth <= innerWidth));
   console.log("Simulated clients:",move,"saved moves, 6 spans, 10 timber, 16 stone, granary choice after reload.");
+  await act(builder, "Build the port");
+  await stop(host);
+  host = await start();
+  const heirs = await browser.newPage();
+  heirs.setDefaultTimeout(5000);
+  await heirs.goto(url);
+  tabs.push(heirs);
+  await expectMove(move);
+  await heirs.getByText("A generation later · Port charter").waitFor();
+  await act(heirs, "Haul stone inland");
+  await maker.getByText(/3 of 6 stone/).waitFor();
+  await act(heirs, "Haul stone inland");
+  await act(heirs, "Send timber to the coast");
+  await courier.getByText(/2 inland trips · 1 coastal trip$/).waitFor();
+  assert.deepEqual(await counts(heirs), [0,10,0,0,0,0,0,0,0,0,0,0,0,0,0,0]);
+  console.log("Fresh simulated crew after restart: port, two ford trips, one coastal trip.");
+  if (process.env.HEIRS_CAPTURE) await heirs.screenshot({ path: process.env.HEIRS_CAPTURE, fullPage:true });
 } finally {
   if (host) await stop(host);
   await browser.close();

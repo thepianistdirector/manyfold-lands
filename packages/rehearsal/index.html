@@ -21,6 +21,7 @@ aside{background:#fffaf0;padding:20px;border:1px solid #d4c79f;border-radius:12p
 nav{margin:12px 0;flex-wrap:wrap}
 button{background:#f3ead1;color:#1c4238;font:bold 15px system-ui;padding:10px;cursor:pointer;
  border:1px solid #b6a980;border-radius:7px;min-height:46px;flex:1;box-shadow:0 2px #cab88d}
+button:disabled{opacity:.65;cursor:default}
 button:hover{filter:brightness(.94)}
 button:active{transform:translateY(2px);box-shadow:none}
 button:focus-visible{outline:3px solid #ae401d;outline-offset:3px}
@@ -118,6 +119,7 @@ function landscape(done, started, load) {
   house(94,76,"#bc633a");house(112,214,"#c88042"); house(548,121,"#c8873e");
   for (let i=0;i<6;i++) {
     const x=221+i*36,y=153-i*2;
+    if (state.crossing?.charter==="port" && (i===2 || i===3)) continue;
     if(i<done || (started && i===done)) {
       box(x,y-12,36,34,"#664033");
       for(let j=0;j<(i<done?6:3);j++) box(x+6*j,y-16,5,32,j%2?"#e5ac61":"#ffcf86");
@@ -125,6 +127,16 @@ function landscape(done, started, load) {
     } else {
       oval(x+17,y,14,13,i===done?"#ffda85":"#266e71");
       ctx.font="bold 14px system-ui";ctx.textAlign="center";ctx.fillStyle=i===done?"#413723":"white";ctx.fillText(i+1,x+17,y+5);
+    }
+  }
+  if (state.crossing?.charter === "port") {
+    for (let i=0;i<12;i++) oval(192+i*18,207+Math.sin(i)*5,8,4,"#e6cf9b");
+    for(let i=0;i<12;i++) box(150+i*6,238,5,20,"#8b4d30");
+    shape("#603d28",[205,232,260,232,248,245,216,245]);
+    shape("#fff4ce",[230,196,253,229,230,229]);
+    ctx.textAlign="center"; ctx.font="bold 14px system-ui";ctx.fillStyle="#fff";
+    for (const [x,y,label] of [[291,208,"Ford"],[233,266,"Port"]]) {
+      oval(x,y,32,12,"#213f36");ctx.fillStyle="#fff4ce";ctx.fillText(label,x,y+4);
     }
   }
   const cx=load ? 211 : 155, cy=load ? 124 : 104;
@@ -143,7 +155,9 @@ const cues={
   Courier:"Pack up to six items. Deliver timber to the Workshop and everything else to the Bridgehead.",
   Builder:"Fit the pieces at the Bridgehead. Ask the Courier for the gap between the next span and the bank.",
   Fabricator:"At the Workshop, spend 1 timber for 2 rope or 2 timber for 2 planks. Leave timber for the next job.",
-  Successor:"What should the next crew save timber for? Leave a recommendation. No supplies will be spent."
+  Successor:"What should the next crew save timber for? Leave a recommendation. No supplies will be spent.",
+  Council:"The next flood will cut the road. Deliver 4 timber to keep the bridge open or give coastal crews a port. Only one project can be funded.",
+  Heirs:"A new crew needs 6 stone inland and 6 timber at the coast. Choose which delivery goes first."
 };
 function button(label, fn) {
   const b=document.createElement("button");
@@ -153,25 +167,30 @@ function controls() {
   const nav=document.querySelector("nav");
   nav.replaceChildren();
   for(const key of Object.keys(state.jobs)) {
-    if((key==="Successor") !== (state.spans===6)) continue;
+    if (state.spans===6 ? key!==role : !["Builder","Courier","Fabricator"].includes(key)) continue;
     const b=button(key,()=>{role=key; el("notice").textContent=""; controls(); nav.querySelector('[aria-pressed=true]').focus()});
     b.setAttribute("aria-pressed",String(key===role));nav.append(b);
   }
-  el("cue").textContent=state.priority ? "The next crew chose a "+state.priority+". The old cart is still here." : cues[role]+reminder;
+  el("cue").textContent = (state.priority ? "The next crew chose a "+state.priority+". " : "") +
+    cues[role] + (state.spans===6 ? "" : reminder);
   el("actions").replaceChildren();
-  if(state.priority) return;
+  document.querySelector("aside h2").textContent = role==="Council" ? "One load to spare" :
+    role==="Heirs" ? "Your inheritance" : "Choose your job";
   for(const [action,label] of Object.entries(state.jobs[role])) {
-    el("actions").append(button(label,()=>{
+    const control=button(label,()=>{
       if(pending || socket.readyState!==1) return;
       pending=true;el("notice").textContent="";
       socket.send(JSON.stringify({action,role,revision:state.revision}));
-    }));
+    });
+    control.dataset.action=action;
+    el("actions").append(control);
   }
 }
 function update(s) {
-  const redraw=!state || s.spans===6 && role!=="Successor" || state.priority!==s.priority;
+  const nextRole = s.crossing ? "Heirs" : s.priority ? "Council" : s.spans===6 ? "Successor" : role;
+  const redraw=!state || nextRole!==role;
   state=s;
-  if(s.spans===6) role="Successor";
+  role=nextRole;
   if(redraw) controls();
   el("notice").textContent="";
   const items=Object.entries(s.need).filter(([,n])=>n);
@@ -182,6 +201,17 @@ function update(s) {
   el("last").textContent=s.last;
   el("progress").textContent=s.spans===6?"Crossing open · 6 of 6":s.spans+" of 6 spans built";
   el("need").textContent=s.spans===6?"Leave a plan for the next crew.":"Still to fit · "+items.map(([k,n])=>n+" "+k).join(" · ");
+  if (s.priority) el("need").textContent="One public charter · 4 timber";
+  if (s.crossing) {
+    const {charter, delivered:d, trips:t} = s.crossing;
+    el("progress").textContent=charter==="port" ? "A generation later · Port charter" : "A generation later · Bridge charter";
+    el("need").textContent=(charter==="port" ? "Ford" : "Bridge")+" · "+d.stone+" of 6 stone  /  "+
+      (charter==="port" ? "Port" : "Footpath")+" · "+d.timber+" of 6 timber";
+    for(const b of el("actions").children) b.disabled=(b.dataset.action==="inland" ? d.stone : d.timber)===6;
+    const complete=d.stone+d.timber===12;
+    el("cue").textContent=(complete?"Both crews supplied. ":cues.Heirs+" ")+
+      t.inland+" inland trip"+(t.inland===1?"":"s")+" · "+t.coast+" coastal trip"+(t.coast===1?"":"s");
+  }
   el("stores").replaceChildren();
   for(const [id,label] of [["yard","West Yard"],["shop","Workshop"],["bank","Bridgehead"],["cart","Cart"]]){
     const tr=el("stores").insertRow();

@@ -1,3 +1,4 @@
+import { council } from "./council.js";
 import { createServer } from "node:http";
 import { existsSync, readFileSync, renameSync, writeFileSync } from "node:fs";
 import { WebSocketServer, WebSocket } from "ws";
@@ -5,8 +6,9 @@ import { begin, jobs, play, restore } from "./river.js";
 
 const port = Number(process.env.PORT ?? 3000);
 const origin = process.env.PREVIEW_ORIGIN ?? "http://127.0.0.1:" + port;
-const file = process.env.SHIFT_FILE ?? "shift-v1.json";
-let shift = existsSync(file) ? restore(readFileSync(file, "utf8")) : begin();
+const late = process.argv.includes("--council");
+const file = process.env.SHIFT_FILE ?? (late ? "council-v1.json" : "shift-v1.json");
+let shift = existsSync(file) ? restore(readFileSync(file, "utf8")) : late ? council() : begin();
 const page = readFileSync("index.html");
 const server = createServer((req, res) => {
   if (req.url !== "/") return res.writeHead(404).end();
@@ -17,7 +19,7 @@ const room = new WebSocketServer({ server, maxPayload: 1024, path: "/",
   verifyClient: (info: { origin: string }) => info.origin === origin });
 function view() {
   const { world, need, last, spans, priority, log } = shift;
-  return JSON.stringify({ jobs, need, last, spans, priority, partial: shift.partial, revision: log.length,
+  return JSON.stringify({ jobs, need, last, spans, priority, partial: shift.partial, crossing: shift.crossing, revision: log.length,
     cart: world.players.cart!.stock, yard: world.depots.westYard.stock,
     shop: world.depots.workshop.stock, bank: world.depots.bridgehead.stock });
 }
