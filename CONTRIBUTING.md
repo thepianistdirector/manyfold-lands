@@ -19,6 +19,12 @@ If you are contributing via Tanduna with a coding agent, also read the [Tanduna 
 
 **Saved-task contract precedence:** For any saved Tanduna task in [`TASKS.md`](TASKS.md) / [`task-contracts.json`](task-contracts.json), that task's specified base commit SHA, permitted model/effort pair, and pinned skill versions govern execution until a maintainer publishes a rebound revision. Do not silently substitute `HEAD`, another model, or lower effort; if prerequisites have landed since the saved commit, request a rebound revision first. Missing required skills, a non-permitted model, unresolved evidence, or failed checks cannot be converted into a passing contribution by self-reporting success.
 
+## Current OpenAI work
+
+Use the exact model ID `gpt-6.3-astra` at high effort or higher for current OpenAI work. Keep original model names on historical evidence. A saved brief keeps its pinned requirements until a maintainer publishes a new revision. Never infer a model or effort from a family name.
+
+The [registry](.github/review-models.json) maps models to providers. Run `python3 scripts/check-review-models.py` to check its keys and family assignments. Approval requires independent evidence on the exact reviewed head. A different model from the author's provider cannot supply cross-family approval. A registry check alone cannot establish authorship, effort or approval.
+
 ## Pull Request Workflow
 
 1. **Branch from the right base:** For saved Tanduna tasks, branch from the exact base SHA named in the accepted brief (requesting a maintainer rebind if prerequisites changed). For standalone GitHub issues without a pinned base SHA, branch off current `main`. Keep one logical task per PR (ideally under ~600 changed lines).
