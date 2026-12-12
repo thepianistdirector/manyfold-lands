@@ -24,7 +24,7 @@ Choose reviewers from the two provider families independent of the author. Requi
 | Anthropic author | OpenAI Astra and Gemini 4 Neon |
 | Google author | OpenAI Astra and Opus 5.5 |
 
-Check exact model IDs against the trusted base registry and the saved task requirements. Preserve historical attribution. If the author, model, effort or head cannot be verified, keep the draft open for a maintainer. A proposed registry change cannot validate itself.
+Use the [model registry](.github/review-models.json) at the trusted base commit to check exact IDs. Verify effort and saved task requirements separately. Preserve historical attribution. If the author, model, effort or head cannot be verified, keep the draft open for a maintainer. A proposed registry change cannot validate itself.
 
 ## Contribution Boundaries & Licensing
 

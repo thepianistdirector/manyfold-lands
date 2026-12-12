@@ -31,7 +31,7 @@ The following exercises are proposed follow-ups. They use the published demos as
 
 **Exclude** production identity recovery, bridge repairs, new art and changes to any Q1 acceptance gate. The rehearsal has no timed reclaim or competing builder ownership.
 
-**Verify** with `pnpm --filter @manyfold-lands/rehearsal browser` and the [manual walkthrough](https://github.com/thepianistdirector/manyfold-lands/blob/f83b8402300db8bdd713099786432c296711fc3c/packages/rehearsal/README.md). Report unmet observations separately.
+**Verify** with `pnpm --filter @manyfold-lands/rehearsal browser` and the [manual walkthrough](https://github.com/thepianistdirector/manyfold-lands/blob/7ee1ef0d1e65d6119f458bdf19c2203b1315083a/packages/rehearsal/README.md). Report unmet observations separately.
 
 ### Q2 · Give two groups the same flood
 
@@ -45,7 +45,7 @@ The following exercises are proposed follow-ups. They use the published demos as
 
 ### Q3 · Change the adviser without losing the player's work
 
-**Start** with a valid fork.json from either town. Use the [operation guide](https://github.com/thepianistdirector/manyfold-lands/blob/f83b8402300db8bdd713099786432c296711fc3c/packages/rehearsal/OPERATIONS.md) to move one load manually and compare a local plan with a second client's proposal.
+**Start** with a valid fork.json from either town. Use the [operation guide](https://github.com/thepianistdirector/manyfold-lands/blob/7ee1ef0d1e65d6119f458bdf19c2203b1315083a/packages/rehearsal/OPERATIONS.md) to move one load manually and compare a local plan with a second client's proposal.
 
 **Check** identical public inputs through callable functions, CLI, local HTTP API and MCP. Require the same eight results and equivalent refusals. Change a trip and submit the old suggestion to proposal.review. Keep the manual change, reject the stale plan and replan disconnected. Only the player can accept an edit to a private copy.
 

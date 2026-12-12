@@ -148,8 +148,8 @@ Proposed additional prerequisites — ML-Q73, ML-Q72. The live command route nee
 
 Requires ML-Q76, ML-Q75, ML-Q78. M · 600 lines. Replaces ML-Q31.
 
-- **Start** — Drop a loaded Courier just before the grace period ends.
-- **Check** — Reconnect before expiry, run past the old timer and verify the load once. Reject an expired token.
+- **Start** — Disconnect a loaded Courier at time zero to start the grace period. Keep the server running and advance the clock to just before expiry.
+- **Check** — Reconnect with the same token. Advance past the original deadline and verify the Courier still holds the load exactly once. In a separate run, reject an expired token.
 - **Scope** — `packages/server/src/`, `packages/server/test/`
 - **Exclude** — Recovery of identity across restarts. Also exclude `LICENSE`, `.github/workflows/`, `tanduna/`.
 - **Verify** — `pnpm install --frozen-lockfile && pnpm --filter @manyfold-lands/server typecheck && pnpm --filter @manyfold-lands/server test`
