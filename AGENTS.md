@@ -33,6 +33,7 @@ Always read and apply [`.agents/skills/manyfold-lands-validation/SKILL.md`](.age
 
 ## Working Contract & Hygiene
 
+- Before launching any audit, run [the owner receipt preflight](docs/review-bound.md) from the trusted default branch with `python3 -I scripts/review_bound.py preflight` and the exact PR, models and efforts. Stop if the consumer, supported identities or verified receipt path is missing or stale. Recheck after any head or base change.
 - One scoped task per branch, worktree, and PR. Keep diffs small and reviewable.
 - Write a failing acceptance test or check first (`red -> green`) before implementing a change.
 - Run heavy commands (builds, test suites, browser automation) in GitHub Actions (`ubuntu-latest`) or on a Linux build box—never stack heavy builds on a developer laptop.
