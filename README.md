@@ -2,6 +2,8 @@
 
 **Your friends have enough stone for the next pier. Who will bring the rope?** In Manyfold Lands, a Builder, a Courier and a Fabricator share one riverside settlement. The plan is a free, cooperative browser game where the next group inherits what you built and what you left in storage.
 
+**Play a local draft** · [First cart · PR #26](https://github.com/thepianistdirector/manyfold-lands/pull/26) lets you share a cart across browser tabs, build all six spans and return after a restart. [Run the rehearsal](#play-the-draft). Everyone can use every job. There are no private accounts or individual reconnects.
+
 **Today on main** · Try the [paper session](docs/work/W1-T1/acceptance.md) or [run the checks](#how-to-run). There is no playable browser client, running game server or release here yet. The TypeScript workspace checks settlement defaults, a capacity rule and role prompts.
 
 **Start contributing** · Try to overfill a six-item load in [ML-Q65](https://tanduna.com/projects/manyfold-lands/quests/tsk_70a6623316e74bec6f70db1496db0ad2), or explain a missing role in [ML-Q69](https://tanduna.com/projects/manyfold-lands/quests/tsk_a42bffe8f67bcd0067173975536fb85e). Check the claim and [contribution rules](CONTRIBUTING.md) first.
@@ -24,9 +26,22 @@ Try again. Mill twice before anyone weaves. All four Workshop timber are gone, s
 
 The [design](docs/design/riverside-first-session.md) fixes the recipes and costs. This alternate opening is a paper exercise. The [recorded turns](docs/work/W1-T1/acceptance.md) follow a different route and include a disconnect.
 
+## Play the draft
+
+In a fresh folder with Git, Node.js 22 or newer and pnpm 12.15.0, run the following. This checks out the experimental branch. The [tested revision and walkthrough](https://github.com/thepianistdirector/manyfold-lands/blob/898e71d51c8e3e2e65b5a5c2f811ead357eee041/packages/rehearsal/README.md) include a separate browser check.
+
+```sh
+git clone --single-branch --branch playtest/first-cart https://github.com/thepianistdirector/manyfold-lands.git first-cart
+cd first-cart
+pnpm install --frozen-lockfile
+pnpm --filter @manyfold-lands/rehearsal start
+```
+
+Open <http://127.0.0.1:3000/> in three tabs on this computer. Choose one job per tab. Fit the first span, weave once, load two planks and one rope, deliver and fit again. Stop with Ctrl+C. Restart in the same directory to recover the shared cart. Three automated Chromium tabs completed this route and the rest of the bridge. We have no observations from human players.
+
 ## How to run
 
-Use Node.js 22 or newer and pnpm 12.15.0. From a shell with Git installed, run the following once.
+For the baseline on main, use Node.js 22 or newer and pnpm 12.15.0. From a shell with Git installed, run the following once.
 
 ```sh
 git clone https://github.com/thepianistdirector/manyfold-lands.git
@@ -34,10 +49,9 @@ cd manyfold-lands
 pnpm install --frozen-lockfile
 pnpm typecheck
 pnpm test
-node scripts/check-quarter.mjs
 ```
 
-Expect the simulation, server and client packages to pass, then a report covering six waves and 37 linked briefs. These commands exit after checking the workspace. There is no `pnpm dev` command yet.
+Expect the simulation, server and client packages to pass. On a checkout containing the new field guide, run `node scripts/check-quarter.mjs` to verify all 37 linked briefs. These commands exit after checking the workspace. There is no `pnpm dev` command yet.
 
 ## Where the crossing leads
 
