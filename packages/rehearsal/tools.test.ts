@@ -99,3 +99,14 @@ it("keeps validation and discovery intact when a caller tries to edit a schema",
     if (changed) schema.required.pop();
   }
 });
+
+it("validates a callable client's archive version exactly once", () => {
+  let reads = 0;
+  const input = {
+    get schema() { return ++reads === 1 ? "crossing/1" : "crossing/2"; },
+    recorded: "port"
+  };
+  expect(invoke("archive.inspect", { archive: input })).toEqual(archive);
+  expect(reads).toBe(1);
+  expect(() => invoke("archive.inspect", { archive: input })).toThrow("Unsupported crossing rules.");
+});
