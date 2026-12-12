@@ -1,5 +1,7 @@
 name: Review metadata
 on:
+  push:
+    branches: ['**']
   pull_request:
     types: [edited]
 permissions: {}
@@ -7,4 +9,4 @@ jobs:
   notify:
     runs-on: ubuntu-latest
     steps:
-      - run: echo 'Pull request metadata changed'
+      - run: echo 'Recheck current review bindings'

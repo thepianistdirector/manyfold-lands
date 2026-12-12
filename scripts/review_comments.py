@@ -8,7 +8,7 @@ from urllib.parse import quote
 
 from review_bound import (ASTRA, NEON, OPUS, REPO, ROOT, WORKFLOW, FILES, RUN_URL,
                           commit, common, correction, decode, default_branch, evidence_id,
-                          family, identity, number, require)
+                          family, fields, identity, number, require)
 
 ARCHIVE = ".github/grouped-reviews.json"
 MARKER = "<!-- review-bound v1 -->"
@@ -30,7 +30,8 @@ def sha256(text):
 def pages(get, path):
     page = 1
     while True:
-        items = get(f"{path}&per_page=100&page={page}")
+        separator = "&" if "?" in path else "?"
+        items = get(f"{path}{separator}per_page=100&page={page}")
         require(type(items) is list)
         yield from items
         if len(items) < 100:
@@ -97,17 +98,30 @@ def findings(row):
     return set(ids)
 
 
-def check_fixes(fixes, needed):
+def check_fixes(fixes, needed, pin, seen):
     require(type(fixes) is list and fixes and needed)
     for fix in fixes:
         require(fix["id"] in needed)
         needed.remove(fix["id"])
         for key in ("finding", "correction", "test", "before", "after"):
             require(type(fix[key]) is str and fix[key].strip())
-        before, after = fix["before"].strip(), fix["after"].strip()
-        require(before != after and all(value.upper() not in ("UNVERIFIED", "UNKNOWN", "N/A", "PENDING")
-                                        for value in (before, after)))
-        require(not after.upper().startswith(("FAIL", "UNVERIFIED", "ERROR")))
+        proof = fix["proof"]
+        fields(proof, "before after")
+        observations = set()
+        for key, revision, outcome, code in (("before", "reviewed", "FAIL", 1),
+                                              ("after", "candidate", "PASS", 0)):
+            record = proof[key]
+            fields(record, "head test result exit_code evidence")
+            require(record["head"] == pin[revision] and record["test"] == fix["test"])
+            require(record["result"] == outcome and type(record["exit_code"]) is int
+                    and record["exit_code"] == code)
+            evidence_id(record["evidence"], seen)
+            label, _, observation = fix[key].strip().partition(" ")
+            detail = observation.strip().upper()
+            require(label == outcome and detail and detail not in ("UNKNOWN", "N/A", "PENDING"))
+            require(not detail.startswith(("UNVERIFIED", "FAIL", "PASS", "ERROR")))
+            observations.add(detail)
+        require(len(observations) == 2, "Need distinct failing and passing observations")
     require(not needed, "Unresolved findings")
 
 
@@ -185,21 +199,24 @@ def historical(get, pr, bound, rows):
     # Never select around an intervening objection, even on the reviewed parent.
     require(list(rows) == references + [max(rows)], "Replaced or revoked evidence")
     if fixed:
-        check_fixes(summary["fixes"], needed)
+        check_fixes(summary["fixes"], needed, pin, seen)
         check_ci(get, pr, pin["candidate"], summary, prior)
         return "BUILDER_FIXED verified on pinned parent and CI"
     require(pin["reviewed"] == pin["candidate"] and not needed)
     return "Pinned independent Opus approval with supplemental Astra CLEAR"
 
 
-def decision(get, pr, bound, rows, owner_id):
+def decision(get, pr, bound, rows, owner_id, cutoff=0):
     last = list(rows.values())[-1] if rows else {}
     if last.get("mode") == "neon-quota-outage":
+        require(not cutoff, "Historical record removed")
         require(number(pr["user"]["id"]) == owner_id and pr["base"]["ref"] == "main")
         return historical(get, pr["number"], bound, rows)
     votes = {}
     author = role(bound["author_model"], bound["author_effort"])
-    for row in rows.values():
+    for comment_id, row in rows.items():
+        if comment_id <= cutoff:
+            continue
         # A broken or unattributed owner record must not leave older votes alive.
         if commit(row["head_sha"]) != bound["head_sha"]:
             continue
@@ -218,11 +235,20 @@ def decision(get, pr, bound, rows, owner_id):
         votes.pop(provider, None)
         if row.get("verdict") != "APPROVE" or provider == author:
             continue
-        require(matches(row, bound) and number(row["round"]) <= 3)
+        # A later vote supersedes this family even if its binding is stale.
+        # Validate its shape first so malformed evidence still fails closed.
+        require(number(row["round"]) <= 3)
+        commit(row["target_sha"])
+        commit(row["base_sha"])
+        evidence_id(row["pr_body_sha256"], set())
+        require(row["author_model"] == bound["author_model"]
+                and row["author_effort"] == bound["author_effort"])
         role(model, row["effort"])
         require(row.get("findings", []) == [] and "mode" not in row)
-        evidence_id(row["evidence_sha256"], set(votes.values()))
-        votes[provider] = row["evidence_sha256"]
+        evidence_id(row["evidence_sha256"], set())
+        if matches(row, bound):
+            evidence_id(row["evidence_sha256"], set(votes.values()))
+            votes[provider] = row["evidence_sha256"]
     return "Two independent approvals" if len(votes) == 2 else None
 
 
@@ -241,6 +267,60 @@ def fingerprint(pr, bound, rows):
     return sha256(json.dumps(keys, sort_keys=True))[:32]
 
 
+def checkpoints(rows):
+    """Hash each observed owner-record prefix in comment ID order."""
+    chain = hashlib.sha256()
+    result = {0: chain.hexdigest()[:32]}
+    for key, row in rows.items():
+        chain.update(json.dumps([key, row], sort_keys=True).encode())
+        result[key] = chain.hexdigest()[:32]
+    return result
+
+
+def removed_record(event, owner):
+    # A removal can arrive before the original record was ever processed.
+    comment = event.get("comment", {})
+    if comment.get("user", {}).get("id") != owner["id"]:
+        return 0
+    action = event.get("action")
+    original = event.get("changes", {}).get("body", {}).get("from", "")
+    if action == "deleted":
+        original = comment.get("body", "")
+    if action in ("deleted", "edited") and original.lstrip().startswith(MARKER):
+        return number(comment["id"])
+    return 0
+
+
+def history(get, pr, head, rows, removed=0):
+    """Prior statuses can only disqualify evidence. They never supply votes."""
+    chain = checkpoints(rows)
+    prefix = f"rb1/{pr}/"
+    cutoff = removed
+    latest = None
+    for status in pages(get, f"commits/{head}/statuses"):
+        if status["context"] != "review-bound":
+            continue
+        if latest is None:
+            latest = status
+        description = status.get("description") or ""
+        if not description.startswith(prefix):
+            continue
+        require(status["creator"]["login"] == "github-actions[bot]", "Unexpected checkpoint writer")
+        checkpoint = description[len(prefix):].split(" ", 1)[0]
+        require(re.fullmatch(r"[0-9]+/[a-f0-9]{32}/[0-9]+", checkpoint))
+        key, digest, withdrawn = checkpoint.split("/")
+        cutoff = max(cutoff, int(withdrawn))
+        if chain.get(int(key)) != digest:
+            cutoff = max(cutoff, int(key))
+    # A delayed deletion may precede newer records. Keep both bounds.
+    last = max(chain)
+    return cutoff, f"{prefix}{last}/{chain[last]}/{cutoff}", latest
+
+
+def describe(token, result, pr, bound, rows):
+    return f"{token} {fingerprint(pr, bound, rows)} {result or MISSING}"[:140]
+
+
 def consume(get, event, env):
     require(env["GITHUB_REPOSITORY"] == event["repository"]["full_name"] == REPO)
     require(env["GITHUB_REF"] == "refs/heads/main" and env["GITHUB_RUN_ATTEMPT"] == "1")
@@ -248,38 +328,67 @@ def consume(get, event, env):
     owner = event["repository"]["owner"]
     require(owner["login"].casefold() == REPO.split("/")[0] and owner["type"] == "User")
     trigger = None
+    failed = False
     if env["GITHUB_EVENT_NAME"] == "issue_comment":
         if "pull_request" not in event["issue"]:
             return
         n = number(event["issue"]["number"])
     elif env["GITHUB_EVENT_NAME"] == "workflow_run":
         run = event["workflow_run"]
-        if run["event"] != "pull_request":
+        if run["event"] not in ("push", "pull_request"):
             return
+        # CI also wakes dependents of older stacked branches that predate
+        # the push notifier. Event metadata selects work, never a verdict.
+        pushed = run["event"] == "push"
+        if pushed or (run.get("name") == "CI" and run.get("head_repository", {}).get("full_name") == REPO):
+            branch = run["head_branch"]
+            require(type(branch) is str and branch)
+            affected = {p["number"] for p in pages(get, "pulls?state=open")
+                        if p["base"]["ref"] == branch}
+            for n in sorted(affected):
+                try:
+                    result = check_pr(get, n, owner, trusted, env, target=branch)
+                    failed |= result == "failure"
+                except (KeyError, ValueError, TypeError, OSError, subprocess.SubprocessError):
+                    failed = True
+            if pushed:
+                return "failure" if failed else None
         trigger = commit(run["head_sha"])
         matches_head = live_heads(get, trigger)
         if not matches_head:
-            return
+            return "failure" if failed else None
         n = matches_head[0]
     else:
         return
+    removed = removed_record(event, owner) if trigger is None else 0
+    result = check_pr(get, n, owner, trusted, env, trigger=trigger, removed=removed)
+    return "failure" if failed else result
+
+
+def check_pr(get, n, owner, trusted, env, *, trigger=None, target=None, removed=0):
     pr = open_pr(get, n)
-    if not pr or (trigger and trigger != pr["head"]["sha"]):
+    if not pr or (target and target != pr["base"]["ref"]) or (trigger and trigger != pr["head"]["sha"]):
         return
     head = commit(pr["head"]["sha"])
     state, description = "failure", "Could not verify owner records or live revision"
+    if removed:
+        description = f"rb1/{n}/0/{checkpoints({})[0]}/{removed} Owner record removed"
     try:
         require(default_branch(get) == (number(owner["id"]), trusted))
-        bound = binding(get, pr)
         rows = records(get, n, owner)
-        result = decision(get, pr, bound, rows, owner["id"])
+        cutoff, token, previous = history(get, n, head, rows, removed)
+        description = token + " Evidence check failed"
+        bound = binding(get, pr)
+        result = decision(get, pr, bound, rows, owner["id"], cutoff)
         require(live_heads(get, head) == [n] and records(get, n, owner) == rows)
         require(default_branch(get) == (owner["id"], trusted))
         require(binding(get, pr) == bound)
+        if result:
+            require(history(get, n, head, rows, removed) == (cutoff, token, previous))
         if pr["base"]["ref"] == "main":
             require(bound["target_sha"] == trusted)
+        description = describe(token, result, pr, bound, rows)
         state = "success" if result else "failure"
-        description = (result or MISSING) + " " + fingerprint(pr, bound, rows)
     except (KeyError, ValueError, TypeError, AttributeError, IndexError, OSError, subprocess.SubprocessError):
         pass
     current = open_pr(get, n)
@@ -287,7 +396,7 @@ def consume(get, event, env):
         return
     if (current["body"] != pr["body"] or current["user"]["id"] != pr["user"]["id"]
             or current["base"]["ref"] != pr["base"]["ref"]):
-        state, description = "failure", "Pull request changed during verification"
+        state, description = "failure", description.split(" ", 1)[0] + " PR changed during verification"
     status = dict(context="review-bound", state=state, description=description,
                   target_url=RUN_URL + str(number(int(env["GITHUB_RUN_ID"]))))
     require(matches(get("statuses/" + head, status), status), "Unconfirmed status")
@@ -312,12 +421,11 @@ def preflight(get, n, roles):
     rows = records(get, n, get("")["owner"])
     head = bound["head_sha"]
     require(live_heads(get, head) == [n])
-    expected = decision(get, pr, bound, rows, owner)
-    status = next((r for r in get(f"commits/{head}/statuses?per_page=100")
-                   if r["context"] == "review-bound"), None)
+    cutoff, token, status = history(get, n, head, rows)
+    expected = decision(get, pr, bound, rows, owner, cutoff)
     require(status and status["creator"]["login"] == "github-actions[bot]", "Missing consumer status")
     require(status["state"] == ("success" if expected else "failure"))
-    require(status["description"] == (expected or MISSING) + " " + fingerprint(pr, bound, rows))
+    require(status["description"] == describe(token, expected, pr, bound, rows))
     url = status["target_url"]
     require(type(url) is str and re.fullmatch(re.escape(RUN_URL) + r"[1-9][0-9]*", url))
     run = get("actions/runs/" + url.removeprefix(RUN_URL))
@@ -328,4 +436,5 @@ def preflight(get, n, roles):
     require(current and not current["locked"] and default_branch(get) == (owner, tip))
     require(fingerprint(current, binding(get, current), rows) == fingerprint(pr, bound, rows))
     require(rows == records(get, n, get("")["owner"]))
+    require(history(get, n, head, rows) == (cutoff, token, status))
     return head

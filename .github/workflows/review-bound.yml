@@ -8,7 +8,8 @@ on:
 
 permissions: {}
 concurrency:
-  group: review-bound-${{ github.event.issue.number || github.event.workflow_run.pull_requests[0].number || github.run_id }}
+  # A pending edit or deletion must not be displaced by a newer notification.
+  group: review-bound-${{ github.event.workflow_run.pull_requests[0].number || github.run_id }}
   cancel-in-progress: false
 
 jobs:
@@ -17,7 +18,8 @@ jobs:
       github.repository == 'thepianistdirector/manyfold-lands' &&
       github.run_attempt == 1 &&
       ((github.event_name == 'issue_comment' && github.event.issue.pull_request != null) ||
-       (github.event_name == 'workflow_run' && github.event.workflow_run.event == 'pull_request'))
+       (github.event_name == 'workflow_run' && (github.event.workflow_run.event == 'pull_request' ||
+         (github.event.workflow_run.event == 'push' && github.event.workflow_run.name == 'Review metadata'))))
     runs-on: ubuntu-latest
     timeout-minutes: 5
     permissions:
