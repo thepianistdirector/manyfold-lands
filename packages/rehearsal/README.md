@@ -68,3 +68,5 @@ In a private replay, select the crew that should finish first. **Plan locally** 
 Try **Test a mistaken tax claim**. The adviser refuses the supplied explanation and cites the actual route limit. Expand the editor, replace "tax" with "capacity" and check again. Inspect the new trip order and its effect on both banks. Applying it changes only your replay. Undo restores the trips you made by hand. Move once after generating a plan and try the old proposal again. A stale base is rejected. Replan to keep your latest move.
 
 You can paste another agent’s plan for review. Only the five versioned fields shown by the editor are accepted. The reviewer recomputes each trip and rejects unsupported explanations, incomplete orders and plans that delay your chosen crew. Six supplies per destination and the two charters are fixed assumptions.
+
+For a disconnected command, a callable module, a local HTTP API or a read-only MCP session, see [River operations](OPERATIONS.md).
