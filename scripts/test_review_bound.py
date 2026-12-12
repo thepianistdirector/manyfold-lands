@@ -279,10 +279,10 @@ class Receipts(unittest.TestCase):
 
     def test_workflow_is_trusted_and_does_not_load_candidate_data(self):
         text = (gate.ROOT / gate.WORKFLOW).read_text()
-        for phrase in ("repository_dispatch:", "github.sha", "persist-credentials: false",
+        for phrase in ("issue_comment:", "workflow_run:", "github.sha", "persist-credentials: false",
                        "statuses: write", "python3 -I scripts/review_bound.py consume"):
             self.assertIn(phrase, text)
-        for phrase in ("pull_request_target", "pull_request:", "github.event.pull_request",
+        for phrase in ("repository_dispatch:", "pull_request_target", "pull_request:", "github.event.pull_request",
                        "client_payload.head", "write-all", "workflow_dispatch:", "download-artifact"):
             self.assertNotIn(phrase, text)
 

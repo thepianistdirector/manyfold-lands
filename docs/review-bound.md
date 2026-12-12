@@ -1,39 +1,43 @@
-# Review receipts for Manyfold Lands
+# Review evidence for Manyfold Lands
 
-Use a clean, trusted checkout of the current default branch, Python 3.11+ and the GitHub CLI with existing access. A draft changing this policy cannot activate or approve itself. Ordinary CI, saved quest requirements, independent review, Gauntlet and maintainer checks still apply.
+This repository adapts the [Build Commons BC-Q73 contract](https://github.com/thepianistdirector/build-commons/blob/83ac4e327a241276479d77bacda5b25272d54f85/.github/review-bound.md) in Python. The trusted default branch supplies all executable code and policy. The registry retains its original shape. [Historical digests](../.github/grouped-reviews.json) live separately. The old dispatch fixtures remain offline regression tests. A dispatch cannot publish a decision.
 
-## Before an audit
+## Before spending or requesting review
 
-The owner verifies the actual author, model, effort and permitted reviewer pair against the original evidence. A PR description, commit message or candidate model list cannot establish these facts. Preserve the original author even when the registry changes. Keep reports and personal data private.
-
-For example, for a current OpenAI author, set `PR` to the actual number and use the exact identities in order. The first command prepares JSON locally. It sends nothing.
-
-```sh
-python3 -I scripts/review_bound.py prepare "$PR" gpt-6.3-astra@high claude-opus-5-5@high gemini-4-neon@high
-```
-
-Only the repository owner may submit that envelope to GitHub's `POST /repos/thepianistdirector/manyfold-lands/dispatches` using existing authorization. Keep the envelope and full source evidence privately. The `review-bound-v1` dispatch starts the [consumer](../.github/workflows/review-bound.yml) on the default branch. It uses the owner's numeric GitHub identity, the live PR author, head, target, base tip and computed merge base. It reads no candidate files and runs no candidate code. A preflight receipt sets `review-bound` to pending on that head. A successful workflow run alone never establishes approval.
-
-Wait for the receipt, then run the launch guard before allocating a reviewer.
+From a clean checkout of the deployed default branch, use Python 3.11+ and GitHub CLI with existing owner access. Set `PR` to the actual open PR number. Give the original author and two proposed independent reviewers in order. For example, for an Astra author run
 
 ```sh
 python3 -I scripts/review_bound.py preflight "$PR" gpt-6.3-astra@high claude-opus-5-5@high gemini-4-neon@high
 ```
 
-Stop on a nonzero exit. The guard checks the active workflow, exact trusted files, supported models, owner dispatch, run digest and actual status write. Missing access or a changed binding blocks launch. Check the actual branch state before acting on a delayed result. Never use a fixture or relabel a historical record to unblock a run.
+Stop on any failure. The guard makes read-only queries. It checks the deployed workflow and files, the owner's comment path, the exact plan, a real default-branch run and its status on the live head. The ordinary missing-approvals failure can demonstrate a working consumer. A startup failure cannot. Repeat after a change to the PR, evidence or target and before integrating. A preflight grants no approval.
 
-## Recording a result
+The [workflow](../.github/workflows/review-bound.yml) wakes on PR conversation comments and completed CI or metadata notifications. The [metadata job](../.github/workflows/review-metadata.yml) has no permissions and executes no PR code. The consumer reads the live PR, target branch tip and computed merge base, checks the original owner comments again, and writes one `review-bound` status on the actual head. It never checks out the candidate, imports artifacts or uses its proposed policy. Ordinary CI, saved quest requirements, Gauntlet and repository protections remain separate.
 
-Use the same `prepare` arguments with `--receipt PATH` to read a private JSON object with exactly `kind` and `evidence`. The owner must verify every digest against the original material before submission. GitHub authenticates the sender. The code checks the attestation and its binding but cannot inspect private report contents. Use full lowercase SHA-256 digests, full Git commit IDs and distinct evidence per record. A public evidence ID prefix is insufficient.
+## Owner records
 
-- `REVIEWS` requires `reviews` in the declared order. Each entry contains `model`, `effort`, `verdict`, `head`, `merge_base` and `evidence`. Only two exact `APPROVE` records from different families independent of the author produce success. Supported efforts are `high` and `xhigh`. The legacy `gpt-6.2-astra` identity is preserved only for an actual historical author. Existing task pins still govern.
-- `BUILDER_FIXED` records a final correction after three technical rounds. Supply `rounds` in order with each `round`, `head`, `base`, `merge_base`, `findings` list and two reports. Each report keeps its exact model, effort, verdict and evidence digest. The `technical` report is Opus 5.5 High with `CHANGES`, `NEEDS_EVIDENCE` or `APPROVE`. The `supplementary` report is Astra 6.3 High with `FINDINGS`, `CLEAR` or `UNVERIFIED`. Preserve uncertainty. Never fabricate an absent first round.
-- Include `correction` with the original `builder` model and effort, all finding IDs in `addresses`, a `change` digest, final `head` and `merge_base`. Supply `before` and `after` with the same `test` ID, respective reviewed and corrected heads, `FAIL` then `PASS` results and distinct evidence. The `integration` record binds a `PASS` result and evidence to the final head and base tip. The correction is terminal for this audit series. The approval gate stays pending.
+Only the verified repository owner can attest original evidence. Preserve exact historical attribution. Each declaration in the PR must appear once as `Built-by: MODEL` and `Built-by-effort: EFFORT`. Current identities are `gpt-6.3-astra`, `claude-opus-5-5` and `gemini-4-neon` at `high` or `xhigh`. Never infer a model or effort from a generic label or replace the historical `gpt-6.2-astra` identity. An undeclared external author cannot use this path.
 
-After submission use `verify` instead of `prepare` with the same arguments and receipt file. Repeat immediately before integration. GitHub commit statuses are attached to a head and can outlive a base change. A stale status, a failed dispatch or an unverified receipt must block integration. A pending correction never supplies either independent approval.
+Use one unedited PR conversation comment per record. Start it with `<!-- review-bound v1 -->` and follow it with one fenced JSON object marked `json`. Keep full reports, personal details, access data and session URLs private. Verify the original reports before attesting anything. Digests identify evidence and cannot prove its contents on their own.
 
-The [offline tests](../scripts/test_review_bound.py) show the exact record shapes. Run them without any dispatch or GitHub writes.
+- Bind ordinary votes and final records to `head_sha`, `target_sha` (live target tip), `base_sha` (actual merge base), `pr_body_sha256` (lowercase SHA-256 of the trimmed UTF-8 description), `author_model`, `author_effort` and integer `round` from 1 to 3. Use full commit IDs and full lowercase SHA-256 digests. The reader also checks the exact untrimmed description for changes during verification.
+- Ordinary approvals require two independent non-author families. Supply the exact `reviewer_model`, `effort`, `verdict` and a distinct `evidence_sha256` for each vote. An `APPROVE` with findings cannot count. A later objection withdraws that family's vote even if effort is absent. Keep all prior objections.
+- Outside the archive, a `BUILDER_FIXED` record only documents remediation. Its `evidence` uses the existing three-round [correction format](../scripts/review_bound.py) with prior verdicts, all findings, correction digest, failing and passing results for the same test, and integration evidence. Independent approvals remain necessary.
+
+## Narrow historical path
+
+Only the two owner-authored candidates pinned in the archive qualify for evaluation. The policy draft cannot authorize itself. An empty archive, an edit, a conflicting record, a revoked result or a missing source blocks this path. Do not reconstruct missing evidence or spend another round.
+
+Use the actual owner records in chronological order. Each technical and supplementary pair identifies its own reviewed head, merge base, matching body digest, author model and effort, round, exact reviewer model, `effort`, `verdict`, `findings` array and `review_id` matching the corresponding archived source digest. Preserve Opus 5.5 High and Astra 6.3 High literally. Astra's supplementary result never supplies an independent approval.
+
+The final owner record has the current binding, round 3, `mode` set to `neon-quota-outage`, `repo`, numeric `pull_number`, `quota_evidence_sha256` and the PR's `evidence_sha256`. Omit `reviewer_model`.
+
+- **Unchanged #25.** The two records must also bind the current description and pinned evidence digest. Opus must have `APPROVE` and Astra `CLEAR`, both with empty findings. Use `kind` of `grouped_review`, `verdict` of `RECORDED` and the numeric owner comment IDs `technical` and `supplementary`.
+- **Corrected #24.** Use `kind` of `builder_correction` and `verdict` of `BUILDER_FIXED`. Supply three ordered `rounds` with each `round`, `head_sha`, `base_sha`, `technical` and `supplementary` ID. Preserve all six actual results. Every distinct finding needs exactly one entry in `fixes` with `id`, `finding`, `correction`, regression command in `test`, and concrete, different `before` and `after` observations. Include `reviewed_parent`, `checks` and `check_run_id` (the Actions workflow run ID). The candidate must have the reviewed commit as its sole parent. The reader verifies successful repository CI for that PR and exact corrected SHA.
+
+Run the offline author checks with
 
 ```sh
-python3 -B -m unittest discover -s scripts -p 'test_review_bound.py' -v
+python3 scripts/check-review-models.py -v
+python3 -B -m unittest discover -s scripts -p 'test_review*.py' -v
 ```

@@ -1,4 +1,4 @@
-"""Verify owner-attested Manyfold Lands receipts from the trusted default branch."""
+"""Review CLI and offline validation of legacy dispatch receipts."""
 import argparse
 import base64
 import hashlib
@@ -42,7 +42,8 @@ def decode(text):
 
 def api(path, data=None):
     """Fixed repository, read-only except for a status on a verified head."""
-    command = ["gh", "api", "--hostname", "github.com", f"repos/{REPO}" + ("/" + path if path else "")]
+    endpoint = "user" if path == "/user" else f"repos/{REPO}" + ("/" + path if path else "")
+    command = ["gh", "api", "--hostname", "github.com", endpoint]
     if data is not None:
         require(re.fullmatch(r"statuses/[0-9a-f]{40}", path))
         command += ["--method", "POST", "--input", "-"]
@@ -201,6 +202,8 @@ def validate(get, kind, s, data):
 
 
 def consume(get, event, env):
+    """Exercise old dispatch envelopes offline only. Never publish a legacy decision."""
+    require(get is not api, "Legacy dispatch is offline only")
     owner, trusted = default_branch(get)
     require(env["GITHUB_EVENT_NAME"] == "repository_dispatch" and event["action"] == "review-bound-v1")
     require(env["GITHUB_REPOSITORY"] == REPO and event["repository"]["full_name"] == REPO)
@@ -259,34 +262,26 @@ def identity(text):
 
 
 def main():
+    # Both modules come from the checked-out trusted revision under python -I.
+    sys.dont_write_bytecode = True
+    sys.path.insert(0, str(ROOT / "scripts"))
+    sys.modules["review_bound"] = sys.modules[__name__]
+    import review_comments
+
     parser = argparse.ArgumentParser(description=__doc__)
     commands = parser.add_subparsers(dest="command", required=True)
     commands.add_parser("consume")
-    for name in ("prepare", "preflight", "verify"):
-        sub = commands.add_parser(name)
-        sub.add_argument("pr", type=int)
-        sub.add_argument("author", type=identity)
-        sub.add_argument("reviewers", nargs=2, type=identity)
-        if name != "preflight":
-            sub.add_argument("--receipt", type=Path, required=name == "verify")
+    guard = commands.add_parser("preflight")
+    guard.add_argument("pr", type=int)
+    guard.add_argument("roles", nargs=3)
     args = parser.parse_args()
     if args.command == "consume":
-        print(*consume(api, decode(Path(os.environ["GITHUB_EVENT_PATH"]).read_text()), os.environ))
-        return
-    subject = snapshot(api, args.pr, args.author, args.reviewers)
-    if args.command == "preflight":
-        preflight(api, subject)
-        print("Preflight verified", subject["head"], subject["merge_base"])
-        return
-    record = decode(args.receipt.read_text()) if args.receipt else dict(kind="PREFLIGHT", evidence={})
-    fields(record, "kind evidence")
-    if args.command == "verify":
-        readback(api, subject, record["kind"], record["evidence"])
-        print("Verified", record["kind"], subject["head"], subject["merge_base"])
-        return
-    validate(api, record["kind"], subject, record["evidence"])
-    body = packet(record["kind"], subject, record["evidence"])
-    print(json.dumps(dict(event_type="review-bound-v1", client_payload=body), indent=2))
+        event = decode(Path(os.environ["GITHUB_EVENT_PATH"]).read_text())
+        if review_comments.consume(api, event, os.environ) == "failure":
+            raise Blocked("No verified review on the live revision")
+    else:
+        head = review_comments.preflight(api, args.pr, args.roles)
+        print("Preflight verified", head, "Independent approval is separate.")
 
 
 if __name__ == "__main__":
