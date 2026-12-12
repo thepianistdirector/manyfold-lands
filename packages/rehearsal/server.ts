@@ -1,3 +1,4 @@
+import { publicRecord } from "../sim/src/archive.js";
 import { council } from "./council.js";
 import { createServer } from "node:http";
 import { existsSync, readFileSync, renameSync, writeFileSync } from "node:fs";
@@ -10,7 +11,14 @@ const late = process.argv.includes("--council");
 const file = process.env.SHIFT_FILE ?? (late ? "council-v1.json" : "shift-v1.json");
 let shift = existsSync(file) ? restore(readFileSync(file, "utf8")) : late ? council() : begin();
 const page = readFileSync("index.html");
+const scripts = new Map([
+  ["/history.js", readFileSync("history.js")],
+  ["/archive.js", readFileSync("dist/sim/src/archive.js")],
+  ["/crossing.js", readFileSync("dist/sim/src/crossing.js")]
+]);
 const server = createServer((req, res) => {
+  const script = scripts.get(req.url ?? "");
+  if (script) return res.writeHead(200, { "Content-Type": "text/javascript", "Cache-Control": "no-store" }).end(script);
   if (req.url !== "/") return res.writeHead(404).end();
   res.writeHead(200, { "Content-Type": "text/html; charset=utf-8", "Cache-Control": "no-store" });
   res.end(page);
@@ -20,6 +28,7 @@ const room = new WebSocketServer({ server, maxPayload: 1024, path: "/",
 function view() {
   const { world, need, last, spans, priority, log } = shift;
   return JSON.stringify({ jobs, need, last, spans, priority, partial: shift.partial, crossing: shift.crossing, revision: log.length,
+    archive: shift.crossing && publicRecord(shift.crossing),
     cart: world.players.cart!.stock, yard: world.depots.westYard.stock,
     shop: world.depots.workshop.stock, bank: world.depots.bridgehead.stock });
 }

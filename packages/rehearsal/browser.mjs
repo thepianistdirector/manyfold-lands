@@ -114,6 +114,34 @@ try {
   assert.deepEqual(await counts(heirs), [0,10,0,0,0,0,0,0,0,0,0,0,0,0,0,0]);
   console.log("Fresh simulated crew after restart: port, two ford trips, one coastal trip.");
   if (process.env.HEIRS_CAPTURE) await heirs.screenshot({ path: process.env.HEIRS_CAPTURE, fullPage:true });
+  const before = readFileSync(save);
+  const network = [];
+  heirs.on("request", r => network.push(r.url()));
+  await click(heirs, "Try the other charter");
+  await click(heirs, "Replay inland trip");
+  await heirs.getByText("bridge · 6 of 6 stone · 1 trip").waitFor();
+  const download = heirs.waitForEvent("download");
+  await click(heirs, "Resume file · JSON");
+  const file = await download;
+  const content = readFileSync(await file.path());
+  assert.deepEqual(JSON.parse(content), {
+    archive: { schema:"crossing/1", recorded:"port" }, scenario:"repair", moves:["inland"]
+  });
+  await click(heirs, "Undo local trip");
+  await click(heirs, "Restart recorded charter");
+  await click(heirs, "Replay inland trip");
+  await heirs.getByText("ford · 3 of 6 stone · 1 trip").waitFor();
+  const input = heirs.locator("#import");
+  await input.setInputFiles({ name:"fork.json", mimeType:"application/json", buffer:content });
+  await heirs.getByText("bridge · 6 of 6 stone · 1 trip").waitFor();
+  await input.setInputFiles({ name:"corrupt.json", mimeType:"application/json", buffer:Buffer.from("{") });
+  await heirs.getByText(/Cannot open that fork/).waitFor();
+  await heirs.getByText("bridge · 6 of 6 stone · 1 trip").waitFor();
+  assert.deepEqual(readFileSync(save),before);
+  assert.deepEqual(network,[]);
+  await expectMove(move);
+  console.log("Private fork: one bridge trip vs two by ford. Round trip, corrupt import and unchanged live save verified.");
+  if (process.env.FORK_CAPTURE) await heirs.screenshot({ path:process.env.FORK_CAPTURE, fullPage:true });
 } finally {
   if (host) await stop(host);
   await browser.close();
