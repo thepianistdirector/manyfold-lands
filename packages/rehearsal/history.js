@@ -28,16 +28,20 @@ byId("branch").onclick = () => {
   const archive = state.archive;
   show(branch(archive, compare(archive).alternate));
 };
+let latestImport = 0;
 byId("import").onchange = async event => {
   const file = event.target.files[0];
   if (!file) return;
+  const ticket = ++latestImport;
   try {
     if (file.size > 4096) throw Error();
     const start = current;
     const data = await file.text();
+    if (ticket !== latestImport) return;
     if (current !== start) throw Error();
     show(readFork(JSON.parse(data)));
   } catch {
+    if (ticket !== latestImport) return;
     status.textContent = "Cannot open that fork. The current replay is unchanged.";
   }
   event.target.value = "";

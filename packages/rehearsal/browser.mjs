@@ -144,6 +144,32 @@ try {
   await click(heirs, "Replay inland trip");
   await heirs.getByText("ford · 3 of 6 stone · 1 trip").waitFor();
   const input = heirs.locator("#import");
+  // A slower read, including a failed one, must never override a later selection.
+  for (const order of ["first", "last", "error"]) {
+    const result = await heirs.evaluate(async ({file,order}) => {
+      function select() {
+        let resolve, reject;
+        const data = new Promise((yes,no) => { resolve=yes; reject=no; });
+        const done = document.getElementById("import").onchange({
+          target:{files:[{size:100,text:()=>data}]}
+        });
+        return {resolve, reject, done};
+      }
+      const a = select(), b = select();
+      const old = JSON.stringify({...file, scenario:"port"});
+      if (order === "first") { a.resolve(old); await a.done; }
+      b.resolve(JSON.stringify(file));
+      await b.done;
+      if (order === "last") a.resolve(old);
+      if (order === "error") a.reject(Error("Read interrupted"));
+      await a.done;
+      return [document.getElementById("inland").textContent,
+        document.getElementById("history-note").textContent];
+    }, {file:JSON.parse(content),order});
+    assert.equal(result[0],"bridge · 6 of 6 stone · 1 trip");
+    assert.match(result[1],/^Private replay/);
+  }
+  console.log("Latest fork selected in both read orders and after an older read failed.");
   await input.setInputFiles({ name:"fork.json", mimeType:"application/json", buffer:content });
   await heirs.getByText("bridge · 6 of 6 stone · 1 trip").waitFor();
   await input.setInputFiles({ name:"corrupt.json", mimeType:"application/json", buffer:Buffer.from("{") });
@@ -164,6 +190,43 @@ try {
   await click(builder, "Fit available pieces");
   await expectMove(1);
   console.log("Rejoined a fresh cart with working construction jobs.");
+  // Same move number, different cart. Hold the first real frame on one seat.
+  const fs = await import("node:fs");
+  await stop(host);
+  await courier.getByText("Rejoining…").waitFor();
+  fs.writeFileSync(save + ".wood", '["timber"]');
+  host = await start(save + ".wood");
+  await expectMove(1);
+  await click(courier, "Courier");
+  assert.deepEqual((await counts(courier)).slice(-4), [4,0,0,0]);
+  await courier.evaluate(() => {
+    window.sends = 0;
+    window.WebSocket = class extends WebSocket {
+      set onmessage(receive) {
+        super.onmessage = event => {
+          if (!window.releaseFrame) window.releaseFrame = () => receive(event);
+          else receive(event);
+        };
+      }
+      send(data) { window.sends++; super.send(data); }
+    };
+  });
+  await stop(host);
+  await courier.getByText("Rejoining…").waitFor();
+  fs.writeFileSync(save + ".stone", '["stone"]');
+  host = await start(save + ".stone");
+  await courier.waitForFunction(() => !!window.releaseFrame);
+  const stale = courier.locator("#actions button").filter({hasText:"Deliver cart"});
+  await stale.evaluate(button => button.click());
+  assert.equal(await courier.evaluate(() => window.sends), 0);
+  assert.equal(readFileSync(save + ".stone", "utf8"), '["stone"]');
+  await courier.evaluate(() => window.releaseFrame());
+  await expectMove(1);
+  assert.deepEqual((await counts(courier)).slice(-4), [0,4,0,0]);
+  await click(courier, "Deliver cart");
+  await expectMove(2);
+  assert.deepEqual((await counts(courier)).slice(-8), [0,8,4,2,0,0,0,0]);
+  console.log("Delayed reconnect suppressed an unseen delivery. Fresh stone delivered once.");
 } finally {
   if (host) await stop(host);
   await browser.close();
