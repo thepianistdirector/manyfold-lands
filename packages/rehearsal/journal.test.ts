@@ -1,15 +1,17 @@
 import { it, expect } from "vitest";
-import { mkdtempSync, readFileSync, writeFileSync } from "node:fs";
+import { existsSync, mkdtempSync, readFileSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { begin, restore } from "./river.js";
-import { decode, encode, save, recover } from "./journal.js";
+import { readPrimary, decode, encode, save, recover } from "./journal.js";
 
 const load = ["fit", "weave", "planks", "rope"];
 const full = restore(JSON.stringify(load));
 
 it("upgrades a mixed cart without dropping its seed or event sequence", () => {
-  expect(decode(JSON.stringify(load))).toEqual(full);
+  const path = join(mkdtempSync(join(tmpdir(),"river-")), "legacy");
+  writeFileSync(path, JSON.stringify(load));
+  expect(readPrimary(path)).toEqual(full);
   const data = JSON.parse(encode(full));
   expect(data).toMatchObject({ schemaVersion: 1, seed: 1, tick: 4, eventCounter: 4, moves: load });
   expect(decode(JSON.stringify(data))).toEqual(full);
@@ -17,7 +19,7 @@ it("upgrades a mixed cart without dropping its seed or event sequence", () => {
     { seed: 2 }, { moves: [...load.slice(0,3), "stone"] }, { digest: "" }, { extra: 1 }]) {
     expect(() => decode(JSON.stringify({ ...data, ...changes }))).toThrow();
   }
-  expect(() => decode('["fit","fit","fit"]')).toThrow();
+  expect(() => decode('["fit","fit","fit"]', true)).toThrow();
   expect(() => decode('{"schemaVersion":')).toThrow();
 });
 
@@ -37,4 +39,20 @@ it("a damaged primary stays intact and recovery never overwrites a target", () =
   expect(readFileSync(path, "utf8")).toBe("{");
   writeFileSync(path + ".previous", "[]broken");
   expect(() => recover(path, path + ".again")).toThrow();
+});
+
+it("never treats a bare array as a previous journal", () => {
+  const file = join(mkdtempSync(join(tmpdir(),"river-")), "shift");
+  writeFileSync(file + ".previous", "[]");
+  expect(() => recover(file, file + ".copy")).toThrow();
+  expect(existsSync(file + ".copy")).toBe(false);
+});
+
+it("rejects a legacy reset after the host has created a backup", () => {
+  const file = join(mkdtempSync(join(tmpdir(),"river-")), "shift");
+  save(file, full, restore(JSON.stringify([...load,"unload"])));
+  const backup = readFileSync(file + ".previous");
+  writeFileSync(file,"[]");
+  expect(() => readPrimary(file)).toThrow();
+  expect(readFileSync(file + ".previous")).toEqual(backup);
 });

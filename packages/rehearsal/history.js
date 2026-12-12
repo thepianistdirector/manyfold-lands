@@ -85,14 +85,6 @@ function show(fork) {
   status.textContent = "Private replay. No move here goes to the shared town.";
 }
 
-if (byId("public-fork")) {
-  byId("branch").remove();
-  byId("prompt").textContent="Try the other charter, or continue the trips in this copy. Changes stay here until you download a new copy.";
-  show(readFork(JSON.parse(byId("public-fork").textContent)));
-} else byId("branch").onclick = () => {
-  const archive = state.archive;
-  show(branch(archive, compare(archive).alternate));
-};
 byId("import").onchange = async event => {
   const file = event.target.files[0];
   if (!file) return;
@@ -139,4 +131,17 @@ byId("book").onclick = () => {
     '<script>', engine, close, '</html>'
   ];
   save("riverside.html",book.join(""),"text/html");
+};
+
+if (byId("public-fork")) {
+  byId("branch").remove();
+  byId("prompt").textContent="Try the other charter, or continue the trips in this copy. Changes stay here until you download a new copy.";
+  try {
+    show(readFork(JSON.parse(byId("public-fork").textContent)));
+  } catch {
+    status.textContent = "Cannot read this copy. Open a valid fork.json to continue.";
+  }
+} else byId("branch").onclick = () => {
+  const archive = state.archive;
+  show(branch(archive, compare(archive).alternate));
 };

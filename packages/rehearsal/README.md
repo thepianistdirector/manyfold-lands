@@ -11,7 +11,7 @@ pnpm install --frozen-lockfile
 pnpm --filter @manyfold-lands/rehearsal start
 ```
 
-Open <http://127.0.0.1:3000/> in each tab on this computer. Keep the host running. Only use this with people you trust. Everyone can switch jobs and use the same cart.
+Open <http://127.0.0.1:3000/> in each tab on this computer. Keep the host running. The host listens on 127.0.0.1 by default. PREVIEW_ORIGIN sets the allowed origin only. REHEARSAL_HOST separately controls the listening address. Keep tests on loopback. Only use this with people you trust. Everyone can switch jobs and use the same cart.
 
 1. **Builder** — Fit the starter pieces. The second span lacks two planks and one rope.
 2. **Fabricator** — Weave once. You have spent one timber to make two rope.
@@ -53,7 +53,7 @@ SHIFT_FILE=recovered.json pnpm start
 
 Check the reported move and the cart on a fresh tab before repeating a delivery. Recovery uses the last pre-move state. It can lose the latest accepted action and refuses to overwrite an existing target. For the council shortcut substitute council-v1.json as the source. Reserve .tmp, .previous and .previous.tmp alongside each filename for the host.
 
-One accepted move advances the turn clock and sequence once. Replay checks the counters and a SHA-256 digest of the journal and reconstructed state. This detects accidental changes. It provides no authentication or guarantee against disk failure. Legacy move arrays lack a checksum and are upgraded on the next successful move. Never send host files to the replay importer or adviser.
+One accepted move advances the turn clock and sequence once. Replay checks the counters and a SHA-256 digest of the journal and reconstructed state. This detects accidental changes. It provides no authentication or guarantee against disk failure. A legacy move array is accepted only as a primary without a .previous file. The next successful move upgrades it. Backups always require a verified journal. Never send host files to the replay importer or adviser.
 
 ## Shared jobs
 
