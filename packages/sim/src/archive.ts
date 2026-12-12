@@ -30,8 +30,9 @@ export function publicRecord(crossing: Crossing): Archive {
 
 export function inspect(input: unknown): Archive {
   exact(input, ["schema", "recorded"]);
-  if (input.schema !== "crossing/1") throw new Error("Unsupported crossing rules.");
-  return { schema: input.schema, recorded: charter(input.recorded) };
+  const schema = input.schema;
+  if (schema !== "crossing/1") throw new Error("Unsupported crossing rules.");
+  return { schema, recorded: charter(input.recorded) };
 }
 
 export function branch(input: unknown, choice: unknown): Fork {
