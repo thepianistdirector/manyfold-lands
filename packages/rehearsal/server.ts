@@ -1,3 +1,4 @@
+import { api } from "./api.js";
 import { publicRecord } from "../sim/src/archive.js";
 import { council } from "./council.js";
 import { createServer } from "node:http";
@@ -18,6 +19,7 @@ const scripts = new Map([
   ["/crossing.js", readFileSync("dist/sim/src/crossing.js")]
 ]);
 const server = createServer((req, res) => {
+  if (req.url === "/api/river" || req.url?.startsWith("/api/river/")) return void api(req, res, origin);
   const script = scripts.get(req.url ?? "");
   if (script) return res.writeHead(200, { "Content-Type": "text/javascript", "Cache-Control": "no-store" }).end(script);
   if (req.url !== "/") return res.writeHead(404).end();

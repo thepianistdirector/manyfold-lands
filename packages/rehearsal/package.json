@@ -4,6 +4,7 @@
   "type": "module",
   "scripts": {
     "typecheck": "tsc -p tsconfig.json",
+    "build": "tsc -p tsconfig.json --noEmit false --outDir dist",
     "test": "vitest run",
     "council": "tsc -p tsconfig.json --noEmit false --outDir dist && node dist/rehearsal/server.js --council",
     "start": "tsc -p tsconfig.json --noEmit false --outDir dist && node dist/rehearsal/server.js",

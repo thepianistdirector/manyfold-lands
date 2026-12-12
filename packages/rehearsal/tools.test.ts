@@ -1,0 +1,69 @@
+import { once } from "node:events";
+import { it, expect } from "vitest";
+import { invoke, operations } from "./operations.js";
+import { rpc } from "./rpc.js";
+
+const archive = { schema:"crossing/1", recorded:"port" };
+const fork = { archive, scenario:"repair", moves:[] };
+const request = (method:string, params:object = {}) => ({ jsonrpc:"2.0", id:7, method, params });
+
+it("uses the same operation for direct calls and MCP without exposing a town mutation", () => {
+  const respond = rpc();
+  expect(respond(request("tools/list"))).toHaveProperty("error");
+  expect(respond(request("initialize",{protocolVersion:"2025-06-18"}))).toMatchObject({
+    result:{protocolVersion:"2025-06-18",capabilities:{tools:{}}}
+  });
+  expect(respond({jsonrpc:"2.0",method:"notifications/initialized"})).toBeUndefined();
+  expect(respond(request("tools/list"))).toMatchObject({result:{tools:operations}});
+  expect(operations.every(t=>t.annotations.readOnlyHint)).toBe(true);
+  const proposal = invoke("routes.plan",{fork,priority:"coast"});
+  const examples = {
+    "archive.inspect":{archive}, "history.fork":{archive,scenario:"repair"},
+    "history.step":{fork,to:"coast"}, "outcomes.compare":{archive},
+    "routes.plan":{fork,priority:"coast"}, "proposal.review":{fork,proposal},
+    "archive.export":{fork,selection:["fork","chronicle"]}
+  };
+  expect(operations.map(x=>x.name).sort()).toEqual(Object.keys(examples).sort());
+  for(const [name,args] of Object.entries(examples)) {
+    const output = invoke(name,args);
+    expect(respond(request("tools/call",{name,arguments:args}))).toMatchObject({
+      id:7,result:{content:[{type:"text",text:JSON.stringify(output)}]}
+    });
+  }
+  expect(respond(request("tools/call",{name:"history.apply",arguments:{fork}}))).toHaveProperty("error");
+  expect(respond(request("tools/call",{name:"archive.inspect",arguments:{archive:{...archive,hidden:1}}})))
+    .toMatchObject({result:{isError:true}});
+});
+
+it("accepts no private side channels, path parameters or implicit writes", () => {
+  expect(() => invoke("archive.export",{fork,selection:["fork"],path:"outside"})).toThrow();
+  expect(() => invoke("constructor",{})).toThrow();
+  expect(() => invoke("proposal.review",{fork,proposal:{}})).toThrow();
+  expect(() => invoke("archive.inspect",{archive:null})).toThrow();
+});
+
+it("serves public arguments only and fails closed on a foreign origin or hidden inventory", async () => {
+  const { createServer } = await import("node:http");
+  const { api } = await import("./api.js");
+  const host = createServer((req,res)=>void api(req,res,"http://127.0.0.1"));
+  host.listen(0,"127.0.0.1");
+  await once(host,"listening");
+  try {
+    const addr=host.address();
+    if (!addr || typeof addr==="string") throw new Error("Missing test port");
+    const url="http://127.0.0.1:"+addr.port+"/api/river";
+    const call = (args: object, origin="http://127.0.0.1") => fetch(url+"/archive.inspect", {
+      method:"POST", headers:{ origin, "Content-Type":"application/json" }, body:JSON.stringify(args)
+    });
+    expect(await (await fetch(url)).json()).toEqual(operations);
+    expect(await (await call({archive})).json()).toEqual(archive);
+    expect((await call({archive},"https://example.invalid")).status).toBe(403);
+    const invalid = await call({archive:{...archive,inventory:"hidden"}});
+    expect(invalid.status).toBe(400);
+    expect(await invalid.text()).not.toContain("hidden");
+    expect((await call({archive,padding:"x".repeat(65537)})).status).toBe(413);
+  } finally {
+    host.close();
+    await once(host,"close");
+  }
+});
